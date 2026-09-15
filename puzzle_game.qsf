@@ -1,0 +1,79 @@
+set_global_assignment -name FAMILY "MAX II"
+set_global_assignment -name DEVICE EPM1270T144C5
+set_global_assignment -name TOP_LEVEL_ENTITY puzzle_game_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 9.1
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "14:09:2026 12:00:00"
+set_global_assignment -name LAST_QUARTUS_VERSION 9.1
+set_global_assignment -name FMAX_REQUIREMENT "50 MHz"
+set_global_assignment -name VHDL_FILE puzzle_game_pkg.vhd
+set_global_assignment -name VHDL_FILE tick_gen.vhd
+set_global_assignment -name VHDL_FILE keypad_ctrl.vhd
+set_global_assignment -name VHDL_FILE game_ctrl.vhd
+set_global_assignment -name VHDL_FILE piece_core.vhd
+set_global_assignment -name VHDL_FILE matrix_driver.vhd
+set_global_assignment -name VHDL_FILE seg_driver.vhd
+set_global_assignment -name VHDL_FILE puzzle_game_top.vhd
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+
+set_location_assignment PIN_18 -to clk_i
+set_location_assignment PIN_125 -to sw7_i
+
+set_location_assignment PIN_117 -to kb_col_o[0]
+set_location_assignment PIN_118 -to kb_col_o[1]
+set_location_assignment PIN_119 -to kb_col_o[2]
+set_location_assignment PIN_120 -to kb_col_o[3]
+set_location_assignment PIN_111 -to kb_row_i[0]
+set_location_assignment PIN_112 -to kb_row_i[1]
+set_location_assignment PIN_113 -to kb_row_i[2]
+set_location_assignment PIN_114 -to kb_row_i[3]
+
+set_location_assignment PIN_8 -to matrix_row_o[0]
+set_location_assignment PIN_7 -to matrix_row_o[1]
+set_location_assignment PIN_6 -to matrix_row_o[2]
+set_location_assignment PIN_5 -to matrix_row_o[3]
+set_location_assignment PIN_4 -to matrix_row_o[4]
+set_location_assignment PIN_3 -to matrix_row_o[5]
+set_location_assignment PIN_2 -to matrix_row_o[6]
+set_location_assignment PIN_1 -to matrix_row_o[7]
+
+set_location_assignment PIN_22 -to matrix_col_r_o[0]
+set_location_assignment PIN_21 -to matrix_col_r_o[1]
+set_location_assignment PIN_16 -to matrix_col_r_o[2]
+set_location_assignment PIN_15 -to matrix_col_r_o[3]
+set_location_assignment PIN_14 -to matrix_col_r_o[4]
+set_location_assignment PIN_13 -to matrix_col_r_o[5]
+set_location_assignment PIN_12 -to matrix_col_r_o[6]
+set_location_assignment PIN_11 -to matrix_col_r_o[7]
+
+set_location_assignment PIN_45 -to matrix_col_g_o[0]
+set_location_assignment PIN_44 -to matrix_col_g_o[1]
+set_location_assignment PIN_43 -to matrix_col_g_o[2]
+set_location_assignment PIN_42 -to matrix_col_g_o[3]
+set_location_assignment PIN_41 -to matrix_col_g_o[4]
+set_location_assignment PIN_40 -to matrix_col_g_o[5]
+set_location_assignment PIN_39 -to matrix_col_g_o[6]
+set_location_assignment PIN_38 -to matrix_col_g_o[7]
+
+set_location_assignment PIN_62 -to seg_o[0]
+set_location_assignment PIN_59 -to seg_o[1]
+set_location_assignment PIN_58 -to seg_o[2]
+set_location_assignment PIN_57 -to seg_o[3]
+set_location_assignment PIN_55 -to seg_o[4]
+set_location_assignment PIN_53 -to seg_o[5]
+set_location_assignment PIN_52 -to seg_o[6]
+set_location_assignment PIN_51 -to seg_o[7]
+
+set_location_assignment PIN_63 -to cat_o[0]
+set_location_assignment PIN_66 -to cat_o[1]
+set_location_assignment PIN_67 -to cat_o[2]
+set_location_assignment PIN_68 -to cat_o[3]
+set_location_assignment PIN_69 -to cat_o[4]
+set_location_assignment PIN_70 -to cat_o[5]
+set_location_assignment PIN_30 -to cat_o[6]
+set_location_assignment PIN_31 -to cat_o[7]
+
+set_location_assignment PIN_60 -to buzzer_o
+
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name LL_ROOT_REGION ON -section_id "Root Region"
+set_global_assignment -name LL_MEMBER_STATE LOCKED -section_id "Root Region"

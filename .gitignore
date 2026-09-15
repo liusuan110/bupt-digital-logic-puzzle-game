@@ -1,0 +1,26 @@
+# Quartus generated databases and incremental compilation data
+db/
+incremental_db/
+output_files/
+
+# Generated reports and workspace state
+*.rpt
+*.summary
+*.smsg
+*.done
+*.pin
+*.qws
+
+# Regenerated programming/debug files
+puzzle_game.pof
+*.sof
+*.jdi
+*.cdf
+
+# Editor and operating-system files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*~
+*.bak
