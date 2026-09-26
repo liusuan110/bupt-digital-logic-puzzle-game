@@ -28,13 +28,19 @@ if (-not (Test-Path -LiteralPath $mapExe) -or -not (Test-Path -LiteralPath $simE
 
 Push-Location $PSScriptRoot
 try {
+    node .\verify_source_contracts.js
+    if ($LASTEXITCODE -ne 0) { throw 'Source contract verification failed.' }
+
     node .\generate_stimuli.js
+    if ($LASTEXITCODE -ne 0) { throw 'Stimulus generation failed.' }
 
     $cases = @(
-        @{ Directory = 'game_ctrl'; Project = 'sim_game_ctrl'; Input = 'game_ctrl_input.vcd'; Result = 'game_ctrl.vcd' },
-        @{ Directory = 'score_ctrl'; Project = 'sim_score_ctrl'; Input = 'score_ctrl_input.vcd'; Result = 'score_ctrl.vcd' },
-        @{ Directory = 'piece_core'; Project = 'sim_piece_core'; Input = 'piece_core_input.vcd'; Result = 'piece_core.vcd' },
-        @{ Directory = 'layout_loader'; Project = 'sim_layout_loader'; Input = 'layout_loader_input.vcd'; Result = 'layout_loader.vcd' }
+        @{ Directory = 'game_ctrl'; Project = 'sim_game_ctrl'; Input = 'stimulus_game_ctrl.vcd'; Result = 'game_ctrl.vcd' },
+        @{ Directory = 'score_ctrl'; Project = 'sim_score_ctrl'; Input = 'stimulus_score_ctrl.vcd'; Result = 'score_ctrl.vcd' },
+        @{ Directory = 'keypad_ctrl'; Project = 'sim_keypad_ctrl'; Input = 'stimulus_keypad_ctrl.vcd'; Result = 'keypad_ctrl.vcd' },
+        @{ Directory = 'buzzer_ctrl'; Project = 'sim_buzzer_ctrl'; Input = 'stimulus_buzzer_ctrl.vcd'; Result = 'buzzer_ctrl.vcd' },
+        @{ Directory = 'piece_core'; Project = 'sim_piece_core'; Input = 'stimulus_piece_core.vcd'; Result = 'piece_core.vcd' },
+        @{ Directory = 'layout_loader'; Project = 'sim_layout_loader'; Input = 'stimulus_layout_loader.vcd'; Result = 'layout_loader.vcd' }
     )
 
     foreach ($case in $cases) {
@@ -47,6 +53,17 @@ try {
             if ($LASTEXITCODE -ne 0) { throw "Functional simulation failed: $($case.Project)" }
 
             Copy-Item -LiteralPath ".\db\$($case.Project).sim.vcd" -Destination "..\results\$($case.Result)" -Force
+            $resultPath = (Resolve-Path -LiteralPath "..\results\$($case.Result)").Path
+            $resultText = [System.IO.File]::ReadAllText($resultPath)
+            $resultText = [System.Text.RegularExpressions.Regex]::Replace(
+                $resultText,
+                '[ \t]+(?=\r?$)',
+                '',
+                [System.Text.RegularExpressions.RegexOptions]::Multiline)
+            [System.IO.File]::WriteAllText(
+                $resultPath,
+                $resultText,
+                [System.Text.UTF8Encoding]::new($false))
         }
         finally {
             Pop-Location
@@ -54,7 +71,11 @@ try {
     }
 
     node .\verify_results.js
+    if ($LASTEXITCODE -ne 0) { throw 'Simulation assertion verification failed.' }
     node .\render_waveforms.js
+    if ($LASTEXITCODE -ne 0) { throw 'Waveform rendering failed.' }
+
+    Write-Host 'All functional simulations verified.'
 }
 finally {
     Pop-Location

@@ -55,13 +55,30 @@ architecture rtl of puzzle_game_top is
     signal pattern_select  : std_logic;
     signal move_accepted   : std_logic;
     signal lock_accepted   : std_logic;
+    signal wrong_confirm   : std_logic;
     signal buzzer_int      : std_logic;
     signal restart_game    : std_logic;
     signal steps_tens      : std_logic_vector(3 downto 0);
     signal steps_ones      : std_logic_vector(3 downto 0);
     signal score_tens      : std_logic_vector(3 downto 0);
     signal score_ones      : std_logic_vector(3 downto 0);
+    signal reset_meta      : std_logic;
+    signal reset_n_sync    : std_logic;
 begin
+    -- SW7 still gates every physical output immediately. Internally, reset is
+    -- asserted asynchronously and released through two clocked stages so all
+    -- state machines leave reset on a clean 50 MHz edge.
+    process (clk_i, sw7_i)
+    begin
+        if sw7_i = '0' then
+            reset_meta   <= '0';
+            reset_n_sync <= '0';
+        elsif rising_edge(clk_i) then
+            reset_meta   <= '1';
+            reset_n_sync <= reset_meta;
+        end if;
+    end process;
+
     restart_game <= '1' when key_valid = '1' and key_code = C_KEY_START and
                              state /= C_STATE_SELF_TEST else '0';
 
@@ -71,7 +88,7 @@ begin
         )
         port map (
             clk_i       => clk_i,
-            reset_n_i   => sw7_i,
+            reset_n_i   => reset_n_sync,
             ce_500us_o  => ce_500us,
             ce_1ms_o    => ce_1ms,
             ce_1s_o     => ce_1s,
@@ -81,7 +98,7 @@ begin
     u_keypad : entity work.keypad_ctrl
         port map (
             clk_i       => clk_i,
-            reset_n_i   => sw7_i,
+            reset_n_i   => reset_n_sync,
             ce_scan_i   => ce_1ms,
             kb_row_i    => kb_row_i,
             kb_col_o    => kb_col_int,
@@ -92,12 +109,12 @@ begin
     u_game_ctrl : entity work.game_ctrl
         port map (
             clk_i            => clk_i,
-            reset_n_i        => sw7_i,
+            reset_n_i        => reset_n_sync,
             ce_1s_i          => ce_1s,
             key_valid_i      => key_valid,
             key_code_i       => key_code,
             level_complete_i => level_complete,
-            level_failed_i   => '0',
+            level_failed_i   => wrong_confirm,
             state_o          => state,
             level_o          => level,
             time_tens_o      => time_tens,
@@ -107,7 +124,7 @@ begin
     u_layout_loader : entity work.layout_loader
         port map (
             clk_i          => clk_i,
-            reset_n_i      => sw7_i,
+            reset_n_i      => reset_n_sync,
             state_i        => state,
             level_i        => level,
             layout_o       => initial_layout,
@@ -120,7 +137,7 @@ begin
     u_piece_core : entity work.piece_core
         port map (
             clk_i            => clk_i,
-            reset_n_i        => sw7_i,
+            reset_n_i        => reset_n_sync,
             state_i          => state,
             level_i          => level,
             key_valid_i      => key_valid,
@@ -134,13 +151,14 @@ begin
             selected_digit_o => selected_digit,
             level_complete_o => level_complete,
             move_accepted_o  => move_accepted,
-            lock_accepted_o  => lock_accepted
+            lock_accepted_o  => lock_accepted,
+            wrong_confirm_o  => wrong_confirm
         );
 
     u_score : entity work.score_ctrl
         port map (
             clk_i            => clk_i,
-            reset_n_i        => sw7_i,
+            reset_n_i        => reset_n_sync,
             restart_i        => restart_game,
             state_i          => state,
             ce_1s_i          => ce_1s,
@@ -153,9 +171,12 @@ begin
         );
 
     u_buzzer : entity work.buzzer_ctrl
+        generic map (
+            G_CLK_HZ => 50000000
+        )
         port map (
             clk_i           => clk_i,
-            reset_n_i       => sw7_i,
+            reset_n_i       => reset_n_sync,
             ce_1ms_i        => ce_1ms,
             restart_i       => restart_game,
             state_i         => state,
@@ -168,7 +189,7 @@ begin
     u_matrix : entity work.matrix_driver
         port map (
             clk_i         => clk_i,
-            reset_n_i     => sw7_i,
+            reset_n_i     => reset_n_sync,
             ce_scan_i     => ce_500us,
             use_row_data_i => piece_mode,
             red_frame_i   => red_frame,
@@ -184,7 +205,7 @@ begin
     u_segments : entity work.seg_driver
         port map (
             clk_i      => clk_i,
-            reset_n_i  => sw7_i,
+            reset_n_i  => reset_n_sync,
             ce_scan_i  => ce_500us,
             digits_i   => digits,
             segments_o => seg_int,

@@ -11,10 +11,17 @@ output_files/
 *.pin
 *.qws
 
+# Legacy Quartus vector files kept open by some GUI sessions.  The canonical
+# reproducible stimuli are simulation/*/stimulus_*.vcd.
+simulation/*/*_input.vcd
+
 # Regenerated programming/debug files (the final POF files are intentionally tracked)
 *.sof
 *.jdi
 *.cdf
+# The canonical generated image is puzzle_game.pof.  Ignore the historical
+# duplicate alias, which may remain locked by an open Quartus session.
+puzzle_game_core.pof
 
 # Superseded Word drafts and local build scratch space
 deliverables/*.docx

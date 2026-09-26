@@ -2,6 +2,7 @@
 // walks. Each printed layout is proven solvable by replaying the inverse path.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const printOnly = process.argv.includes('--print');
 const loaderSource = fs.readFileSync(`${__dirname}/layout_loader.vhd`, 'utf8');
 const packageSource = fs.readFileSync(`${__dirname}/puzzle_game_pkg.vhd`, 'utf8');
 
@@ -63,7 +64,9 @@ for (const [index, target] of targets.entries()) {
   for (const [x, y] of target) frame |= 1n << BigInt(y * 8 + x);
   console.log(`frame: ${frame.toString(16).padStart(16, '0').toUpperCase()}`);
   const frameHex = frame.toString(16).padStart(16, '0').toUpperCase();
-  assert(packageSource.includes(`x"${frameHex}"`), 'target frame differs from VHDL');
+  if (!printOnly) {
+    assert(packageSource.includes(`x"${frameHex}"`), 'target frame differs from VHDL');
+  }
 
   function stateCells(state, piece) {
     return oriented(piece, state[piece].orientation).map(([dx, dy]) =>
@@ -95,7 +98,7 @@ for (const [index, target] of targets.entries()) {
       const choices = [];
       for (let piece = 0; piece < 4; piece++) {
         for (const [dx, dy, rotateStep] of
-             [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1]]) {
+             [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 3]]) {
           const next = clone(state);
           next[piece].x += dx; next[piece].y += dy;
           next[piece].orientation = (next[piece].orientation + rotateStep) & 3;
@@ -129,16 +132,20 @@ for (const [index, target] of targets.entries()) {
     for (const action of layout.path.slice().reverse()) {
       replay[action.piece].x -= action.dx;
       replay[action.piece].y -= action.dy;
+      // Random generation rotates counter-clockwise (step 3); replay uses
+      // the real controller's single clockwise rotation (step 1).
       replay[action.piece].orientation =
-        (replay[action.piece].orientation + (action.rotateStep ? 3 : 0)) & 3;
+        (replay[action.piece].orientation + (action.rotateStep ? 1 : 0)) & 3;
       if (!valid(replay)) throw new Error('invalid replay');
     }
     if (JSON.stringify(replay) !== JSON.stringify(solution)) throw new Error('bad solution');
     const positionHex = positions.toString(16).padStart(6, '0').toUpperCase();
     const orientationHex = orientations.toString(16).padStart(2, '0').toUpperCase();
-    assert(loaderSource.includes(`x"${positionHex}"`), 'layout differs from VHDL');
-    assert(loaderSource.includes(`x"${orientationHex}"`), 'orientation differs from VHDL');
     console.log(`layout ${layoutIndex + 1}: pos=${positionHex} ori=${orientationHex}`);
+    if (!printOnly) {
+      assert(loaderSource.includes(`x"${positionHex}"`), 'layout differs from VHDL');
+      assert(loaderSource.includes(`x"${orientationHex}"`), 'orientation differs from VHDL');
+    }
   }
 }
 

@@ -78,11 +78,29 @@ function expect(actual, expected, label) {
   console.log(`PASS ${label}: ${actual}`);
 }
 
+function expectRisingPeriod(vcd, signal, startNs, endNs, expectedNs, label) {
+  const rises = vcd.risingTimes(signal)
+    .map(time => time / 1000)
+    .filter(time => time >= startNs && time <= endNs);
+  if (rises.length < 3) {
+    throw new Error(`${label}: expected at least three rising edges, got ${rises.length}`);
+  }
+  const periods = rises.slice(1).map((time, index) => time - rises[index]);
+  if (!periods.every(period => period === expectedNs)) {
+    throw new Error(`${label}: expected ${expectedNs} ns, got ${JSON.stringify(periods)}`);
+  }
+  console.log(`PASS ${label}: ${expectedNs} ns (${rises.length} rising edges)`);
+}
+
 const game = parseVcd(path.join(__dirname, 'results', 'game_ctrl.vcd'));
 for (const [ns, state, level, time] of [
   [55, '001', '01', 0], [75, '010', '01', 5], [175, '011', '01', 30],
   [195, '010', '10', 5], [295, '011', '10', 40], [315, '010', '11', 5],
   [415, '011', '11', 50], [435, '100', '11', 50],
+  [475, '010', '01', 5], [575, '011', '01', 30],
+  [595, '101', '01', 30], [615, '010', '01', 5],
+  [715, '011', '01', 30], [1315, '101', '01', 0],
+  [1335, '010', '01', 5],
 ]) {
   expect(game.busAt('state_o', 3, ns * 1000), state, `game state at ${ns} ns`);
   expect(game.busAt('level_o', 2, ns * 1000), level, `game level at ${ns} ns`);
@@ -91,20 +109,61 @@ for (const [ns, state, level, time] of [
 }
 
 const score = parseVcd(path.join(__dirname, 'results', 'score_ctrl.vcd'));
-for (const [ns, steps, points] of [[60, 1, 98], [80, 1, 97], [100, 2, 95], [120, 2, 95], [140, 0, 99]]) {
+for (const [ns, steps, points] of [
+  [60, 1, 98], [80, 1, 97], [100, 2, 95], [120, 2, 95], [140, 0, 99],
+  [2120, 99, 0], [2140, 99, 0], [2160, 99, 0],
+]) {
   const stepBcd = score.busAt('steps_tens_o', 4, ns * 1000) + score.busAt('steps_ones_o', 4, ns * 1000);
   const scoreBcd = score.busAt('score_tens_o', 4, ns * 1000) + score.busAt('score_ones_o', 4, ns * 1000);
   expect(decimalBcd(stepBcd), steps, `steps at ${ns} ns`);
   expect(decimalBcd(scoreBcd), points, `score at ${ns} ns`);
 }
 
+const keypad = parseVcd(path.join(__dirname, 'results', 'keypad_ctrl.vcd'));
+expect(JSON.stringify(keypad.risingTimes('key_valid_o').map(t => t / 1000)),
+  JSON.stringify([1210, 4330]), 'debounced key event times (ns)');
+for (const ns of [1220, 4340]) {
+  expect(Number.parseInt(keypad.busAt('key_code_o', 4, ns * 1000), 2), 7,
+    `decoded key at ${ns} ns`);
+}
+for (const [ns, columns] of [
+  [60, '1110'], [80, '1101'], [140, '1011'], [200, '0111'], [260, '1110'],
+]) {
+  expect(keypad.busAt('kb_col_o', 4, ns * 1000), columns,
+    `keypad column drive at ${ns} ns`);
+}
+
+const buzzer = parseVcd(path.join(__dirname, 'results', 'buzzer_ctrl.vcd'));
+expectRisingPeriod(buzzer, 'buzzer_o', 500, 8500, 240,
+  'movement tone period at scaled 12 kHz clock');
+expectRisingPeriod(buzzer, 'buzzer_o', 11000, 28000, 160,
+  'lock tone period at scaled 12 kHz clock');
+expectRisingPeriod(buzzer, 'buzzer_o', 60000, 86000, 160,
+  'level tone period at scaled 12 kHz clock');
+expectRisingPeriod(buzzer, 'buzzer_o', 130000, 150000, 120,
+  'win tone period at scaled 12 kHz clock');
+expectRisingPeriod(buzzer, 'buzzer_o', 250000, 300000, 480,
+  'lose tone period at scaled 12 kHz clock');
+for (const ns of [40, 30000, 35000, 90000, 95000,
+                  155000, 160000, 190000, 195000,
+                  315000, 325000, 393500]) {
+  expect(buzzer.scalarAt('buzzer_o', ns * 1000), '0',
+    `buzzer silence at ${ns} ns`);
+}
+
 const piece = parseVcd(path.join(__dirname, 'results', 'piece_core.vcd'));
 const moveRisesNs = piece.risingTimes('move_accepted_o').map(t => t / 1000);
 const lockRisesNs = piece.risingTimes('lock_accepted_o').map(t => t / 1000);
-expect(JSON.stringify(moveRisesNs), JSON.stringify([1530, 3730]), 'accepted move pulse times (ns)');
-expect(JSON.stringify(lockRisesNs), JSON.stringify([6250]), 'accepted lock pulse times (ns)');
+const wrongRisesNs = piece.risingTimes('wrong_confirm_o').map(t => t / 1000);
+expect(JSON.stringify(moveRisesNs), JSON.stringify([1570, 3730]), 'accepted move pulse times (ns)');
+expect(JSON.stringify(lockRisesNs), JSON.stringify([6250, 6450]), 'accepted lock pulse times (ns)');
+expect(JSON.stringify(wrongRisesNs), JSON.stringify([1750, 6610]), 'wrong confirm pulse times (ns)');
 console.log('PASS invalid boundary and collision operations produced no acceptance pulse.');
-for (const [ns, selected] of [[1590, 1], [1620, 2], [1660, 3], [1700, 1]]) {
+expect(Number.parseInt(piece.busAt('selected_digit_o', 4, 40 * 1000), 2), 15,
+  'no selected piece before SELECT');
+expect(piece.busAt('green_row_o', 8, 40 * 1000), '00000000',
+  'all pieces red before SELECT');
+for (const [ns, selected] of [[60, 1], [1590, 1], [1620, 2], [1660, 3], [1700, 1]]) {
   expect(Number.parseInt(piece.busAt('selected_digit_o', 4, ns * 1000), 2), selected,
     `selected piece at ${ns} ns`);
 }
@@ -119,15 +178,15 @@ expect(piece.busAt('green_row_o', 8, 6260 * 1000), '00000100',
 
 const layout = parseVcd(path.join(__dirname, 'results', 'layout_loader.vcd'));
 for (const [ns, layoutNo, patternNo, orientation] of [
-  [75, 8, 1, '00000000'],
-  [155, 2, 1, '00000000'],
-  [235, 5, 1, '00000000'],
-  [315, 1, 2, '11011100'],
-  [415, 4, 2, '10110110'],
-  [455, 2, 1, '11101000'],
+  [75, 8, 1, '01101100'],
+  [155, 2, 1, '01110000'],
+  [235, 5, 1, '10000001'],
+  [315, 1, 2, '00101011'],
+  [415, 4, 2, '10011111'],
+  [455, 2, 1, '00111010'],
 ]) {
   expect(Number.parseInt(layout.busAt('layout_digit_o', 4, ns * 1000), 2), layoutNo, `layout number at ${ns} ns`);
   expect(Number.parseInt(layout.busAt('pattern_digit_o', 4, ns * 1000), 2), patternNo, `pattern number at ${ns} ns`);
   expect(layout.busAt('orientation_o', 8, ns * 1000), orientation, `orientation vector at ${ns} ns`);
 }
-console.log('All report simulations verified.');
+console.log('All functional simulation assertions passed.');

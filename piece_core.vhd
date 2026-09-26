@@ -20,17 +20,20 @@ entity piece_core is
         selected_digit_o  : out std_logic_vector(3 downto 0);
         level_complete_o  : out std_logic;
         move_accepted_o   : out std_logic;
-        lock_accepted_o   : out std_logic
+        lock_accepted_o   : out std_logic;
+        wrong_confirm_o   : out std_logic
     );
 end entity;
 
 architecture rtl of piece_core is
     signal previous_state    : t_state_code;
     signal selected_reg      : integer range 0 to 3;
+    signal selected_valid_reg : std_logic;
     signal locked_reg        : std_logic_vector(3 downto 0);
     signal complete_reg      : std_logic;
     signal move_accepted_reg : std_logic;
     signal lock_accepted_reg : std_logic;
+    signal wrong_confirm_reg : std_logic;
 
     signal p0_x : integer range 0 to 7;
     signal p0_y : integer range 0 to 7;
@@ -235,42 +238,69 @@ architecture rtl of piece_core is
         end case;
     end function;
 
-    function at_goal(level_code  : std_logic_vector(1 downto 0);
-                     piece_index : integer;
-                     base_x      : integer;
-                     base_y      : integer;
-                     orientation : integer;
-                     pattern_code : std_logic) return boolean is
+    function normalized_orientation(piece_index : integer;
+                                    orientation : integer) return integer is
+        variable base_offset : integer range 0 to 3;
     begin
-        if orientation /= 0 then
-            return false;
-        elsif level_code = "01" then
+        case piece_index is
+            when 0 => base_offset := 0;
+            when 1 => base_offset := 1;
+            when 2 => base_offset := 3;
+            when others => base_offset := 2;
+        end case;
+        return (orientation + base_offset) mod 4;
+    end function;
+
+    -- Each target is partitioned into a proven set of non-overlapping slots.
+    -- Level 1 keeps its three shape-specific slots. In levels 2 and 3 all four
+    -- pieces are rotations of the same L triomino, so any piece identity may
+    -- occupy a slot when its effective orientation matches. This accepts
+    -- identity-swapped visual solutions without allowing a locally valid but
+    -- globally unsolvable lock.
+    function at_goal(level_code   : std_logic_vector(1 downto 0);
+                     piece_index  : integer;
+                     base_x       : integer;
+                     base_y       : integer;
+                     orientation  : integer;
+                     pattern_code : std_logic) return boolean is
+        variable effective_o : integer range 0 to 3;
+    begin
+        effective_o := normalized_orientation(piece_index, orientation);
+
+        if level_code = "01" then
             case piece_index is
-                when 0 => return base_x = 2 and base_y = 2;
-                when 1 => return base_x = 3 and base_y = 2;
-                when 2 => return base_x = 2 and base_y = 5;
+                when 0 =>
+                    return orientation = 0 and base_x = 2 and base_y = 2;
+                when 1 =>
+                    return orientation = 0 and base_x = 3 and base_y = 2;
+                when 2 =>
+                    -- A 180-degree rotation renders the straight triomino
+                    -- identically, so both equivalent orientations are valid.
+                    return (orientation = 0 or orientation = 2) and
+                           base_x = 2 and base_y = 5;
                 when others => return false;
             end case;
         elsif level_code = "10" then
-            case piece_index is
+            -- Four oriented L triominoes form the hollow 4 x 4 square.
+            case effective_o is
                 when 0 => return base_x = 2 and base_y = 2;
                 when 1 => return base_x = 4 and base_y = 2;
-                when 2 => return base_x = 2 and base_y = 4;
-                when others => return base_x = 4 and base_y = 4;
+                when 2 => return base_x = 4 and base_y = 4;
+                when others => return base_x = 2 and base_y = 4;
             end case;
         elsif pattern_code = '0' then
-            case piece_index is
+            case effective_o is
                 when 0 => return base_x = 1 and base_y = 3;
                 when 1 => return base_x = 5 and base_y = 3;
-                when 2 => return base_x = 4 and base_y = 3;
-                when others => return base_x = 2 and base_y = 3;
+                when 2 => return base_x = 2 and base_y = 3;
+                when others => return base_x = 4 and base_y = 3;
             end case;
         else
-            case piece_index is
+            case effective_o is
                 when 0 => return base_x = 3 and base_y = 2;
                 when 1 => return base_x = 4 and base_y = 3;
-                when 2 => return base_x = 2 and base_y = 3;
-                when others => return base_x = 3 and base_y = 4;
+                when 2 => return base_x = 3 and base_y = 4;
+                when others => return base_x = 2 and base_y = 3;
             end case;
         end if;
     end function;
@@ -318,10 +348,12 @@ begin
         if reset_n_i = '0' then
             previous_state <= C_STATE_SELF_TEST;
             selected_reg <= 0;
+            selected_valid_reg <= '0';
             locked_reg <= (others => '1');
             complete_reg <= '0';
             move_accepted_reg <= '0';
             lock_accepted_reg <= '0';
+            wrong_confirm_reg <= '0';
             p0_x <= 0; p0_y <= 0; p0_o <= 0;
             p1_x <= 0; p1_y <= 0; p1_o <= 0;
             p2_x <= 0; p2_y <= 0; p2_o <= 0;
@@ -344,8 +376,10 @@ begin
             previous_state <= state_i;
             move_accepted_reg <= '0';
             lock_accepted_reg <= '0';
+            wrong_confirm_reg <= '0';
 
             if state_i /= C_STATE_PLAY then
+                selected_valid_reg <= '0';
                 complete_reg <= '0';
                 move_pending_reg <= '0';
                 check_active_reg <= '0';
@@ -353,6 +387,7 @@ begin
                 commit_pending_reg <= '0';
             elsif previous_state /= C_STATE_PLAY then
                 selected_reg <= 0;
+                selected_valid_reg <= '0';
                 complete_reg <= '0';
                 move_pending_reg <= '0';
                 check_active_reg <= '0';
@@ -472,8 +507,15 @@ begin
                     end case;
 
                     if key_code_i = C_KEY_SELECT then
-                        selected_reg <= next_unlocked(selected_reg, locked_reg, level_i);
-                    elsif key_code_i = C_KEY_CONFIRM and locked_reg(selected_reg) = '0' then
+                        if selected_valid_reg = '0' then
+                            selected_reg <= next_unlocked(3, locked_reg, level_i);
+                            selected_valid_reg <= '1';
+                        else
+                            selected_reg <= next_unlocked(selected_reg, locked_reg, level_i);
+                        end if;
+                    elsif selected_valid_reg = '1' and
+                          key_code_i = C_KEY_CONFIRM and
+                          locked_reg(selected_reg) = '0' then
                         if at_goal(level_i, selected_reg, current_x, current_y,
                                    current_o, pattern_i) then
                             lock_accepted_reg <= '1';
@@ -483,10 +525,17 @@ begin
                             if next_locks = "1111" then
                                 complete_reg <= '1';
                             else
-                                selected_reg <= next_unlocked(selected_reg, next_locks, level_i);
+                                -- A new piece becomes active only after the
+                                -- player presses SELECT again.
+                                selected_valid_reg <= '0';
                             end if;
+                        else
+                            -- CONFIRM is a submission: an incorrect position
+                            -- or orientation ends the current game.
+                            wrong_confirm_reg <= '1';
                         end if;
-                    elsif locked_reg(selected_reg) = '0' then
+                    elsif selected_valid_reg = '1' and
+                          locked_reg(selected_reg) = '0' then
                         candidate_x := current_x;
                         candidate_y := current_y;
                         candidate_o := current_o;
@@ -536,7 +585,7 @@ begin
         end if;
     end process;
 
-    process (level_i, selected_reg, locked_reg, scan_row_i,
+    process (level_i, selected_reg, selected_valid_reg, locked_reg, scan_row_i,
              p0_x, p0_y, p0_o, p1_x, p1_y, p1_o,
              p2_x, p2_y, p2_o, p3_x, p3_y, p3_o)
         variable scan_y      : integer range 0 to 7;
@@ -556,20 +605,20 @@ begin
         green_value := (others => '0');
 
         if locked_reg(0) = '1' then red_value := red_value or row0; green_value := green_value or row0;
-        elsif selected_reg = 0 then green_value := green_value or row0;
+        elsif selected_valid_reg = '1' and selected_reg = 0 then green_value := green_value or row0;
         else red_value := red_value or row0;
         end if;
         if locked_reg(1) = '1' then red_value := red_value or row1; green_value := green_value or row1;
-        elsif selected_reg = 1 then green_value := green_value or row1;
+        elsif selected_valid_reg = '1' and selected_reg = 1 then green_value := green_value or row1;
         else red_value := red_value or row1;
         end if;
         if locked_reg(2) = '1' then red_value := red_value or row2; green_value := green_value or row2;
-        elsif selected_reg = 2 then green_value := green_value or row2;
+        elsif selected_valid_reg = '1' and selected_reg = 2 then green_value := green_value or row2;
         else red_value := red_value or row2;
         end if;
         if level_i /= "01" then
             if locked_reg(3) = '1' then red_value := red_value or row3; green_value := green_value or row3;
-            elsif selected_reg = 3 then green_value := green_value or row3;
+            elsif selected_valid_reg = '1' and selected_reg = 3 then green_value := green_value or row3;
             else red_value := red_value or row3;
             end if;
         end if;
@@ -578,8 +627,10 @@ begin
         green_row_o <= green_value;
     end process;
 
-    selected_digit_o <= std_logic_vector(to_unsigned(selected_reg + 1, 4));
+    selected_digit_o <= std_logic_vector(to_unsigned(selected_reg + 1, 4))
+                        when selected_valid_reg = '1' else x"F";
     level_complete_o <= complete_reg;
     move_accepted_o <= move_accepted_reg;
     lock_accepted_o <= lock_accepted_reg;
+    wrong_confirm_o <= wrong_confirm_reg;
 end architecture;

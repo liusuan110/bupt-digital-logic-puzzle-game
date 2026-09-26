@@ -55,36 +55,36 @@ begin
         orientation_o <= (others => '0');
         if level_i = "01" then
             case layout_index_reg is
-                when "000" => layout_o <= x"2E8780";
-                when "001" => layout_o <= x"268700";
-                when "010" => layout_o <= x"2B4140";
-                when "011" => layout_o <= x"AD9180";
-                when "100" => layout_o <= x"4343C0";
-                when "101" => layout_o <= x"671380";
-                when "110" => layout_o <= x"688BC0";
-                when others => layout_o <= x"0AC280";
+                when "000" => layout_o <= x"311980"; orientation_o <= x"D0";
+                when "001" => layout_o <= x"0DA180"; orientation_o <= x"70";
+                when "010" => layout_o <= x"0D11C0"; orientation_o <= x"E0";
+                when "011" => layout_o <= x"2E8C80"; orientation_o <= x"0C";
+                when "100" => layout_o <= x"6CB3C0"; orientation_o <= x"50";
+                when "101" => layout_o <= x"334280"; orientation_o <= x"88";
+                when "110" => layout_o <= x"26A100"; orientation_o <= x"C0";
+                when others => layout_o <= x"625500"; orientation_o <= x"6C";
             end case;
         elsif level_i = "10" then
             case layout_index_reg is
-                when "000" => layout_o <= x"82B15C";
-                when "001" => layout_o <= x"2E811A";
-                when "010" => layout_o <= x"4690AC";
-                when "011" => layout_o <= x"42A66C";
-                when "100" => layout_o <= x"61A0F3";
-                when "101" => layout_o <= x"0690F2";
-                when "110" => layout_o <= x"072ADE";
-                when others => layout_o <= x"263706";
+                when "000" => layout_o <= x"4E2974"; orientation_o <= x"E1";
+                when "001" => layout_o <= x"0A99B4"; orientation_o <= x"8F";
+                when "010" => layout_o <= x"46199B"; orientation_o <= x"85";
+                when "011" => layout_o <= x"04B571"; orientation_o <= x"4F";
+                when "100" => layout_o <= x"2D869C"; orientation_o <= x"81";
+                when "101" => layout_o <= x"228534"; orientation_o <= x"6C";
+                when "110" => layout_o <= x"AB40AE"; orientation_o <= x"8A";
+                when others => layout_o <= x"2625AD"; orientation_o <= x"52";
             end case;
         else
             case pattern_reg & layout_index_reg(1 downto 0) is
-                when "000" => layout_o <= x"1506DE"; orientation_o <= x"D2";
-                when "001" => layout_o <= x"62AC5B"; orientation_o <= x"E8";
-                when "010" => layout_o <= x"0F44CE"; orientation_o <= x"40";
-                when "011" => layout_o <= x"0D29A3"; orientation_o <= x"88";
-                when "100" => layout_o <= x"A642AD"; orientation_o <= x"DC";
-                when "101" => layout_o <= x"029098"; orientation_o <= x"56";
-                when "110" => layout_o <= x"CA3653"; orientation_o <= x"44";
-                when others => layout_o <= x"81B24B"; orientation_o <= x"B6";
+                when "000" => layout_o <= x"2746C5"; orientation_o <= x"3F";
+                when "001" => layout_o <= x"07085C"; orientation_o <= x"3A";
+                when "010" => layout_o <= x"2B3894"; orientation_o <= x"E9";
+                when "011" => layout_o <= x"49DB86"; orientation_o <= x"67";
+                when "100" => layout_o <= x"A22526"; orientation_o <= x"2B";
+                when "101" => layout_o <= x"268564"; orientation_o <= x"6E";
+                when "110" => layout_o <= x"C2269E"; orientation_o <= x"80";
+                when others => layout_o <= x"82342D"; orientation_o <= x"9F";
             end case;
         end if;
     end process;

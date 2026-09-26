@@ -24,6 +24,8 @@ architecture rtl of keypad_ctrl is
     signal held            : std_logic;
     signal press_count     : integer range 0 to G_DEBOUNCE_FRAMES;
     signal release_count   : integer range 0 to G_DEBOUNCE_FRAMES;
+    signal row_meta        : std_logic_vector(3 downto 0);
+    signal row_sync        : std_logic_vector(3 downto 0);
 
     function decode_key(
         column_index : integer;
@@ -70,6 +72,17 @@ begin
     end process;
 
     process (clk_i, reset_n_i)
+    begin
+        if reset_n_i = '0' then
+            row_meta <= (others => '1');
+            row_sync <= (others => '1');
+        elsif rising_edge(clk_i) then
+            row_meta <= kb_row_i;
+            row_sync <= row_meta;
+        end if;
+    end process;
+
+    process (clk_i, reset_n_i)
         variable v_pressed : std_logic;
         variable v_code    : std_logic_vector(3 downto 0);
     begin
@@ -90,9 +103,9 @@ begin
                 v_pressed := frame_pressed;
                 v_code    := frame_code;
 
-                if kb_row_i /= "1111" then
+                if row_sync /= "1111" then
                     v_pressed := '1';
-                    v_code    := decode_key(scan_col, kb_row_i);
+                    v_code    := decode_key(scan_col, row_sync);
                 end if;
 
                 if scan_col = 3 then
@@ -133,4 +146,3 @@ begin
         end if;
     end process;
 end architecture;
-

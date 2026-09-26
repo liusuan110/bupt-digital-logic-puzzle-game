@@ -4,6 +4,12 @@ use ieee.numeric_std.all;
 use work.puzzle_game_pkg.all;
 
 entity buzzer_ctrl is
+    generic (
+        -- The hardware top level keeps the 50 MHz default.  A smaller value
+        -- lets the functional simulation verify tone frequencies and gaps
+        -- without generating millions of clock transitions.
+        G_CLK_HZ : positive := 50000000
+    );
     port (
         clk_i           : in  std_logic;
         reset_n_i       : in  std_logic;
@@ -19,42 +25,50 @@ end entity;
 
 architecture rtl of buzzer_ctrl is
     type t_effect is (E_NONE, E_MOVE, E_LOCK, E_LEVEL, E_WIN, E_LOSE);
+    constant C_MOVE_HALF : positive := G_CLK_HZ / 2000; -- 1.0 kHz
+    constant C_LOCK_HALF : positive := G_CLK_HZ / 3000; -- 1.5 kHz
+    constant C_WIN_HALF  : positive := G_CLK_HZ / 4000; -- 2.0 kHz
+    constant C_LOSE_HALF : positive := G_CLK_HZ / 1000; -- 0.5 kHz
     signal effect_reg     : t_effect;
     signal previous_state : t_state_code;
     signal elapsed_ms     : integer range 0 to 599;
-    signal half_count     : integer range 0 to 49999;
-    signal half_limit     : integer range 1 to 50000;
+    signal half_count     : integer range 0 to C_LOSE_HALF - 1;
+    signal half_limit     : integer range 1 to C_LOSE_HALF;
     signal tone_enabled   : std_logic;
     signal tone_reg       : std_logic;
 begin
-    -- 50 MHz clock: output frequency = 50 MHz / (2 * half_limit).
+    assert G_CLK_HZ >= 4000
+        report "G_CLK_HZ is too low for the buzzer tone divider"
+        severity failure;
+
+    -- Output frequency = G_CLK_HZ / (2 * half_limit).
     -- Silence gaps make the five events distinguishable without storing music.
     process (effect_reg, elapsed_ms)
     begin
         tone_enabled <= '0';
-        half_limit <= 25000; -- 1 kHz movement click
+        half_limit <= C_MOVE_HALF;
         case effect_reg is
             when E_MOVE =>
                 tone_enabled <= '1';
             when E_LOCK =>
-                half_limit <= 16667; -- approximately 1.5 kHz
+                half_limit <= C_LOCK_HALF;
                 if elapsed_ms < 80 or elapsed_ms >= 120 then
                     tone_enabled <= '1';
                 end if;
             when E_LEVEL =>
-                half_limit <= 16667;
+                half_limit <= C_LOCK_HALF;
                 if elapsed_ms < 120 or elapsed_ms >= 170 then
                     tone_enabled <= '1';
                 end if;
             when E_WIN =>
-                half_limit <= 12500; -- 2 kHz
+                half_limit <= C_WIN_HALF;
                 if elapsed_ms < 100 or
                    (elapsed_ms >= 150 and elapsed_ms < 250) or
                    elapsed_ms >= 300 then
                     tone_enabled <= '1';
                 end if;
             when E_LOSE =>
-                half_limit <= 50000; -- 500 Hz
+                half_limit <= C_LOSE_HALF;
                 if elapsed_ms < 250 or elapsed_ms >= 350 then
                     tone_enabled <= '1';
                 end if;
