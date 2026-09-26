@@ -72,11 +72,11 @@
 
 ## LaTeX 课程材料
 
-- [`output/pdf/题目4实际设计方案.pdf`](output/pdf/题目4实际设计方案.pdf)：12 页实际设计方案，包含系统结构、核心算法、资源时序与 5 张 Quartus 原始波形图；
+- [`output/pdf/题目4实际设计方案.pdf`](output/pdf/题目4实际设计方案.pdf)：12 页实际设计方案，包含系统结构、核心算法、资源时序，以及 5 张去除鼠标干扰并叠加黑色判读标记的 Quartus 波形图；
 - [`output/pdf/题目4上板验收答辩速查表.pdf`](output/pdf/题目4上板验收答辩速查表.pdf)：3 页上板步骤、A01--A20 验收表与答辩短答；
 - LaTeX 源码位于 [`deliverables/latex/`](deliverables/latex/)，使用 XeLaTeX 编译。
 
-仓库不提交 Word 工作稿；仿真插图只采用 Quartus 原始完整窗口 PNG，不使用重绘波形代替软件界面。
+仓库不提交 Word 工作稿；仿真插图以 Quartus 原始完整窗口 PNG 为证据底图，不使用重绘波形代替软件界面。正文仅采用去除鼠标遮挡的展示副本，并明确披露修复范围与矢量注解。
 
 ## 编译结果
 
@@ -142,7 +142,7 @@ node .\verify_level3.js
 
 ### 原始 Quartus 波形证据
 
-以下均为 Quartus II 9.1 仿真窗口直接保存的完整 PNG，没有裁剪、重绘或标注：
+以下均为 Quartus II 9.1 仿真窗口直接保存的完整原始 PNG，没有裁剪、重绘或标注：
 
 - [`figures/quartus_raw_sim_game_ctrl.png`](figures/quartus_raw_sim_game_ctrl.png)：状态机、关卡和倒计时；
 - [`figures/quartus_raw_sim_score_ctrl.png`](figures/quartus_raw_sim_score_ctrl.png)：计步与评分；
@@ -150,7 +150,7 @@ node .\verify_level3.js
 - [`figures/quartus_raw_sim_piece_core_color.png`](figures/quartus_raw_sim_piece_core_color.png)：确认锁定前后的红/绿通道；
 - [`figures/quartus_raw_sim_layout_loader.png`](figures/quartus_raw_sim_layout_loader.png)：随机布局、第三关图案和方向装载。
 
-SVG 文件仅用于开发时快速分析，不作为原始软件截图证据。
+原始文件继续作为可追溯证据保留。实际设计方案使用同目录下对应的 `quartus_clean_sim_*.png` 展示副本：只在鼠标箭头与蓝色光晕覆盖的小区域内恢复背景，技术波形、刻度、信号值及其余界面保持原图；编号和虚线说明由 LaTeX 以黑色矢量层叠加。SVG 文件仅用于开发时快速分析，不作为原始软件截图证据。
 
 ## 上板下载与验收
 

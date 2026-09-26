@@ -16,6 +16,7 @@
 \usepackage{hyperref}
 \usepackage{bookmark}
 \usepackage{setspace}
+\usepackage{tikz}
 
 \geometry{left=2.35cm,right=2.35cm,top=2.45cm,bottom=2.35cm,headheight=15pt}
 \setmainfont{Times New Roman}
@@ -68,6 +69,13 @@
 \newcommand{\metric}[2]{\textbf{#1}\quad #2}
 \newcommand{\sectionnote}[1]{%
   \begin{center}\fcolorbox{BUPTBlue}{BUPTLight}{\begin{minipage}{0.91\textwidth}\small #1\end{minipage}}\end{center}}
+\tikzset{
+  waveform mark/.style={circle,draw=black,fill=white,line width=0.45pt,
+    inner sep=0.9pt,font=\sffamily\bfseries\tiny,text=black}
+}
+\newcommand{\waveflag}[2]{%
+  \draw[black,densely dashed,line width=0.35pt] (#1,0.08) -- (#1,0.75);
+  \node[waveform mark] at (#1,0.78) {#2};}
 
 \begin{document}
 
@@ -316,7 +324,7 @@
 
 \section{功能仿真与证据}
 
-仿真使用 Quartus II 9.1 Functional Simulator，四个模块级仿真工程相互独立。状态与计分工程的顶层分别为 \texttt{game\_ctrl}、\texttt{score\_ctrl}；拼片与布局工程的顶层分别为 \texttt{piece\_core}、\texttt{layout\_loader}。测试向量直接产生加速的 \texttt{ce\_1s} 脉冲等效1~s时钟使能，被测核心 RTL 未替换。四个被测模块的结果均导出 VCD，并由自动断言复核。下列五张图片均为 Quartus 原始完整软件界面，仅在 LaTeX 中等比例缩放，没有裁剪或二次标注；其中 \texttt{piece\_core} 分成“动作”和“颜色/锁定”两个观察窗口。
+仿真使用 Quartus II 9.1 Functional Simulator，四个模块级仿真工程相互独立。状态与计分工程的顶层分别为 \texttt{game\_ctrl}、\texttt{score\_ctrl}；拼片与布局工程的顶层分别为 \texttt{piece\_core}、\texttt{layout\_loader}。测试向量直接产生加速的 \texttt{ce\_1s} 脉冲等效1~s时钟使能，被测核心 RTL 未替换。四个被测模块的结果均导出 VCD，并由自动断言复核。仓库保留五张 Quartus 原始完整界面 PNG；正文使用其“去鼠标展示副本”，只修复鼠标箭头及蓝色光晕覆盖的小区域，不裁剪界面、不改变波形、刻度或信号值，并在 LaTeX 中叠加黑色编号与虚线时间标记。其中 \texttt{piece\_core} 分成“动作”和“颜色/锁定”两个观察窗口。
 
 \begingroup
 \setlength{\intextsep}{5pt}
@@ -324,32 +332,64 @@
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.80\textwidth]{quartus_raw_sim_game_ctrl.png}
-  \caption{游戏状态机、三级关卡及倒计时功能仿真原始界面}
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (wave) at (0,0)
+      {\includegraphics[width=0.76\textwidth]{quartus_clean_sim_game_ctrl.png}};
+    \begin{scope}[x={(wave.south east)},y={(wave.north west)}]
+      \waveflag{0.38}{1}\waveflag{0.54}{2}\waveflag{0.58}{3}
+      \waveflag{0.78}{4}\waveflag{0.965}{5}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{状态机与三级倒计时。（1）75~ns进入第一关预览；（2）175~ns进入第一关游戏并装载30~s；（3）195~ns推进第二关；（4）315~ns推进第三关；（5）435~ns进入胜利态}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.80\textwidth]{quartus_raw_sim_score_ctrl.png}
-  \caption{计步、计时扣分和重新开始功能仿真原始界面}
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (wave) at (0,0)
+      {\includegraphics[width=0.76\textwidth]{quartus_clean_sim_score_ctrl.png}};
+    \begin{scope}[x={(wave.south east)},y={(wave.north west)}]
+      \waveflag{0.53}{1}\waveflag{0.63}{2}\waveflag{0.72}{3}\waveflag{0.90}{4}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{计步与评分。（1）首次合法动作后为1步、98分；（2）单独1~s脉冲后为97分；（3）动作与1~s脉冲同周期后为2步、95分；（4）重新开始恢复00步、99分}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.80\textwidth]{quartus_raw_sim_piece_core_actions.png}
-  \caption{拼片选择、旋转、平移、碰撞和锁定功能仿真原始界面}
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (wave) at (0,0)
+      {\includegraphics[width=0.76\textwidth]{quartus_clean_sim_piece_core_actions.png}};
+    \begin{scope}[x={(wave.south east)},y={(wave.north west)}]
+      \waveflag{0.45}{1}\waveflag{0.49}{2}\waveflag{0.68}{3}
+      \waveflag{0.72}{4}\waveflag{0.95}{5}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{拼片动作。（1）合法旋转及1→2→3→1选择序列；（2）越界动作被拒绝；（3）合法右移产生接受脉冲；（4）碰撞动作被拒绝；（5）目标位置确认产生锁定脉冲}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.80\textwidth]{quartus_raw_sim_piece_core_color.png}
-  \caption{选中绿色与锁定黄色对应红绿输出的仿真原始界面}
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (wave) at (0,0)
+      {\includegraphics[width=0.76\textwidth]{quartus_clean_sim_piece_core_color.png}};
+    \begin{scope}[x={(wave.south east)},y={(wave.north west)}]
+      \waveflag{0.45}{1}\waveflag{0.95}{2}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{颜色与锁定。（1）选择循环期间当前拼片仅进入绿色通道；（2）6.25~$\mu$s锁定后目标行红、绿对应位同时为1，点阵视觉效果为黄色}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.80\textwidth]{quartus_raw_sim_layout_loader.png}
-  \caption{覆盖两种图案、多个布局号及非零 ROM 方向向量的仿真原始界面}
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (wave) at (0,0)
+      {\includegraphics[width=0.76\textwidth]{quartus_clean_sim_layout_loader.png}};
+    \begin{scope}[x={(wave.south east)},y={(wave.north west)}]
+      \waveflag{0.36}{1}\waveflag{0.62}{2}\waveflag{0.75}{3}\waveflag{0.91}{4}
+    \end{scope}
+  \end{tikzpicture}
+  \caption{布局装载。（1）第一关布局样本；（2）第二关布局样本；（3）、（4）第三关图案2的两个布局及对应非零 ROM 方向向量}
 \end{figure}
 \endgroup
 
