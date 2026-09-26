@@ -1,0 +1,12 @@
+set_global_assignment -name FAMILY "MAX II"
+set_global_assignment -name DEVICE EPM1270T144C5
+set_global_assignment -name TOP_LEVEL_ENTITY layout_loader
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 9.1
+set_global_assignment -name VHDL_FILE ../../puzzle_game_pkg.vhd
+set_global_assignment -name VHDL_FILE ../../layout_loader.vhd
+
+set_global_assignment -name LAST_QUARTUS_VERSION 9.1
+set_global_assignment -name SIMULATION_MODE FUNCTIONAL
+set_global_assignment -name VECTOR_OUTPUT_FORMAT VCD
+set_global_assignment -name SIM_OVERWRITE_WAVEFORM_INPUTS ON
+set_global_assignment -name INCREMENTAL_VECTOR_INPUT_SOURCE layout_loader_input.vcd

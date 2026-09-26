@@ -48,7 +48,23 @@ architecture rtl of puzzle_game_top is
     signal selected_digit  : std_logic_vector(3 downto 0);
     signal level_complete  : std_logic;
     signal piece_mode      : std_logic;
+    signal initial_layout  : std_logic_vector(23 downto 0);
+    signal initial_orientation : std_logic_vector(7 downto 0);
+    signal layout_digit    : std_logic_vector(3 downto 0);
+    signal pattern_digit   : std_logic_vector(3 downto 0);
+    signal pattern_select  : std_logic;
+    signal move_accepted   : std_logic;
+    signal lock_accepted   : std_logic;
+    signal buzzer_int      : std_logic;
+    signal restart_game    : std_logic;
+    signal steps_tens      : std_logic_vector(3 downto 0);
+    signal steps_ones      : std_logic_vector(3 downto 0);
+    signal score_tens      : std_logic_vector(3 downto 0);
+    signal score_ones      : std_logic_vector(3 downto 0);
 begin
+    restart_game <= '1' when key_valid = '1' and key_code = C_KEY_START and
+                             state /= C_STATE_SELF_TEST else '0';
+
     u_tick_gen : entity work.tick_gen
         generic map (
             G_CLK_HZ => 50000000
@@ -88,6 +104,19 @@ begin
             time_ones_o      => time_ones
         );
 
+    u_layout_loader : entity work.layout_loader
+        port map (
+            clk_i          => clk_i,
+            reset_n_i      => sw7_i,
+            state_i        => state,
+            level_i        => level,
+            layout_o       => initial_layout,
+            orientation_o  => initial_orientation,
+            pattern_o      => pattern_select,
+            layout_digit_o => layout_digit,
+            pattern_digit_o => pattern_digit
+        );
+
     u_piece_core : entity work.piece_core
         port map (
             clk_i            => clk_i,
@@ -96,11 +125,44 @@ begin
             level_i          => level,
             key_valid_i      => key_valid,
             key_code_i       => key_code,
+            layout_i         => initial_layout,
+            orientation_i    => initial_orientation,
+            pattern_i        => pattern_select,
             scan_row_i       => matrix_scan_row,
             red_row_o        => piece_red_row,
             green_row_o      => piece_grn_row,
             selected_digit_o => selected_digit,
-            level_complete_o => level_complete
+            level_complete_o => level_complete,
+            move_accepted_o  => move_accepted,
+            lock_accepted_o  => lock_accepted
+        );
+
+    u_score : entity work.score_ctrl
+        port map (
+            clk_i            => clk_i,
+            reset_n_i        => sw7_i,
+            restart_i        => restart_game,
+            state_i          => state,
+            ce_1s_i          => ce_1s,
+            level_complete_i => level_complete,
+            move_accepted_i  => move_accepted,
+            steps_tens_o     => steps_tens,
+            steps_ones_o     => steps_ones,
+            score_tens_o     => score_tens,
+            score_ones_o     => score_ones
+        );
+
+    u_buzzer : entity work.buzzer_ctrl
+        port map (
+            clk_i           => clk_i,
+            reset_n_i       => sw7_i,
+            ce_1ms_i        => ce_1ms,
+            restart_i       => restart_game,
+            state_i         => state,
+            level_i         => level,
+            move_accepted_i => move_accepted,
+            lock_accepted_i => lock_accepted,
+            buzzer_o        => buzzer_int
         );
 
     u_matrix : entity work.matrix_driver
@@ -132,7 +194,9 @@ begin
     piece_mode <= '1' when state = C_STATE_PLAY else '0';
 
     process (state, level, time_tens, time_ones, blink_2hz,
-             selected_digit)
+             selected_digit, layout_digit, pattern_digit, pattern_select,
+             steps_tens, steps_ones,
+             score_tens, score_ones)
     begin
         digits     <= (others => '1'); -- x"F" means blank in every digit.
         red_frame  <= (others => '0');
@@ -152,23 +216,43 @@ begin
 
             when C_STATE_PREVIEW =>
                 digits(31 downto 28) <= time_ones;
+                digits(27 downto 24) <= layout_digit; -- Random layout 1..8
+                digits(23 downto 20) <= pattern_digit; -- Target pattern 1..2
                 digits(3 downto 0)   <= "00" & level;
                 if level = "01" then
                     red_frame <= C_TARGET_LEVEL1;
-                else
+                elsif level = "10" then
                     red_frame <= C_TARGET_LEVEL2;
+                elsif pattern_select = '0' then
+                    red_frame <= C_TARGET_LEVEL3_A;
+                else
+                    red_frame <= C_TARGET_LEVEL3_B;
                 end if;
 
             when C_STATE_PLAY =>
                 digits(31 downto 28) <= selected_digit; -- Selected piece 1..4
+                digits(27 downto 24) <= layout_digit;   -- Layout 1..8
+                digits(23 downto 20) <= pattern_digit;  -- Target pattern 1..2
                 digits(19 downto 16) <= time_tens; -- DISP4
                 digits(15 downto 12) <= time_ones; -- DISP3
+                digits(11 downto 8)  <= steps_tens; -- DISP2
+                digits(7 downto 4)   <= steps_ones; -- DISP1
                 digits(3 downto 0)   <= "00" & level;
 
             when C_STATE_WIN =>
+                digits(31 downto 28) <= score_tens; -- DISP7/6: score
+                digits(27 downto 24) <= score_ones;
+                digits(15 downto 12) <= steps_tens; -- DISP3/2: steps
+                digits(11 downto 8)  <= steps_ones;
+                digits(3 downto 0)   <= "00" & level;
                 green_frame <= C_WIN_GREEN;
 
             when C_STATE_LOSE =>
+                digits(31 downto 28) <= score_tens;
+                digits(27 downto 24) <= score_ones;
+                digits(15 downto 12) <= steps_tens;
+                digits(11 downto 8)  <= steps_ones;
+                digits(3 downto 0)   <= "00" & level;
                 red_frame <= C_LOSE_RED;
 
             when others =>
@@ -183,5 +267,5 @@ begin
     matrix_col_g_o <= matrix_grn_int when sw7_i = '1' else (others => '0');
     seg_o          <= seg_int        when sw7_i = '1' else (others => '0');
     cat_o          <= cat_int        when sw7_i = '1' else (others => '1');
-    buzzer_o       <= '0'; -- Reserved for the sound enhancement.
+    buzzer_o       <= buzzer_int when sw7_i = '1' else '0';
 end architecture;

@@ -1,0 +1,459 @@
+\documentclass[UTF8,a4paper,11pt,fontset=none]{ctexart}
+
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{setspace}
+
+\geometry{left=2.35cm,right=2.35cm,top=2.45cm,bottom=2.35cm,headheight=15pt}
+\setmainfont{Times New Roman}
+\setCJKmainfont[AutoFakeBold=2.0]{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\setsansfont{Arial}
+\linespread{1.28}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.15em}
+\setlist{nosep,leftmargin=2em}
+\graphicspath{{../assets/}{../../figures/}}
+
+\definecolor{BUPTBlue}{HTML}{000000}
+\definecolor{BUPTLight}{HTML}{F1F1F1}
+\definecolor{WarmGold}{HTML}{555555}
+\definecolor{SoftGray}{HTML}{F5F5F5}
+\definecolor{PassGreen}{HTML}{000000}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black,
+  pdfauthor={刘稣安},
+  pdftitle={题目4实际设计方案——简易拼图游戏}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 北京邮电大学·数字逻辑课程设计}
+\fancyhead[R]{\small 题目4：简易拼图游戏}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\titleformat{\section}{\sffamily\bfseries\Large\color{BUPTBlue}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{BUPTBlue}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{BUPTBlue}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.45em}
+
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.28}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newcommand{\keytag}[1]{\colorbox{BUPTLight}{\strut\textsf{#1}}}
+\newcommand{\metric}[2]{\textbf{#1}\quad #2}
+\newcommand{\sectionnote}[1]{%
+  \begin{center}\fcolorbox{BUPTBlue}{BUPTLight}{\begin{minipage}{0.91\textwidth}\small #1\end{minipage}}\end{center}}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    \vspace*{1.6cm}
+    {\sffamily\bfseries\fontsize{25pt}{32pt}\selectfont 北京邮电大学\par}
+    \vspace{0.55cm}
+    {\sffamily\fontsize{17pt}{24pt}\selectfont 数字逻辑课程设计\par}
+    \vspace{1.7cm}
+    {\color{BUPTBlue}\rule{0.82\textwidth}{1.2pt}}\\[0.75cm]
+    {\sffamily\bfseries\fontsize{27pt}{36pt}\selectfont 题目4实际设计方案\par}
+    \vspace{0.4cm}
+    {\sffamily\bfseries\fontsize{20pt}{28pt}\selectfont 简易拼图游戏\par}
+    \vspace{0.75cm}
+    {\color{BUPTBlue}\rule{0.82\textwidth}{1.2pt}}
+
+    \vfill
+    \renewcommand{\arraystretch}{1.65}
+    \begin{tabular}{>{\sffamily\bfseries}r l}
+      姓名： & 刘稣安 \\
+      学号： & 2024210879 \\
+      班级： & 2024211204 \\
+      目标器件： & Intel/Altera MAX II EPM1270T144C5 \\
+      开发环境： & Quartus II 9.1 \\
+    \end{tabular}
+    \vfill
+    {\large 2026年9月\par}
+  \end{center}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{Roman}
+\setcounter{page}{1}
+\begingroup
+\small
+\setstretch{0.94}
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+
+\section{设计概述}
+
+\subsection{设计目标}
+
+本设计在 MAX II 实验平台上实现一套可独立运行的简易拼图游戏。玩家通过板载 $4\times4$ 矩阵键盘选择拼图片、平移和顺时针旋转；系统在 $8\times8$ 红绿双色点阵上实时显示拼片状态，并通过八位数码管给出关卡、剩余时间、布局号、图案号、已用步数和最终得分。RTL 设计同时包含边界检查、逐像素碰撞检查、目标锁定、三级关卡、LFSR 布局/图案选择、第三关中与所选 ROM 条目绑定的初始方向以及蜂鸣器提示等功能。
+
+\sectionnote{本文件是“实际设计方案”，重点说明已写入 RTL 的体系结构、核心算法、软件仿真、布局脚本检查、综合适配与静态时序结果，以及待执行的上板验收方法。Programmer 下载和 A01--A20 板级现象尚未在本文中标记为完成。}
+
+\subsection{最终功能边界}
+
+\begin{table}[H]
+  \centering
+  \caption{功能范围与实现状态}
+  \begin{tabularx}{\textwidth}{L{3.0cm}Y C{2.0cm}}
+    \toprule
+    功能类别 & 实现内容 & 状态 \\
+    \midrule
+    基础交互 & 键盘扫描与消抖，拼片选择、四方向移动、确认锁定 & RTL已实现 \\
+    合法性检查 & 边界检查、拼片间逐像素碰撞检查、错误确认忽略 & RTL已实现 \\
+    显示 & 红色未选拼片、绿色当前拼片、黄色锁定拼片；数码管状态字段 & RTL已实现 \\
+    提高要求 & 90°顺时针旋转、三关流程、多布局、第三关双图案选择 & RTL已实现 \\
+    扩展功能 & 99分制计分、累计步数、差异化蜂鸣器音效 & RTL已实现 \\
+    软件层证据 & 四组 Quartus 功能仿真、VCD自动断言、布局脚本回放 & 已完成 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{平台与工程配置}
+
+\begin{table}[H]
+  \centering
+  \caption{硬件与工具链配置}
+  \begin{tabularx}{\textwidth}{L{3.1cm}Y}
+    \toprule
+    项目 & 配置 \\
+    \midrule
+    目标器件 & EPM1270T144C5，MAX II 系列 \\
+    系统时钟 & 50 MHz，20 ns 周期，单时钟域 \\
+    复位/使能 & SW7，高电平工作；关闭时立即对外设输出消隐 \\
+    输入设备 & $4\times4$ 矩阵键盘 \\
+    输出设备 & $8\times8$ 红绿双色点阵、八位数码管、蜂鸣器 \\
+    开发工具 & Quartus II 9.1 Build 222，VHDL \\
+    顶层实体 & \texttt{puzzle\_game\_top} \\
+    配置文件 & \texttt{puzzle\_game\_core.pof} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{总体体系结构}
+
+\subsection{模块划分与数据流}
+
+系统采用“单时钟、多时钟使能”的同步结构。\texttt{tick\_gen} 从 50 MHz 主时钟产生 500~$\mu$s、1~ms、1~s 周期使能脉冲及 \texttt{blink\_2hz\_o} 闪烁电平信号；各模块仍在同一主时钟沿更新，从结构上避免了派生时钟造成的跨时钟域问题。键盘每1~ms扫描一列，完整扫描周期4~ms，经5帧稳定判定后产生一次按键事件；点阵与数码管每500~$\mu$s切换一行/位，完整刷新周期4~ms。键盘事件先驱动游戏控制状态机和拼片核心，合法操作脉冲再同步送往计分与音效模块。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{system_architecture.png}
+  \caption{简易拼图游戏系统总体框图}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{主要 VHDL 模块职责}
+  \begin{tabularx}{\textwidth}{L{3.2cm}Y}
+    \toprule
+    模块 & 主要职责 \\
+    \midrule
+    \texttt{tick\_gen} & 产生键盘、显示和倒计时所需的周期使能，以及2~Hz闪烁信号 \\
+    \texttt{keypad\_ctrl} & 逐列扫描矩阵键盘，完成消抖并输出单周期按键事件 \\
+    \texttt{game\_ctrl} & 管理自检、待机、预览、游戏、胜利和失败状态，控制三级倒计时 \\
+    \texttt{layout\_loader} & 8位 LFSR 锁存布局索引与第三关图案；第三关方向由所选 ROM 条目给出 \\
+    \texttt{piece\_core} & 管理四块拼片坐标/方向/锁定状态，执行选择、移动、旋转、碰撞和锁定 \\
+    \texttt{score\_ctrl} & 统计合法操作步数，按时间和步数从99分递减 \\
+    \texttt{buzzer\_ctrl} & 根据移动、锁定、过关、胜利和失败产生差异化音效 \\
+    \texttt{matrix\_driver} & 逐行扫描双色点阵，输出红绿两路列数据 \\
+    \texttt{seg\_driver} & 动态扫描八位数码管并完成十六进制段码映射 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{控制状态机}
+
+系统包含 \texttt{SELF\_TEST}、\texttt{STANDBY}、\texttt{PREVIEW}、\texttt{PLAY}、\texttt{WIN} 与 \texttt{LOSE} 六个状态。上电自检持续约2~s，随后进入待机；按 \keytag{7} 后从第一关预览开始，预览5~s后进入游戏。第一、二关完成时进入下一关预览，第三级完成则进入胜利状态；倒计时归零进入失败状态。除自检外，按 \keytag{7} 会回到第一关预览，并清零累计步数、恢复99分。布局加载器只在状态边沿进入 \texttt{PREVIEW} 时锁存新表项；因此若已经处于 \texttt{PREVIEW}，再次按 \keytag{7} 不会重新锁存布局，演示布局变化应从待机、游戏或胜负状态按键进入预览。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{state_machine.png}
+  \caption{游戏控制状态转移图}
+\end{figure}
+
+\section{人机交互与显示约定}
+
+\subsection{键盘映射}
+
+\begin{table}[H]
+  \centering
+  \caption{游戏按键定义}
+  \begin{tabularx}{\textwidth}{C{1.6cm}L{3.0cm}Y}
+    \toprule
+    按键 & 功能 & 说明 \\
+    \midrule
+    \keytag{7} & 开始/重新开始 & 回到第一关预览；预览态内再次按下不会重新锁存布局 \\
+    \keytag{5} & 选择拼片 & 在未锁定拼片间循环选择，不计步 \\
+    \keytag{8}/\keytag{2} & 上移/下移 & 只有合法移动才提交并计1步 \\
+    \keytag{4}/\keytag{6} & 左移/右移 & 越界或发生碰撞时忽略 \\
+    \keytag{0} & 顺时针旋转90° & 旋转后不越界、不碰撞才生效并计1步 \\
+    \keytag{9} & 确认锁定 & 仅当拼片位于自己的目标位置且方向正确时有效 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{点阵颜色语义}
+
+点阵使用红、绿两路列数据组合出三种语义颜色：未选中的可移动拼片仅点亮红色；当前选中拼片仅点亮绿色；已经正确确认的拼片同时点亮红、绿通道，视觉上呈黄色。这样无需额外提示图形即可让玩家直接判断当前操作对象和锁定进度。胜利图案使用绿色显示，失败图案使用红色显示。
+
+\subsection{数码管字段}
+
+\begin{table}[H]
+  \centering
+  \caption{八位数码管在各状态下的字段分配}
+  \small
+  \begin{tabularx}{\textwidth}{L{2.0cm}Y}
+    \toprule
+    状态 & DISP7 至 DISP0 的显示含义 \\
+    \midrule
+    自检 & 八位全显示“8”，与点阵黄闪同步检查输出通道 \\
+    待机 & DISP7 显示5，DISP0 显示1，其余消隐 \\
+    预览 & DISP7=预览秒数，DISP6=布局编号，DISP5=图案编号，DISP0=关卡 \\
+    游戏 & DISP7=当前拼片，DISP6=布局，DISP5=图案，DISP4--3=剩余时间，DISP2--1=累计步数，DISP0=关卡 \\
+    胜利/失败 & DISP7--6=得分，DISP3--2=总步数，DISP0=当前关卡 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+第一、二关布局号范围为1--8，图案号固定为1；第三关布局号范围为1--4，图案号为1或2。连续两局允许随机到相同编号，这不构成功能异常。
+
+\section{核心拼片算法}
+
+\subsection{内部状态表示}
+
+系统固定管理四个拼片槽位。每个槽位保存左上角坐标、方向和锁定标志；关卡开始时，从布局加载模块装载24位坐标布局和8位方向数据。第一关实际使用三块拼片，第四槽位逻辑上预锁定；第二、三关使用四块。点阵每次扫描某一行时，\texttt{piece\_core} 根据拼片几何形状、当前位置与方向实时生成对应行的红/绿像素，而不保存完整帧缓存，从而节省逻辑资源。
+
+\subsection{选择与移动处理}
+
+选择键只改变当前拼片索引，并跳过已锁定对象。方向键到来时，模块先形成候选坐标，并依据候选方向的包围框完成边界判断；候选包围框未越界后，再分周期扫描其 $3\times3$ 局部区域，并与其余有效拼片逐点比较。只有候选位置全部合法，才在检查结束时提交新坐标并拉高 \texttt{move\_accepted} 一个时钟周期；非法操作不改变状态、不计步且静音。
+
+\subsection{90°旋转}
+
+旋转以当前拼片包围框左上角为基准，方向按 $0\rightarrow1\rightarrow2\rightarrow3\rightarrow0$ 循环。算法先对拼片局部像素坐标作顺时针变换并按新包围框判界；若未越界，再分多个时钟周期完成候选区域与其他有效拼片的逐点碰撞检查。旋转成功与平移共用 \texttt{move\_accepted} 脉冲，因此自然接入计步和短音提示；检查失败则保持原方向。
+
+\subsection{碰撞检查流水线}
+
+为满足 50 MHz 时序，拼片动作采用“请求锁存—逐像素扫描—原子提交”的三阶段处理：
+
+\begin{enumerate}
+  \item 锁存按键、当前拼片、候选坐标和候选方向，并先按候选包围框判断是否越过 $8\times8$ 边界；
+  \item 对未越界候选的 $3\times3$ 局部区域分周期扫描，与其余有效拼片的占用像素逐点比较；
+  \item 若全过程无冲突则一次性更新寄存器，否则丢弃候选状态。
+\end{enumerate}
+
+该方法把较长的组合判断拆解到多个周期，代价是一次操作存在短暂处理延迟，但按键事件本身远慢于 50 MHz，因此不影响实际交互。
+
+\subsection{目标确认与完成判定}
+
+确认键不会“吸附”拼片。系统要求当前拼片坐标与预定目标坐标一致、方向恢复为目标方向0且尚未锁定，才置位锁定标志并输出 \texttt{lock\_accepted}。所有有效槽位均锁定时产生 \texttt{level\_complete}，由状态机推进关卡；第一关未使用的第四槽位预先视为完成。无论确认是否成功，确认动作本身均不计步、不扣动作分；错误确认仅被忽略且不播放音效，\texttt{PLAY} 中的每秒计时扣分仍独立进行。
+
+\section{关卡选择机制与可解性}
+
+\subsection{三级目标图案}
+
+\begin{table}[H]
+  \centering
+  \caption{关卡配置}
+  \begin{tabularx}{\textwidth}{C{1.3cm}L{3.6cm}C{2.0cm}C{2.0cm}Y}
+    \toprule
+    关卡 & 目标图案 & 限时 & 布局数 & 选择内容 \\
+    \midrule
+    1 & $3\times4$ 实心矩形 & 30 s & 8 & 初始布局 \\
+    2 & $4\times4$ 空心方框 & 40 s & 8 & 初始布局 \\
+    3 & $6\times2$ 实心矩形或紧凑十字 & 50 s & 每图案4 & LFSR选图案/布局；方向随ROM条目 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{LFSR 伪随机选择}
+
+\texttt{layout\_loader} 内部8位最大长度 LFSR 以 \texttt{0xA5} 为种子，反馈抽头为7、5、4、3，周期为255。它在系统运行期间持续更新，仅在进入 \texttt{PREVIEW} 时锁存布局索引和第三关图案位。第一、二关方向固定为0；第三关方向向量与所选“图案+布局”ROM 条目一一绑定，并非每块拼片独立取随机数。该方法无需额外输入熵源，硬件开销较小；其定位是确定性的伪随机多样性，不是密码学随机数。
+
+\subsection{布局可解性脚本检查}
+
+第一、二关共16组布局由完成状态反向执行一系列合法移动得到；第三关8组布局由对应目标图案反向执行平移与旋转得到。工程中的 \texttt{verify\_layouts.js} 和 \texttt{verify\_level3.js} 已按软件几何模型重放逆向路径，检查边界、碰撞、方向、目标帧与 LFSR 的255状态周期。这说明24个 ROM 候选项在该模型下均存在已知合法路径；它不替代 RTL 功能仿真，更不等同于板级操作已经完成。
+
+\section{计步、评分与音效}
+
+\subsection{计步与99分制}
+
+每局从99分开始，三关之间连续累计。只有在 \texttt{PLAY} 状态中，每经过1~s扣1分，每次成功平移或旋转再扣1分，最低保持0分。只有 \texttt{move\_accepted} 才计步；选择、确认（包括正确锁定）、越界和碰撞均不计步，也不触发动作扣分。若得分大于0，单个成功动作通常扣1分；若该动作与1~s计时脉冲同周期到达，则动作与计时两项可合计扣2分。显示步数饱和在99，但超过99后的合法动作仍会继续触发扣分逻辑。关卡完成的同一周期屏蔽时间扣分，避免在切换边界多扣1分。
+
+\subsection{蜂鸣器反馈}
+
+蜂鸣器输出位于 PIN\_60。成功移动/旋转为短音，正确锁定为双音，过关、最终胜利和失败分别使用不同节奏；重新开始会停止旧音效。上板前需将蜂鸣器附近的 BEEP 开关拨至 ON，并用旁边电位器调节音量。
+
+\section{功能仿真与证据}
+
+仿真使用 Quartus II 9.1 Functional Simulator，四个模块级仿真工程相互独立。状态与计分工程的顶层分别为 \texttt{game\_ctrl}、\texttt{score\_ctrl}；拼片与布局工程的顶层分别为 \texttt{piece\_core}、\texttt{layout\_loader}。测试向量直接产生加速的 \texttt{ce\_1s} 脉冲等效1~s时钟使能，被测核心 RTL 未替换。四个被测模块的结果均导出 VCD，并由自动断言复核。下列五张图片均为 Quartus 原始完整软件界面，仅在 LaTeX 中等比例缩放，没有裁剪或二次标注；其中 \texttt{piece\_core} 分成“动作”和“颜色/锁定”两个观察窗口。
+
+\begingroup
+\setlength{\intextsep}{5pt}
+\captionsetup{skip=3pt}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{quartus_raw_sim_game_ctrl.png}
+  \caption{游戏状态机、三级关卡及倒计时功能仿真原始界面}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{quartus_raw_sim_score_ctrl.png}
+  \caption{计步、计时扣分和重新开始功能仿真原始界面}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{quartus_raw_sim_piece_core_actions.png}
+  \caption{拼片选择、旋转、平移、碰撞和锁定功能仿真原始界面}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{quartus_raw_sim_piece_core_color.png}
+  \caption{选中绿色与锁定黄色对应红绿输出的仿真原始界面}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{quartus_raw_sim_layout_loader.png}
+  \caption{覆盖两种图案、多个布局号及非零 ROM 方向向量的仿真原始界面}
+\end{figure}
+\endgroup
+
+\begin{table}[H]
+  \centering
+  \caption{软件证据的判读范围}
+  \small
+  \begin{tabularx}{\textwidth}{L{2.8cm}Y Y}
+    \toprule
+    证据 & 当前结果 & 不应外推的结论 \\
+    \midrule
+    \texttt{game\_ctrl}功能仿真 & 在给定刺激下观察到六状态转移、30/40/50~s装载与三级推进 & 不证明实体按键、1~s分频或板上显示已工作 \\
+    \texttt{score\_ctrl}功能仿真 & 当前断言覆盖99→98→97→95及重新开始恢复99 & 不代表所有长时间饱和边界均已板测 \\
+    \texttt{piece\_core}功能仿真 & 当前刺激覆盖选择序列、合法旋转/右移、越界/碰撞拒绝、锁定脉冲与红绿输出组合 & 红绿输出位只证明数字逻辑，实际点阵颜色仍待观察 \\
+    \texttt{layout\_loader}功能仿真 & 当前刺激覆盖两种图案、多个布局号，以及随 ROM 条目输出的非零方向向量 & 不表示方向对每块拼片独立随机，也不保证连续两局不同 \\
+    布局回放脚本 & 24个 ROM 候选项在软件几何模型下有已知解路径 & 不替代 RTL 仿真、静态时序或实物操作 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{综合、适配与时序结果}
+
+最终工程于2026年9月26日在 Quartus II 9.1 完成 Full Compilation，结果如下。
+
+\begin{table}[H]
+  \centering
+  \caption{最终编译与时序指标}
+  \begin{tabularx}{\textwidth}{L{4.2cm}Y}
+    \toprule
+    指标 & 最终结果 \\
+    \midrule
+    编译状态 & Successful，0 errors，3 warnings \\
+    逻辑单元 & 1214 / 1270（96\%） \\
+    寄存器 & 269 / 1270（21\%） \\
+    用户引脚 & 51 / 116（44\%） \\
+    50 MHz 建立时间约束 & 实际 Fmax 56.22 MHz，周期17.788 ns \\
+    最差建立裕量 & +2.212 ns \\
+    最差保持裕量 & +1.658 ns \\
+    失败路径 & 0 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Classic Timing Analyzer 对受 \texttt{clk\_i} 约束的内部寄存器路径给出 Fmax 56.22 MHz，建立与保持裕量均为正，说明这些内部同步路径满足50 MHz约束。该结论属于静态时序分析，不是功能正确性或板级外设正确性的证明。逻辑单元已使用96\%，资源余量很小，因此最终版本不再追加“目标位置提示”等非题目要求功能，以降低重新布局布线后的适配和时序风险。
+
+编译界面计入的3条 warning 中，父级“输出引脚恒定”提示与其子级 \texttt{seg\_o[7]} 恒为0提示属于同一事项，原因是小数点未使用，属于预期行为；另一条来自 Classic Timing Analyzer 的 undefined clock 提示。外部输入/输出的 tsu、tco、tpd 没有设置 Required Time，因此编译通过不能代替键盘、点阵和数码管的板级电气验证。
+
+\subsection{主要引脚分配}
+
+\begin{table}[H]
+  \centering
+  \caption{板级接口与引脚组}
+  \small
+  \begin{tabularx}{\textwidth}{L{3.1cm}L{4.0cm}Y}
+    \toprule
+    接口 & 端口/引脚 & 用途 \\
+    \midrule
+    主时钟 & \texttt{clk\_i}=PIN\_18 & 50 MHz 系统时钟 \\
+    使能开关 & \texttt{sw7\_i}=PIN\_125 & 高电平运行，低电平立即消隐 \\
+    矩阵键盘列 & PIN\_117--120 & 四列扫描输出 \\
+    矩阵键盘行 & PIN\_111--114 & 四行采样输入 \\
+    点阵行 & PIN\_1--8 & 八行动态扫描 \\
+    点阵红列 & PIN\_11--16、21、22 & 红色像素数据 \\
+    点阵绿列 & PIN\_38--45 & 绿色像素数据 \\
+    数码管段选 & PIN\_51、52、53、55、57、58、59、62 & 八段输出 \\
+    数码管位选 & PIN\_30、31、63、66--70 & 八位动态扫描 \\
+    蜂鸣器 & \texttt{buzzer\_o}=PIN\_60 & 音效输出 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{上板实施与验收计划}
+
+\subsection{下载前检查}
+
+\begin{enumerate}
+  \item 确认板卡供电与 USB-Blaster/JTAG 连接稳定，器件为 EPM1270T144C5；
+  \item 使用与当前源码和编译报告一致的 \texttt{puzzle\_game\_core.pof}；
+  \item Programmer 选择 Program/Configure，下载完成后确认进度100\%；
+  \item SW7 先置关闭，BEEP 开关按需要置 ON，音量电位器先调至中低位置；
+  \item 打开 SW7，观察2~s黄闪自检后进入待机显示。
+\end{enumerate}
+
+\subsection{核心验收顺序}
+
+建议按“自检与重启—键位与颜色—边界/碰撞—旋转—锁定—三级布局/图案选择—计分与音效—超时失败”的顺序验证。每项都同时观察点阵、数码管与蜂鸣器，尤其确认非法动作不计步、不发声且不改变拼片位置；正确锁定后拼片必须显示黄色且不能再次移动。
+
+\section{限制、风险与结论}
+
+\begin{itemize}
+  \item 随机化来自确定性的8位 LFSR，连续两局允许得到相同布局或图案；
+  \item 初始方向只在第三关随 ROM 布局项变化，并非对每块拼片独立取随机数；同一图案和布局会得到同一方向向量；
+  \item 非法移动与错误确认采用“忽略”策略，不额外进入失败状态；顶层失败输入固定为0，实际失败路径是倒计时归零；
+  \item 资源利用率达到96\%，后续改动应优先优化现有逻辑，而不是继续堆叠功能；
+  \item 当前功能仿真断言在既定刺激范围内均为PASS，受约束的内部静态时序路径无失败项；矩阵键盘电气极性、点阵方向、蜂鸣器音量及完整操作流程仍须以上板结果为准。
+\end{itemize}
+
+综上，当前 RTL 已形成输入、控制、拼片运算、关卡选择、显示、评分和音效闭环；所列关键测试点具有可复现的功能仿真证据，布局候选项具有脚本回放记录，受 \texttt{clk\_i} 约束的内部路径在静态时序报告中无失败项。上述结果支持进入下载与板级验收阶段，但不能预先替代 Programmer 结果或实物现象。
+
+最终 \texttt{puzzle\_game\_core.pof} 与工程生成的 \texttt{puzzle\_game.pof} 完全一致，其 SHA-256 如下：
+\begin{center}
+  \small\texttt{F58C6AC75B128078F839ED9007BF4A5E}\\[-0.15em]
+  \small\texttt{AA8B1803F147A584B098D99A267DD172}
+\end{center}
+本文不把软件验证表述为板测通过；Programmer 100\% 与 A01--A20 结果仍需在实物板上记录。
+
+\end{document}

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1600" viewBox="0 0 1800 1600">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .title{font:700 30px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#1f2937}
+      .subtitle{font:16px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#64748b}
+      .h{font:700 17px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#334155}
+      .t{font:15px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#1f2937;text-anchor:middle}
+      .s{font:14px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#334155;text-anchor:middle}
+      .label{font:13px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#334155;text-anchor:middle}
+      .box{fill:#fff;stroke:#334155;stroke-width:1.7}
+      .blue{fill:#dbeafe;stroke:#1d4ed8;stroke-width:1.8}
+      .amber{fill:#fef3c7;stroke:#b45309;stroke-width:1.8}
+      .green{fill:#dcfce7;stroke:#15803d;stroke-width:1.8}
+      .red{fill:#fee2e2;stroke:#b91c1c;stroke-width:1.8}
+      .line{fill:none;stroke:#334155;stroke-width:1.7;marker-end:url(#arrow)}
+      .dash{fill:none;stroke:#94a3b8;stroke-width:1.5;stroke-dasharray:7 6}
+    </style>
+  </defs>
+  <rect width="1800" height="1500" fill="#fff"/>
+  <text x="900" y="46" text-anchor="middle" class="title">基于 MAX II CPLD 的简易拼图游戏程序流程图</text>
+  <text x="900" y="76" text-anchor="middle" class="subtitle">EPM1270T144C5 · 50 MHz 单时钟 · 三关状态机</text>
+
+  <rect x="35" y="115" width="325" height="865" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.7"/>
+  <rect x="35" y="115" width="325" height="42" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.7"/>
+  <text x="197" y="143" text-anchor="middle" class="h">并行后台模块</text>
+  <g>
+    <rect x="63" y="185" width="269" height="100" class="box"/>
+    <text x="197" y="214" class="t"><tspan x="197">时基生成 tick_gen</tspan><tspan x="197" dy="24">50 MHz → 500 μs / 1 ms / 1 s</tspan><tspan x="197" dy="24">并产生 2 Hz 闪烁信号</tspan></text>
+    <rect x="63" y="315" width="269" height="100" class="box"/>
+    <text x="197" y="344" class="t"><tspan x="197">矩阵键盘 keypad_ctrl</tspan><tspan x="197" dy="24">1 ms 逐列扫描、消抖</tspan><tspan x="197" dy="24">输出一次性按键事件</tspan></text>
+    <rect x="63" y="445" width="269" height="100" class="box"/>
+    <text x="197" y="474" class="t"><tspan x="197">点阵显示 matrix_driver</tspan><tspan x="197" dy="24">500 μs 逐行扫描</tspan><tspan x="197" dy="24">红未选、黄选中、绿锁定</tspan></text>
+    <rect x="63" y="575" width="269" height="100" class="box"/>
+    <text x="197" y="604" class="t"><tspan x="197">数码管 seg_driver</tspan><tspan x="197" dy="24">500 μs 动态扫描</tspan><tspan x="197" dy="24">显示关卡、时间、步数、得分</tspan></text>
+    <rect x="63" y="705" width="269" height="100" class="box"/>
+    <text x="197" y="734" class="t"><tspan x="197">计分 score_ctrl</tspan><tspan x="197" dy="24">成功移动：步数 +1、得分 −1</tspan><tspan x="197" dy="24">游戏每秒：得分 −1（最低 0）</tspan></text>
+    <rect x="63" y="835" width="269" height="100" class="box"/>
+    <text x="197" y="864" class="t"><tspan x="197">蜂鸣器 buzzer_ctrl</tspan><tspan x="197" dy="24">移动、锁定、过关、胜利、失败</tspan><tspan x="197" dy="24">触发不同频率与节奏</tspan></text>
+  </g>
+
+  <ellipse cx="790" cy="132" rx="105" ry="34" class="blue"/>
+  <text x="790" y="138" class="t" font-weight="700">上电 / SW7 置 1</text>
+  <rect x="650" y="195" width="280" height="70" class="box"/>
+  <text x="790" y="222" class="t"><tspan x="790">复位各寄存器与功能模块</tspan><tspan x="790" dy="25">关卡 = 1，输出初始化</tspan></text>
+  <rect x="650" y="295" width="280" height="70" fill="#e0f2fe" stroke="#334155" stroke-width="1.7"/>
+  <text x="790" y="322" class="t"><tspan x="790">SELF_TEST：2 s 自检</tspan><tspan x="790" dy="25">点阵与数码管按 2 Hz 闪烁</tspan></text>
+  <rect x="670" y="395" width="240" height="58" class="box"/>
+  <text x="790" y="430" class="t">STANDBY：待机显示</text>
+  <polygon points="790,480 900,530 790,580 680,530" class="blue"/>
+  <text x="790" y="536" class="t" font-weight="700">检测到按键 7？</text>
+  <rect x="640" y="610" width="300" height="70" class="box"/>
+  <text x="790" y="637" class="t"><tspan x="790">新游戏初始化</tspan><tspan x="790" dy="25">关卡 = 1，步数 = 0，得分 = 99</tspan></text>
+  <rect x="610" y="710" width="360" height="78" class="amber"/>
+  <text x="790" y="738" class="t"><tspan x="790">PREVIEW：锁存随机布局与目标图案</tspan><tspan x="790" dy="25">显示目标 5 s（LFSR 选择可解布局）</tspan></text>
+  <rect x="635" y="818" width="310" height="68" class="box"/>
+  <text x="790" y="844" class="t"><tspan x="790">进入 PLAY 并装载倒计时</tspan><tspan x="790" dy="24">第 1 / 2 / 3 关 = 30 / 40 / 50 s</tspan></text>
+
+  <rect x="410" y="920" width="810" height="525" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="410" y="920" width="810" height="42" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="815" y="948" text-anchor="middle" class="h" fill="#1e3a8a">PLAY：游戏循环（piece_core 三阶段动作流水线）</text>
+  <rect x="705" y="985" width="220" height="50" class="box"/>
+  <text x="815" y="1016" class="t">等待一次有效按键事件</text>
+  <polygon points="815,1058 910,1100 815,1142 720,1100" class="blue"/>
+  <text x="815" y="1106" class="t" font-weight="700">按键类型？</text>
+
+  <rect x="445" y="1180" width="190" height="62" class="box"/>
+  <text x="540" y="1206" class="s"><tspan x="540">5：选择下一个</tspan><tspan x="540" dy="23">未锁定拼片</tspan></text>
+  <rect x="685" y="1175" width="260" height="72" class="box"/>
+  <text x="815" y="1201" class="s"><tspan x="815">8 / 2 / 4 / 6 / 0</tspan><tspan x="815" dy="23">生成平移或旋转候选状态</tspan></text>
+  <rect x="995" y="1180" width="190" height="62" class="box"/>
+  <text x="1090" y="1206" class="s"><tspan x="1090">9：请求确认并</tspan><tspan x="1090" dy="23">锁定当前拼片</tspan></text>
+
+  <polygon points="815,1262 925,1304 815,1346 705,1304" class="amber"/>
+  <text x="815" y="1297" class="s" font-weight="700"><tspan x="815">未越界且不与</tspan><tspan x="815" dy="20">其他拼片碰撞？</tspan></text>
+  <polygon points="1090,1262 1195,1304 1090,1346 985,1304" class="amber"/>
+  <text x="1090" y="1297" class="s" font-weight="700"><tspan x="1090">位置与方向均为</tspan><tspan x="1090" dy="20">目标状态？</tspan></text>
+  <rect x="690" y="1370" width="250" height="58" class="green"/>
+  <text x="815" y="1394" class="s"><tspan x="815">提交动作：步数 +1、得分 −1</tspan><tspan x="815" dy="22">播放移动短音</tspan></text>
+  <rect x="990" y="1370" width="200" height="58" class="green"/>
+  <text x="1090" y="1394" class="s"><tspan x="1090">锁定拼片并置绿</tspan><tspan x="1090" dy="22">播放锁定双音</tspan></text>
+
+  <polygon points="1350,920 1455,965 1350,1010 1245,965" class="green"/>
+  <text x="1350" y="971" class="t" font-weight="700">全部拼片锁定？</text>
+  <polygon points="1350,1050 1455,1095 1350,1140 1245,1095" class="amber"/>
+  <text x="1350" y="1101" class="t" font-weight="700">倒计时为 0？</text>
+  <polygon points="1350,760 1455,805 1350,850 1245,805" class="blue"/>
+  <text x="1350" y="811" class="t" font-weight="700">当前为第 3 关？</text>
+  <rect x="1275" y="650" width="150" height="62" class="box"/>
+  <text x="1350" y="675" class="s"><tspan x="1350">关卡 +1</tspan><tspan x="1350" dy="22">播放过关双音</tspan></text>
+  <ellipse cx="1590" cy="795" rx="105" ry="66" class="green"/>
+  <text x="1590" y="774" class="t" font-weight="700"><tspan x="1590">WIN</tspan><tspan x="1590" dy="24">显示得分与总步数</tspan><tspan x="1590" dy="24">播放胜利三音</tspan></text>
+  <ellipse cx="1590" cy="1095" rx="105" ry="66" class="red"/>
+  <text x="1590" y="1074" class="t" font-weight="700"><tspan x="1590">LOSE</tspan><tspan x="1590" dy="24">显示得分与总步数</tspan><tspan x="1590" dy="24">播放失败低音</tspan></text>
+  <rect x="1260" y="1240" width="430" height="78" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="1475" y="1269" class="s"><tspan x="1475">WIN / LOSE / PREVIEW / PLAY 中按 7：</tspan><tspan x="1475" dy="24">清零步数、恢复 99 分并从第 1 关重新开始</tspan></text>
+
+  <path d="M790 166 V195" class="line"/><path d="M790 265 V295" class="line"/><path d="M790 365 V395" class="line"/>
+  <path d="M790 453 V480" class="line"/><path d="M790 580 V610" class="line"/><text x="805" y="598" class="label">是</text>
+  <path d="M900 530 H980 V424 H910" class="line"/><text x="952" y="518" class="label">否</text>
+  <path d="M790 680 V710" class="line"/><path d="M790 788 V818" class="line"/><text x="815" y="807" class="label">5 s 到</text>
+  <path d="M790 886 V920" class="line"/>
+  <path d="M815 1035 V1058" class="line"/>
+  <path d="M735 1120 H540 V1180" class="line"/><text x="625" y="1138" class="label">选择</text>
+  <path d="M815 1142 V1175" class="line"/><text x="865" y="1162" class="label">移动 / 旋转</text>
+  <path d="M895 1120 H1090 V1180" class="line"/><text x="1000" y="1138" class="label">确认</text>
+  <path d="M815 1247 V1262" class="line"/><path d="M1090 1242 V1262" class="line"/>
+  <path d="M815 1346 V1370" class="line"/><text x="835" y="1362" class="label">是</text>
+  <path d="M1090 1346 V1370" class="line"/><text x="1110" y="1362" class="label">是</text>
+  <path d="M705 1304 H650 V1399 H690" class="line"/><text x="672" y="1294" class="label">否：忽略</text>
+  <path d="M1195 1304 H1215 V1399 H1190" class="line"/><text x="1226" y="1294" class="label">否：忽略</text>
+  <path d="M635 1211 H1225 V965 H1245" class="line"/>
+  <path d="M940 1399 H1225 V965 H1245" class="line"/>
+  <path d="M1190 1399 H1225 V965 H1245" class="line"/>
+  <path d="M1350 920 V850" class="line"/><text x="1370" y="890" class="label">是</text>
+  <path d="M1350 1010 V1050" class="line"/><text x="1370" y="1035" class="label">否</text>
+  <path d="M1455 1095 H1485" class="line"/><text x="1470" y="1083" class="label">是</text>
+  <path d="M1245 1095 H1218 V1010 H925" class="line"/><text x="1228" y="1078" class="label">否</text>
+  <path d="M1455 805 H1485" class="line"/><text x="1470" y="793" class="label">是</text>
+  <path d="M1350 760 V712" class="line"/><text x="1370" y="738" class="label">否</text>
+  <path d="M1275 681 H1040 V749 H970" class="line"/>
+  <path d="M1590 729 V610 H940" class="dash"/><path d="M1590 1029 V610 H940" class="dash"/>
+  <path d="M332 235 H500 V852 H635" class="dash"/><path d="M332 365 H405 V1010 H705" class="dash"/>
+  <path d="M332 755 H390 V1399 H690" class="dash"/>
+
+  <text x="40" y="1545" class="subtitle">说明：实线表示主控制流；虚线表示并行模块提供节拍、输入、显示或计分支持。</text>
+</svg>

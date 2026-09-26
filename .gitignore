@@ -11,11 +11,22 @@ output_files/
 *.pin
 *.qws
 
-# Regenerated programming/debug files
-puzzle_game.pof
+# Regenerated programming/debug files (the final POF files are intentionally tracked)
 *.sof
 *.jdi
 *.cdf
+
+# Superseded Word drafts and local build scratch space
+deliverables/*.docx
+tmp/
+tools/build_course_docs.py
+tools/build_nonreport_pdfs.py
+simulation/report_section.md
+
+# Derived waveform artwork; the original Quartus PNG captures are retained
+figures/quartus_raw_sim_*.jpg
+figures/sim_*_waveform.svg
+figures/quartus_raw_sim_piece_core.png
 
 # Editor and operating-system files
 .vscode/

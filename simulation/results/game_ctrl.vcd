@@ -1,0 +1,301 @@
+$comment
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions
+and other software and tools, and its AMPP partner logic
+functions, and any output files from any of the foregoing
+(including device programming or simulation files), and any
+associated documentation or information are expressly subject
+to the terms and conditions of the Altera Program License
+Subscription Agreement, Altera MegaCore Function License
+Agreement, or other applicable license agreement, including,
+without limitation, that your use is for the sole purpose of
+programming logic devices manufactured by Altera and sold by
+Altera or its authorized distributors.  Please refer to the
+applicable agreement for further details.
+$end
+
+$date
+  09/26/2026 12:34:42
+$end
+$version
+ QUARTUS_VCD_EXPORT 1.0
+$end
+$timescale
+  1 ps
+$end
+$scope module game_ctrl $end
+$var reg 1 ! state_o[0] $end
+$var reg 1 " state_o[1] $end
+$var reg 1 # state_o[2] $end
+$var reg 1 $ level_o[0] $end
+$var reg 1 % level_o[1] $end
+$var reg 1 & time_tens_o[0] $end
+$var reg 1 ' time_tens_o[1] $end
+$var reg 1 ( time_tens_o[2] $end
+$var reg 1 ) time_tens_o[3] $end
+$var reg 1 * time_ones_o[0] $end
+$var reg 1 + time_ones_o[1] $end
+$var reg 1 , time_ones_o[2] $end
+$var reg 1 - time_ones_o[3] $end
+$upscope $end
+$var reg 1 . \|game_ctrl|clk_i  $end
+$var reg 1 / \|game_ctrl|reset_n_i  $end
+$var reg 1 0 \|game_ctrl|ce_1s_i  $end
+$var reg 1 1 \|game_ctrl|key_valid_i  $end
+$var reg 4 2 \|game_ctrl|key_code_i [3:0] $end
+$var reg 1 3 \|game_ctrl|level_complete_i  $end
+$var reg 1 4 \|game_ctrl|level_failed_i  $end
+$enddefinitions $end
+#0
+$dumpvars
+0!
+0"
+0#
+1$
+0%
+0&
+0'
+0(
+0)
+0*
+0+
+0,
+0-
+0.
+0/
+00
+01
+b1111 2
+03
+04
+$end
+#10000
+1.
+#20000
+0.
+1/
+#25000
+10
+#30000
+1.
+#35000
+00
+#40000
+0.
+#45000
+10
+#50000
+1!
+1.
+#55000
+00
+#60000
+0.
+#65000
+11
+b111 2
+#70000
+0!
+1"
+1*
+1,
+1.
+#75000
+01
+b1111 2
+#80000
+0.
+#85000
+10
+#90000
+0*
+1.
+#95000
+00
+#100000
+0.
+#105000
+10
+#110000
+1*
+1+
+0,
+1.
+#115000
+00
+#120000
+0.
+#125000
+10
+#130000
+0*
+1.
+#135000
+00
+#140000
+0.
+#145000
+10
+#150000
+1*
+0+
+1.
+#155000
+00
+#160000
+0.
+#165000
+10
+#170000
+1!
+1&
+1'
+0*
+1.
+#175000
+00
+#180000
+0.
+#185000
+13
+#190000
+0!
+0$
+1%
+0&
+0'
+1*
+1,
+1.
+#195000
+03
+#200000
+0.
+#205000
+10
+#210000
+0*
+1.
+#215000
+00
+#220000
+0.
+#225000
+10
+#230000
+1*
+1+
+0,
+1.
+#235000
+00
+#240000
+0.
+#245000
+10
+#250000
+0*
+1.
+#255000
+00
+#260000
+0.
+#265000
+10
+#270000
+1*
+0+
+1.
+#275000
+00
+#280000
+0.
+#285000
+10
+#290000
+1!
+1(
+0*
+1.
+#295000
+00
+#300000
+0.
+#305000
+13
+#310000
+0!
+1$
+0(
+1*
+1,
+1.
+#315000
+03
+#320000
+0.
+#325000
+10
+#330000
+0*
+1.
+#335000
+00
+#340000
+0.
+#345000
+10
+#350000
+1*
+1+
+0,
+1.
+#355000
+00
+#360000
+0.
+#365000
+10
+#370000
+0*
+1.
+#375000
+00
+#380000
+0.
+#385000
+10
+#390000
+1*
+0+
+1.
+#395000
+00
+#400000
+0.
+#405000
+10
+#410000
+1!
+1&
+1(
+0*
+1.
+#415000
+00
+#420000
+0.
+#425000
+13
+#430000
+0!
+0"
+1#
+1.
+#435000
+03
+#440000
+0.
+#450000
+1.
+#460000

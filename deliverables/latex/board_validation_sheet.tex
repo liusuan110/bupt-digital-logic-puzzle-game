@@ -1,0 +1,223 @@
+\documentclass[UTF8,a4paper,10pt,fontset=none]{ctexart}
+
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{amssymb}
+
+\geometry{left=1.55cm,right=1.55cm,top=1.75cm,bottom=1.65cm,headheight=14pt}
+\setmainfont{Times New Roman}
+\setCJKmainfont[AutoFakeBold=2.0]{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\setsansfont{Arial}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.15em}
+\setlist{nosep,leftmargin=1.6em}
+
+\definecolor{BUPTBlue}{HTML}{000000}
+\definecolor{BUPTLight}{HTML}{F1F1F1}
+\definecolor{WarmGold}{HTML}{555555}
+\definecolor{AlertRed}{HTML}{000000}
+\definecolor{PassGreen}{HTML}{000000}
+\definecolor{SoftGray}{HTML}{F5F5F5}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black,pdfauthor={刘稣安},pdftitle={题目4上板验收答辩速查表}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily 题目4：简易拼图游戏}
+\fancyhead[R]{\small\sffamily 上板验收与答辩速查}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\sffamily\bfseries\large\color{BUPTBlue}}{\thesection}{0.55em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{BUPTBlue}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.75em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.5em}{0.25em}
+
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\boxcheck}{\(\square\)}
+\newcommand{\keytag}[1]{\colorbox{BUPTLight}{\strut\textsf{#1}}}
+\newcommand{\infobox}[2]{\fcolorbox{#1}{SoftGray}{\begin{minipage}{0.94\textwidth}\small #2\end{minipage}}}
+
+\begin{document}
+
+\begin{center}
+  {\sffamily\bfseries\fontsize{20pt}{25pt}\selectfont 题目4上板验收答辩速查表\par}
+  \vspace{0.2em}
+  {\sffamily\large 简易拼图游戏\par}
+  \vspace{0.45em}
+  \begin{tabular}{llllll}
+    \textbf{姓名} & 刘稣安 & \textbf{学号} & 2024210879 & \textbf{班级} & 2024211204
+  \end{tabular}
+\end{center}
+
+\vspace{0.2em}
+\infobox{BUPTBlue}{\textbf{软件基线：}EPM1270T144C5，Quartus II 9.1；0 errors；1214/1270 LE（96\%）；51/116 pins（44\%）；内部时序 Fmax 56.22 MHz；setup slack +2.212 ns；hold slack +1.658 ns；failed paths 0。下载文件为 \texttt{puzzle\_game\_core.pof}。以下板级项目均须现场执行，未勾选不代表已通过。}
+
+\section{下载前一分钟检查}
+
+\begin{tabularx}{\textwidth}{C{0.7cm}Y C{1.0cm}}
+  \toprule
+  序号 & 检查动作 & 完成 \\
+  \midrule
+  1 & 板卡供电正常，USB-Blaster/JTAG 连接稳定，器件识别为 EPM1270T144C5。 & \boxcheck \\
+  2 & Programmer 载入当前 \texttt{puzzle\_game\_core.pof}，勾选 Program/Configure。 & \boxcheck \\
+  3 & SW7 先置关闭；BEEP 开关拨 ON，音量电位器先置中低位置。 & \boxcheck \\
+  4 & 点击 Start，确认 Programmer 显示 100\%；再打开 SW7。 & \boxcheck \\
+  5 & 上电后约2 s黄闪自检，随后进入待机；若现象相反，先复核 SW7 极性与点阵方向。 & \boxcheck \\
+  \bottomrule
+\end{tabularx}
+
+\section{演示顺序（建议5分钟）}
+
+\begin{enumerate}
+  \item \textbf{自检与重启（30 s）：}展示黄闪、待机；按 \keytag{7} 进入第一关预览。预览态内再次按键不会重新锁存布局；需进入游戏或胜负状态后再按 \keytag{7} 验证重新开始。
+  \item \textbf{基础操作（60 s）：}按 \keytag{5} 切换拼片；用 \keytag{8}/\keytag{2}/\keytag{4}/\keytag{6} 移动，说明红=未选、绿=当前、黄=已锁定。
+  \item \textbf{异常动作（45 s）：}在边界继续外移，再尝试撞向另一拼片；位置、步数和蜂鸣器均应保持不变。
+  \item \textbf{旋转与锁定（60 s）：}按 \keytag{0} 顺时针旋转；展示合法旋转计步、非法旋转拒绝；到目标后按 \keytag{9}，拼片变黄并锁定。
+  \item \textbf{提高功能（60 s）：}展示三级流程、LFSR 选择的布局/第三关图案，以及第三关 ROM 条目绑定的初始方向；连续两局允许重复。
+  \item \textbf{计分与结局（45 s）：}说明99分随时间和合法动作递减，胜利/失败界面显示得分与总步数，并展示差异化音效。
+\end{enumerate}
+
+\section{按键、颜色与显示速查}
+
+\begin{tabularx}{\textwidth}{L{2.2cm}Y L{2.4cm}Y}
+  \toprule
+  项目 & 含义 & 项目 & 含义 \\
+  \midrule
+  \keytag{7} & 开始/重新开始 & 红色 & 未选、未锁定拼片 \\
+  \keytag{5} & 循环选择拼片 & 绿色 & 当前选中拼片 \\
+  \keytag{8}/\keytag{2} & 上/下移动 & 黄色 & 已确认锁定拼片 \\
+  \keytag{4}/\keytag{6} & 左/右移动 & DISP7 & 游戏时当前拼片 \\
+  \keytag{0} & 顺时针旋转90° & DISP6/DISP5 & 布局号/图案号 \\
+  \keytag{9} & 正确位置确认锁定 & DISP4--3/DISP2--1 & 剩余时间/累计步数 \\
+  & & DISP0 & 当前关卡 \\
+  \bottomrule
+\end{tabularx}
+
+\newpage
+\section{A01--A20 板级验收记录}
+
+\small
+\begin{longtable}{C{0.8cm}L{3.5cm}L{7.4cm}C{1.1cm}L{2.1cm}}
+  \toprule
+  编号 & 操作 & 预期现象/判定标准 & 结果 & 备注 \\
+  \midrule
+  \endfirsthead
+  \toprule
+  编号 & 操作 & 预期现象/判定标准 & 结果 & 备注 \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  A01 & SW7关闭 & 点阵、数码管、蜂鸣器立即消隐，无异常常亮。 & \boxcheck & \\
+  A02 & 打开SW7 & 约2 s黄色全屏和全8按2 Hz闪烁，随后退出自检。 & \boxcheck & \\
+  A03 & 观察待机 & DISP7=5、DISP0=1，其余位消隐，等待开始键。 & \boxcheck & \\
+  A04 & 长按/连按单键 & 消抖和按住锁存有效；一次正常按压只产生一个事件。 & \boxcheck & \\
+  A05 & 观察拼片颜色 & 未选红、当前选中绿、锁定后红绿同亮呈黄。 & \boxcheck & \\
+  A06 & 游戏中按5 & 在未锁定拼片间循环，已锁定拼片被跳过，选择不计步。 & \boxcheck & \\
+  A07 & 合法方向移动 & 移动一格并计1步；得分大于0时扣1动作分，若同周期到达1 s脉冲可合计扣2分；播放短音。 & \boxcheck & \\
+  A08 & 边界处继续外移 & 位置、步数不变，得分不因该动作扣减，静音。 & \boxcheck & \\
+  A09 & 向另一拼片移动 & 逐像素碰撞生效，重叠动作被拒绝、不计步且静音。 & \boxcheck & \\
+  A10 & 按0合法旋转 & 拼片顺时针旋转90°，步数加1、得分减1并播放短音。 & \boxcheck & \\
+  A11 & 边界/碰撞处按0 & 非法旋转不改变方向、不计步且静音。 & \boxcheck & \\
+  A12 & 非目标位置按9 & 确认被忽略，不锁定、不计步、不扣动作分且静音；PLAY中的计时扣分仍独立进行。 & \boxcheck & \\
+  A13 & 目标位置/方向按9 & 拼片变黄并锁定、不可再动，播放双音；锁定本身不计步、不扣动作分。 & \boxcheck & \\
+  A14 & 运行三关 & 预览均为5 s；游戏倒计时依次从30/40/50 s开始。 & \boxcheck & \\
+  A15 & 观察计分 & 仅PLAY中每次成功平移/旋转及每经过1 s各扣1分；同周期可扣2分，最低保持0分。 & \boxcheck & \\
+  A16 & 从非预览态多次重启 & 从PLAY、WIN、LOSE或STANDBY按7进入预览；第一、二关布局号可变化且无重叠，重复编号也允许。 & \boxcheck & \\
+  A17 & 从非预览态进入第3关多局 & 图案号1/2、布局号1--4可变化；方向随所选ROM条目变化，同一条目固定；预览态内按7不重抽。 & \boxcheck & \\
+  A18 & 三级全部完成 & 进入绿色胜利图案，显示得分、总步数与关卡3，播放胜利三音。 & \boxcheck & \\
+  A19 & 等待倒计时归零 & 进入红色失败图案，显示得分与总步数，播放低音双响。 & \boxcheck & \\
+  A20 & 任意非自检状态按7 & 回到第1关预览，步数00、得分99，并停止旧音效。 & \boxcheck & \\
+\end{longtable}
+\normalsize
+
+\section{数值与现象判读}
+
+\begin{tabularx}{\textwidth}{L{3.2cm}Y}
+  \toprule
+  观察项 & 正确判读 \\
+  \midrule
+  连续两局编号相同 & LFSR 为伪随机，允许重复；重复不等于随机模块失效。 \\
+  操作响应略有延迟 & 核心采用三阶段逐像素检查；延迟远小于人的按键间隔。 \\
+  步数到99后 & 显示保持99，之后合法移动仍继续扣分，最低到0。 \\
+  错误确认 & 设计策略为忽略，不会直接判负、计步、扣动作分或发声；PLAY中的计时扣分仍独立发生。 \\
+  第1/2关方向固定 & 第一、二关方向为0；第三关方向与所选图案/布局 ROM 条目绑定，并非独立随机。 \\
+  锁定颜色 & 红、绿通道同时点亮形成黄色，不是独立的第三色输出。 \\
+  \bottomrule
+\end{tabularx}
+
+\section{故障快速定位}
+
+\begin{tabularx}{\textwidth}{L{3.4cm}Y}
+  \toprule
+  现象 & 优先检查 \\
+  \midrule
+  Programmer 不到100\% & USB-Blaster 驱动、JTAG链、器件型号、POF路径、Program/Configure勾选。 \\
+  全部输出熄灭 & SW7 是否为高电平；PIN\_125分配；板卡供电。 \\
+  点阵镜像/行列错位 & 点阵行列极性与 PIN\_1--8、红列、绿列连接方向。 \\
+  键位无响应/错位 & 行输入 PIN\_111--114、列输出 PIN\_117--120；矩阵键盘标号方向。 \\
+  蜂鸣器无声 & BEEP 开关、音量电位器、PIN\_60；先验证合法移动而不是非法动作。 \\
+  数码管乱码/闪烁 & 段选 PIN\_51、52、53、55、57、58、59、62，位选极性及500~$\mu$s扫描使能。 \\
+  \bottomrule
+\end{tabularx}
+
+\section{答辩高频问题（短答口径）}
+
+\begin{tabularx}{\textwidth}{L{4.4cm}Y}
+  \toprule
+  问题 & 建议回答 \\
+  \midrule
+  为什么使用单时钟加使能？ & 所有寄存器统一由50 MHz时钟驱动，低速任务只用周期使能触发，避免派生时钟造成的跨时钟域与时序约束问题。 \\
+  如何保证拼片不重叠？ & 每次平移或旋转先按候选包围框判界，再分周期扫描候选的 $3\times3$ 局部区域，与其余有效拼片逐点比较；全部合法才原子提交。 \\
+  为什么动作要分多个周期？ & 目标器件资源紧张，逐像素流水能缩短单周期组合路径。最终Fmax 56.22 MHz，高于50 MHz要求。 \\
+  旋转中心是什么？ & 以拼片当前包围框左上角为基准作顺时针90°局部坐标变换，并重新做边界与碰撞检查。 \\
+  如何检查候选布局可解？ & 24个布局由目标状态反向执行合法平移/旋转生成；脚本可重放路径并检查目标帧，但该软件检查不替代板测。 \\
+  黄色如何实现？ & 同一像素红、绿通道同时为1，双色点阵视觉叠加成黄色，用于锁定状态。 \\
+  哪些动作计步？ & 只有成功平移和成功旋转。选择、确认（含正确锁定）、越界、碰撞都不计步。 \\
+  评分公式是什么？ & 初始99分；仅PLAY中每1 s减1，每次成功移动或旋转再减1，最低0；同周期可扣2分，三级累计。 \\
+  为什么没有继续加提示功能？ & 课程提高功能已写入RTL且适配成功，逻辑单元使用率96\%；板级结果仍待实测，停止扩展可降低重新适配风险。 \\
+  仿真覆盖哪些内容？ & 四个模块级独立工程分别覆盖状态机/倒计时、计步评分、拼片动作与颜色输出，以及两图案、多个布局号和非零方向向量；VCD断言只说明这些软件测试点。 \\
+  \bottomrule
+\end{tabularx}
+
+\section{最终证据与签收}
+
+\begin{tabularx}{\textwidth}{Y Y}
+  \toprule
+  已有软件层证据 & 待采集板级证据 \\
+  \midrule
+  \boxcheck\ Full Compilation：0 errors & \boxcheck\ Programmer 100\% \\
+  \boxcheck\ 1214/1270 LE，51/116 pins & \boxcheck\ 自检与待机照片 \\
+  \boxcheck\ Fmax 56.22 MHz，failed paths 0 & \boxcheck\ 选中绿色/锁定黄色照片 \\
+  \boxcheck\ 四组 Quartus 原始波形界面 & \boxcheck\ 旋转、碰撞拒绝、三级布局/图案选择视频/照片 \\
+  \boxcheck\ 当前四组自动断言均为PASS & \boxcheck\ 胜利、失败与最终显示照片 \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{0.6em}
+\textbf{上板异常与复测记录：}
+
+\vspace{2.4cm}
+\hrule
+\vspace{0.5em}
+\begin{tabularx}{\textwidth}{Y Y Y}
+  学生确认：\hspace{2cm} & 验收日期：\hspace{2cm} & 教师/助教：\hspace{2cm}
+\end{tabularx}
+
+\end{document}

@@ -1,0 +1,85 @@
+$date
+  2026-09-22
+$end
+$version
+  Puzzle Game report simulation stimulus
+$end
+$timescale 1 ns $end
+$scope module score_ctrl $end
+$var wire 1 ! clk_i $end
+$var wire 1 " reset_n_i $end
+$var wire 1 # restart_i $end
+$var wire 3 $ state_i [2:0] $end
+$var wire 1 % ce_1s_i $end
+$var wire 1 & level_complete_i $end
+$var wire 1 ' move_accepted_i $end
+$upscope $end
+$enddefinitions $end
+$dumpvars
+0!
+0"
+0#
+b000 $
+0%
+0&
+0'
+$end
+#10
+1!
+#20
+0!
+1"
+#25
+b011 $
+#30
+1!
+#40
+0!
+#45
+1'
+#50
+1!
+#55
+0'
+#60
+0!
+#65
+1%
+#70
+1!
+#75
+0%
+#80
+0!
+#85
+1'
+1%
+#90
+1!
+#95
+0'
+0%
+#100
+0!
+#105
+1%
+1&
+#110
+1!
+#115
+0%
+0&
+#120
+0!
+#125
+1#
+#130
+1!
+#135
+0#
+#140
+0!
+#150
+1!
+#160
+0!

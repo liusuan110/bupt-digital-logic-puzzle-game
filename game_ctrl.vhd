@@ -78,8 +78,10 @@ begin
                                 state_reg <= C_STATE_PLAY;
                                 if level_reg = "01" then
                                     time_tens <= to_unsigned(3, 4);
-                                else
+                                elsif level_reg = "10" then
                                     time_tens <= to_unsigned(4, 4);
+                                else
+                                    time_tens <= to_unsigned(5, 4);
                                 end if;
                                 time_ones <= to_unsigned(0, 4);
                             else
@@ -91,6 +93,11 @@ begin
                         if level_complete_i = '1' then
                             if level_reg = "01" then
                                 level_reg <= "10";
+                                state_reg <= C_STATE_PREVIEW;
+                                time_tens <= to_unsigned(0, 4);
+                                time_ones <= to_unsigned(5, 4);
+                            elsif level_reg = "10" then
+                                level_reg <= "11";
                                 state_reg <= C_STATE_PREVIEW;
                                 time_tens <= to_unsigned(0, 4);
                                 time_ones <= to_unsigned(5, 4);
@@ -126,4 +133,3 @@ begin
     time_tens_o <= std_logic_vector(time_tens);
     time_ones_o <= std_logic_vector(time_ones);
 end architecture;
-
