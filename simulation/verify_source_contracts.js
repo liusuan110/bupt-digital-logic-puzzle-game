@@ -75,9 +75,9 @@ verify(/\breset_meta\s*<=\s*'1'\s*;/i.test(top) &&
        /\breset_n_sync\s*<=\s*reset_meta\s*;/i.test(top),
   'top-level reset release uses two clocked stages');
 
-verify(/set_global_assignment\s+-name\s+FMAX_REQUIREMENT\s+"50\s+MHz"\s+-section_id\s+"clk_i_clock"/i.test(qsf),
+verify(/set_global_assignment\s+-name\s+FMAX_REQUIREMENT\s+"50\s+MHz"\s+-section_id\s+"?clk_i_clock"?/i.test(qsf),
   'QSF defines the named 50 MHz clock requirement');
-verify(/set_instance_assignment\s+-name\s+CLOCK_SETTINGS\s+"clk_i_clock"\s+-to\s+clk_i/i.test(qsf),
+verify(/set_instance_assignment\s+-name\s+CLOCK_SETTINGS\s+"?clk_i_clock"?\s+-to\s+clk_i/i.test(qsf),
   'QSF attaches clk_i_clock to clk_i');
 
 const rom = layoutLoader.match(

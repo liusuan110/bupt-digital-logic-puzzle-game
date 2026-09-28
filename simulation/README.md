@@ -44,4 +44,4 @@
 - 目标位确认产生锁定脉冲，锁定前后红/绿通道由绿色变为黄色；
 - 第一、二、三级均装载非零初始方向向量；第三级仿真先后选中图案 2 和图案 1，并装载不同布局与方向。
 
-顶层另采用异步置位、两级同步释放的复位结构，保证所有内部状态机在 50 MHz 时钟边沿整齐离开复位；该结构属于顶层集成措施，不在上述六个子模块的独立 VCD 中重复建模。最新 Full Compilation 为 0 errors、2 warnings、1231/1270 LE（97%）、51/116 pins，具名 50 MHz 约束下 Fmax 54.39 MHz、setup slack +1.613 ns、hold slack +1.426 ns、failed paths 0；唯一规范下载文件为 `../puzzle_game.pof`，SHA-256 为 `A94316B6C000D646B3A726AAEABCBB7036059CFF2F17266F707B70B371B757D8`。当前尚未下载烧录到实验板。
+顶层另采用异步置位、两级同步释放的复位结构，保证所有内部状态机在 50 MHz 时钟边沿整齐离开复位；该结构属于顶层集成措施，不在上述六个子模块的独立 VCD 中重复建模。最新 Full Compilation 为 0 errors、2 warnings、1231/1270 LE（97%）、51/116 pins，具名 50 MHz 约束下 Fmax 54.39 MHz、setup slack +1.613 ns、hold slack +1.426 ns、failed paths 0；唯一规范下载文件为 `../puzzle_game.pof`，SHA-256 为 `A94316B6C000D646B3A726AAEABCBB7036059CFF2F17266F707B70B371B757D8`。该 POF 已于 2026-09-28 完成一次 Program/Verify 和一次独立 Verify；板级功能现象仍待 A01--A20 实物检查。

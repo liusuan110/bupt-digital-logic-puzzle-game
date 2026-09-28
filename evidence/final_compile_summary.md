@@ -36,4 +36,9 @@ SHA-256 values were calculated directly with PowerShell `Get-FileHash -Algorithm
 
 ## Hardware programming status
 
-**Not downloaded/programmed:** no POF was downloaded to or programmed into a board during this verification, and this file does not claim hardware execution or board-level acceptance.
+On 2026-09-28, the canonical POF was programmed through `USB-Blaster [USB-0]`
+to the detected `EPM1270` (JTAG ID `0x020A30DD`). Quartus completed erase,
+program, and verify with 0 errors and 0 warnings; a separate verify-only pass
+also succeeded. See `hardware_programming_2026-09-28.md` for the recorded
+details. These operations prove successful programming, not completion of the
+physical A01--A20 functional checks.

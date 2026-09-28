@@ -159,11 +159,11 @@ node .\verify_level3.js
 
 ## 上板下载与验收
 
-截至当前仅完成编译和软件仿真，尚未向实验板下载烧录，以下项目均为待执行步骤，不能视为板级通过。
+2026 年 9 月 28 日已通过 `USB-Blaster [USB-0]` 将规范文件 `puzzle_game.pof` 写入检测到的 `EPM1270`（JTAG ID `0x020A30DD`）。擦除、编程、随写校验以及随后独立执行的只读 Verify 均成功，0 errors、0 warnings。该结果只证明下载内容正确，点阵、键盘、数码管、蜂鸣器和游戏流程仍须按 A01--A20 从实物侧观察。
 
 1. 断电检查 4×4 键盘、双色点阵、数码管和蜂鸣器均按 `puzzle_game.qsf` 连接；上电后用右上角 `USER_BTN` 切换时钟，直到频率指示灯显示 50 MHz；将蜂鸣器旁的 `BEEP` 开关拨到 `ON`，音量先调低。
-2. 连接 USB-Blaster 和实验板电源，在 Quartus Programmer 的 Hardware Setup 中选择 USB-Blaster。
-3. 添加 `puzzle_game.pof`，勾选 `Program/Configure`，点击 Start，等待进度达到 100%。
+2. 已确认 USB-Blaster 和实验板连接正常，JTAG 链仅包含目标 `EPM1270`。
+3. 已完成 `puzzle_game.pof` 的 Program/Verify；详细记录见 [`evidence/hardware_programming_2026-09-28.md`](evidence/hardware_programming_2026-09-28.md)。
 4. 将 `SW7` 先拨到 `OFF` 再拨到 `ON`。`OFF` 会复位并立即关闭点阵、数码管和蜂鸣器输出；`ON` 后执行约 2 秒全亮自检并进入待机。
 5. 按 `7` 开始，检查 5 秒目标预览、布局/图案编号及 30 秒第一关倒计时。
 6. 进入 `PLAY` 后先确认无选中且全部为红色；首次按 `5` 后第一块变绿，再验证方向键移动、`0` 旋转、越界/碰撞拒绝和 `9` 正确锁定，锁定颜色应为黄色。

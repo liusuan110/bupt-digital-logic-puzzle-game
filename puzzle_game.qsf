@@ -4,8 +4,8 @@ set_global_assignment -name TOP_LEVEL_ENTITY puzzle_game_top
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 9.1
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "14:09:2026 12:00:00"
 set_global_assignment -name LAST_QUARTUS_VERSION 9.1
-set_global_assignment -name FMAX_REQUIREMENT "50 MHz" -section_id "clk_i_clock"
-set_instance_assignment -name CLOCK_SETTINGS "clk_i_clock" -to clk_i
+set_global_assignment -name FMAX_REQUIREMENT "50 MHz" -section_id clk_i_clock
+set_instance_assignment -name CLOCK_SETTINGS clk_i_clock -to clk_i
 set_global_assignment -name VHDL_FILE puzzle_game_pkg.vhd
 set_global_assignment -name VHDL_FILE tick_gen.vhd
 set_global_assignment -name VHDL_FILE keypad_ctrl.vhd
