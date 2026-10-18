@@ -5,7 +5,7 @@ $version
   Puzzle Game report simulation stimulus
 $end
 $timescale 1 ns $end
-$scope module game_ctrl $end
+$scope module game_ctrl_sim_top $end
 $var wire 1 ! clk_i $end
 $var wire 1 " reset_n_i $end
 $var wire 1 # ce_1s_i $end

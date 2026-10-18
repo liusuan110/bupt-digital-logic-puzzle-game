@@ -155,9 +155,19 @@ const piece = parseVcd(path.join(__dirname, 'results', 'piece_core.vcd'));
 const moveRisesNs = piece.risingTimes('move_accepted_o').map(t => t / 1000);
 const lockRisesNs = piece.risingTimes('lock_accepted_o').map(t => t / 1000);
 const wrongRisesNs = piece.risingTimes('wrong_confirm_o').map(t => t / 1000);
-expect(JSON.stringify(moveRisesNs), JSON.stringify([1570, 3730]), 'accepted move pulse times (ns)');
-expect(JSON.stringify(lockRisesNs), JSON.stringify([6250, 6450]), 'accepted lock pulse times (ns)');
-expect(JSON.stringify(wrongRisesNs), JSON.stringify([1750, 6610]), 'wrong confirm pulse times (ns)');
+expect(JSON.stringify(moveRisesNs), JSON.stringify([1570, 6730]), 'accepted move pulse times (ns)');
+expect(lockRisesNs.length, 2, 'exactly two accepted lock pulses');
+expect(wrongRisesNs.length, 2, 'exactly two wrong-confirm pulses');
+for (const [start, end, label] of [[9245, 12245, 'level-1 target lock'],
+                                 [12445, 15445, 'level-2 identity-swapped target lock']]) {
+  expect(lockRisesNs.filter(ns => ns >= start && ns <= end).length, 1,
+    `${label} completes within 3 us`);
+}
+for (const [start, end, label] of [[1745, 4745, 'off-target rotated piece'],
+                                 [15605, 18605, 'incorrect level-2 orientation']]) {
+  expect(wrongRisesNs.filter(ns => ns >= start && ns <= end).length, 1,
+    `${label} rejected within 3 us`);
+}
 console.log('PASS invalid boundary and collision operations produced no acceptance pulse.');
 expect(Number.parseInt(piece.busAt('selected_digit_o', 4, 40 * 1000), 2), 15,
   'no selected piece before SELECT');
@@ -167,13 +177,13 @@ for (const [ns, selected] of [[60, 1], [1590, 1], [1620, 2], [1660, 3], [1700, 1
   expect(Number.parseInt(piece.busAt('selected_digit_o', 4, ns * 1000), 2), selected,
     `selected piece at ${ns} ns`);
 }
-expect(piece.busAt('red_row_o', 8, 6230 * 1000), '00000000',
+expect(piece.busAt('red_row_o', 8, 9230 * 1000), '00000000',
   'selected target row red channel before lock');
-expect(piece.busAt('green_row_o', 8, 6230 * 1000), '00000100',
+expect(piece.busAt('green_row_o', 8, 9230 * 1000), '00000100',
   'selected target row green channel before lock');
-expect(piece.busAt('red_row_o', 8, 6260 * 1000), '00000100',
+expect(piece.busAt('red_row_o', 8, 10000 * 1000), '00000100',
   'locked target row red channel after lock');
-expect(piece.busAt('green_row_o', 8, 6260 * 1000), '00000100',
+expect(piece.busAt('green_row_o', 8, 10000 * 1000), '00000100',
   'locked target row green channel after lock');
 
 const layout = parseVcd(path.join(__dirname, 'results', 'layout_loader.vcd'));

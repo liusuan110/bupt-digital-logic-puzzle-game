@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1560" viewBox="0 0 1400 1560">
+  <desc>Final RTL diagram, reviewed against puzzle_game_top.vhd, game_ctrl.vhd, layout_loader.vhd and piece_core.vhd; preview/display fix 2026-10-12.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000" />
+    </marker>
+  </defs>
+  <rect width="1400" height="1560" fill="#ffffff" />
+  <text x="700.0" y="45.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="38" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="45.0">系统总体框图</tspan>
+  </text>
+  <text x="700.0" y="91.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="91.0">50 MHz 单时钟 · 模块划分与主要数据流</tspan>
+  </text>
+  <polyline points="620,320 780,320" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="648.0" y="271.96" width="104.0" height="40.08" fill="#ffffff" />
+  <text x="700" y="292.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700" y="292.0">ce_1ms</tspan>
+  </text>
+  <polyline points="340,380 340,470" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="251.25" y="404.96" width="177.5" height="40.08" fill="#ffffff" />
+  <text x="340" y="425.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340" y="425.0">ce_1s：仅自检</tspan>
+  </text>
+  <polyline points="1060,380 1060,420 570,420 570,470" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="872.26171875" y="399.96" width="255.4765625" height="40.08" fill="#ffffff" />
+  <text x="1000" y="420.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1000" y="420.0">key_valid / key_code</tspan>
+  </text>
+  <polyline points="620,530 780,530" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="623.5" y="479.96" width="153.0" height="40.08" fill="#ffffff" />
+  <text x="700" y="500.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700" y="500.0">state / level</tspan>
+  </text>
+  <polyline points="340,600 340,700" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="263.5" y="629.96" width="153.0" height="40.08" fill="#ffffff" />
+  <text x="340" y="650.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340" y="650.0">state / level</tspan>
+  </text>
+  <polyline points="1060,600 1060,700" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="883.25390625" y="629.96" width="353.4921875" height="40.08" fill="#ffffff" />
+  <text x="1060" y="650.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1060" y="650.0">layout / orientation / pattern</tspan>
+  </text>
+  <polyline points="60,770 22,770 22,530 60,530" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="2.0" y="607.92" width="68.0" height="74.16" fill="#ffffff" />
+  <text x="36" y="627.96" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="36" y="627.96">完成</tspan>
+    <tspan x="36" y="662.0400000000001">错误</tspan>
+  </text>
+  <polyline points="340,840 340,940" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="231.75" y="869.96" width="216.5" height="40.08" fill="#ffffff" />
+  <text x="340" y="890.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340" y="890.0">move / complete</tspan>
+  </text>
+  <polyline points="1060,840 1060,940" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="982.25" y="869.96" width="155.5" height="40.08" fill="#ffffff" />
+  <text x="1060" y="890.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1060" y="890.0">move / lock</tspan>
+  </text>
+  <polyline points="340,1060 340,1160" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="257.25390625" y="1089.96" width="165.4921875" height="40.08" fill="#ffffff" />
+  <text x="340" y="1110.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340" y="1110.0">steps / score</tspan>
+  </text>
+  <polyline points="340,1280 340,1380" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="214.75" y="1309.96" width="250.5" height="40.08" fill="#ffffff" />
+  <text x="340" y="1330.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340" y="1330.0">frame / piece_mode</tspan>
+  </text>
+  <polyline points="1060,1280 1060,1380" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="986.0" y="1309.96" width="148.0" height="40.08" fill="#ffffff" />
+  <text x="1060" y="1330.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1060" y="1330.0">digits[31:0]</tspan>
+  </text>
+  <rect x="60" y="130" width="1280" height="90" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="700.0" y="175.0" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="175.0">clk_i / SW7：公共时钟、复位与输出门控</tspan>
+  </text>
+  <rect x="60" y="260" width="560" height="120" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="340.0" y="294.12" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340.0" y="294.12">tick_gen</tspan>
+  </text>
+  <text x="340.0" y="348.01" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340.0" y="348.01">共享分频与 2 Hz 闪烁</tspan>
+  </text>
+  <rect x="780" y="260" width="560" height="120" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="1060.0" y="294.12" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1060.0" y="294.12">keypad_ctrl</tspan>
+  </text>
+  <text x="1060.0" y="348.01" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1060.0" y="348.01">扫描 / 同步 / 消抖</tspan>
+  </text>
+  <rect x="60" y="470" width="560" height="130" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="340.0" y="509.83" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340.0" y="509.83">game_ctrl</tspan>
+  </text>
+  <text x="340.0" y="563.01" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="27" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340.0" y="563.01">六状态 / 三级限时 / 重装秒相位</tspan>
+  </text>
+  <rect x="780" y="470" width="560" height="130" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="1060.0" y="509.12" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1060.0" y="509.12">layout_loader</tspan>
+  </text>
+  <text x="1060.0" y="563.01" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1060.0" y="563.01">PREVIEW 入口锁存布局</tspan>
+  </text>
+  <rect x="60" y="700" width="1280" height="140" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="700.0" y="744.12" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="744.12">piece_core（内含目标解常量包）</tspan>
+  </text>
+  <text x="700.0" y="798.7199999999999" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="798.7199999999999">PLAY 入口装载；动作合法性检查与兼容完整解确认</tspan>
+  </text>
+  <rect x="60" y="940" width="560" height="120" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="340.0" y="974.83" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340.0" y="974.83">score_ctrl</tspan>
+  </text>
+  <text x="340.0" y="1028.01" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="27" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340.0" y="1028.01">计步 / 扣分；使用 ce_game_1s</tspan>
+  </text>
+  <rect x="780" y="940" width="560" height="120" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="1060.0" y="974.12" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1060.0" y="974.12">buzzer_ctrl</tspan>
+  </text>
+  <text x="1060.0" y="1028.01" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1060.0" y="1028.01">操作与状态事件 → 音效</tspan>
+  </text>
+  <rect x="60" y="1160" width="1280" height="120" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="700.0" y="1194.12" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="1194.12">puzzle_game_top：显示组合逻辑</tspan>
+  </text>
+  <text x="700.0" y="1248.01" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="1248.01">按状态组织点阵图案与数码管字段</tspan>
+  </text>
+  <rect x="60" y="1380" width="560" height="120" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="340.0" y="1414.12" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340.0" y="1414.12">matrix_driver</tspan>
+  </text>
+  <text x="340.0" y="1468.01" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="340.0" y="1468.01">帧/拼片行数据 → 点阵扫描</tspan>
+  </text>
+  <rect x="780" y="1380" width="560" height="120" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="1060.0" y="1414.12" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1060.0" y="1414.12">seg_driver</tspan>
+  </text>
+  <text x="1060.0" y="1468.01" fill="#000000" font-family="Microsoft YaHei,SimSun,sans-serif" font-size="28" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1060.0" y="1468.01">digits → 数码管扫描</tspan>
+  </text>
+</svg>

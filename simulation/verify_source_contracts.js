@@ -50,6 +50,29 @@ verify(/\blevel_failed_i\s*=>\s*wrong_confirm\b/i.test(top),
 verify(/\belsif\s+level_failed_i\s*=\s*'1'\s+then/i.test(gameCtrl),
   'game_ctrl consumes level_failed_i in PLAY state');
 
+verify(/\bce_game_1s_o\s*=>\s*ce_game_1s\b/i.test(top),
+  'game_ctrl exports its phase-restarted second tick');
+const scoreInstance = top.match(/u_score\s*:\s*entity\s+work\.score_ctrl\b([\s\S]*?)\);/i);
+verify(Boolean(scoreInstance) && /\bce_1s_i\s*=>\s*ce_game_1s\b/i.test(scoreInstance[1]),
+  'score_ctrl uses the same local tick as the game countdown');
+const gameInstance = top.match(/u_game_ctrl\s*:\s*entity\s+work\.game_ctrl\b([\s\S]*?)port\s+map/i);
+verify(Boolean(gameInstance) && /\bG_CLK_HZ\s*=>\s*50000000\b/i.test(gameInstance[1]),
+  'hardware game timer is explicitly configured for 50 MHz');
+
+function digitAssignments(block) {
+  return [...block.matchAll(/\bdigits\s*\(\s*(\d+)\s+downto\s+(\d+)\s*\)\s*<=/gi)]
+    .map((match) => `${match[1]}:${match[2]}`).sort();
+}
+const previewDisplay = top.match(/when\s+C_STATE_PREVIEW\s*=>\s*([\s\S]*?)when\s+C_STATE_PLAY\s*=>/i);
+const playDisplay = top.match(/when\s+C_STATE_PLAY\s*=>\s*([\s\S]*?)when\s+C_STATE_WIN\s*=>/i);
+verify(Boolean(previewDisplay) &&
+  JSON.stringify(digitAssignments(previewDisplay[1])) === JSON.stringify(['31:28', '3:0'].sort()),
+  'preview drives only DISP7 and DISP0; other digits stay blank');
+verify(Boolean(playDisplay) &&
+  JSON.stringify(digitAssignments(playDisplay[1])) === JSON.stringify(['19:16', '15:12', '3:0'].sort()) &&
+  /\bdigits\s*<=\s*\(\s*others\s*=>\s*'1'\s*\)\s*;/i.test(top),
+  'PLAY drives only DISP4, DISP3 and DISP0 with F as the blank default');
+
 verify(/\bsignal\s+row_meta\s*:\s*std_logic_vector\s*\(\s*3\s+downto\s+0\s*\)\s*;/i.test(keypad) &&
        /\bsignal\s+row_sync\s*:\s*std_logic_vector\s*\(\s*3\s+downto\s+0\s*\)\s*;/i.test(keypad),
   'keypad declares the two row synchronizer stages');

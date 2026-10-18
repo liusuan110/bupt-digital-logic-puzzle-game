@@ -1,0 +1,684 @@
+Simulator report for sim_keypad_ctrl
+Sun Oct 18 23:45:56 2026
+Quartus II 64-Bit Version 9.1 Build 222 10/21/2009 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Simulator Summary
+  3. Simulator Settings
+  4. Simulation Waveforms
+  5. Coverage Summary
+  6. Complete 1/0-Value Coverage
+  7. Missing 1-Value Coverage
+  8. Missing 0-Value Coverage
+  9. Simulator INI Usage
+ 10. Simulator Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------+
+; Simulator Summary                          ;
++-----------------------------+--------------+
+; Type                        ; Value        ;
++-----------------------------+--------------+
+; Simulation Start Time       ; 0 ps         ;
+; Simulation End Time         ; 4.38 us      ;
+; Simulation Netlist Size     ; 381 nodes    ;
+; Simulation Coverage         ;      66.32 % ;
+; Total Number of Transitions ; 10633        ;
+; Simulation Breakpoints      ; 0            ;
+; Family                      ; MAX II       ;
++-----------------------------+--------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------+
+; Simulator Settings                                                                                                                    ;
++--------------------------------------------------------------------------------------------+--------------------------+---------------+
+; Option                                                                                     ; Setting                  ; Default Value ;
++--------------------------------------------------------------------------------------------+--------------------------+---------------+
+; Simulation mode                                                                            ; Functional               ; Timing        ;
+; Start time                                                                                 ; 0 ns                     ; 0 ns          ;
+; Simulation results format                                                                  ; VCD                      ;               ;
+; Vector input source                                                                        ; stimulus_keypad_ctrl.vcd ;               ;
+; Add pins automatically to simulation output waveforms                                      ; On                       ; On            ;
+; Check outputs                                                                              ; Off                      ; Off           ;
+; Report simulation coverage                                                                 ; On                       ; On            ;
+; Display complete 1/0 value coverage report                                                 ; On                       ; On            ;
+; Display missing 1-value coverage report                                                    ; On                       ; On            ;
+; Display missing 0-value coverage report                                                    ; On                       ; On            ;
+; Detect setup and hold time violations                                                      ; Off                      ; Off           ;
+; Detect glitches                                                                            ; Off                      ; Off           ;
+; Disable timing delays in Timing Simulation                                                 ; Off                      ; Off           ;
+; Generate Signal Activity File                                                              ; Off                      ; Off           ;
+; Generate VCD File for PowerPlay Power Analyzer                                             ; Off                      ; Off           ;
+; Group bus channels in simulation results                                                   ; Off                      ; Off           ;
+; Preserve fewer signal transitions to reduce memory requirements                            ; On                       ; On            ;
+; Trigger vector comparison with the specified mode                                          ; INPUT_EDGE               ; INPUT_EDGE    ;
+; Disable setup and hold time violations detection in input registers of bi-directional pins ; Off                      ; Off           ;
+; Overwrite waveform inputs                                                                  ; on                       ;               ;
+; Overwrite Waveform Inputs With Simulation Outputs                                          ; On                       ;               ;
+; Perform Glitch Filtering in Timing Simulation                                              ; Auto                     ; Auto          ;
++--------------------------------------------------------------------------------------------+--------------------------+---------------+
+
+
++----------------------+
+; Simulation Waveforms ;
++----------------------+
+Waveform report data cannot be output to ASCII.
+Please use Quartus II 64-Bit to view the waveform report data.
+
+
++--------------------------------------------------------------------+
+; Coverage Summary                                                   ;
++-----------------------------------------------------+--------------+
+; Type                                                ; Value        ;
++-----------------------------------------------------+--------------+
+; Total coverage as a percentage                      ;      66.32 % ;
+; Total nodes checked                                 ; 381          ;
+; Total output ports checked                          ; 386          ;
+; Total output ports with complete 1/0-value coverage ; 256          ;
+; Total output ports with no 1/0-value coverage       ; 121          ;
+; Total output ports with no 1-value coverage         ; 129          ;
+; Total output ports with no 0-value coverage         ; 122          ;
++-----------------------------------------------------+--------------+
+
+
+The following table displays output ports that toggle between 1 and 0 during simulation.
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Complete 1/0-Value Coverage                                                                                                                                                                 ;
++----------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+------------------+
+; Node Name                                                                        ; Output Port Name                                                                      ; Output Port Type ;
++----------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+------------------+
+; |keypad_ctrl|row_meta[3]                                                         ; |keypad_ctrl|row_meta[3]                                                              ; regout           ;
+; |keypad_ctrl|row_sync[3]                                                         ; |keypad_ctrl|row_sync[3]                                                              ; regout           ;
+; |keypad_ctrl|result~10                                                           ; |keypad_ctrl|result~10                                                                ; out              ;
+; |keypad_ctrl|v_pressed~0                                                         ; |keypad_ctrl|v_pressed~0                                                              ; out              ;
+; |keypad_ctrl|v_code~0                                                            ; |keypad_ctrl|v_code~0                                                                 ; out              ;
+; |keypad_ctrl|process_2~0                                                         ; |keypad_ctrl|process_2~0                                                              ; out0             ;
+; |keypad_ctrl|press_count~0                                                       ; |keypad_ctrl|press_count~0                                                            ; out              ;
+; |keypad_ctrl|press_count~1                                                       ; |keypad_ctrl|press_count~1                                                            ; out              ;
+; |keypad_ctrl|press_count~2                                                       ; |keypad_ctrl|press_count~2                                                            ; out              ;
+; |keypad_ctrl|process_2~1                                                         ; |keypad_ctrl|process_2~1                                                              ; out0             ;
+; |keypad_ctrl|key_code_o~0                                                        ; |keypad_ctrl|key_code_o~0                                                             ; out              ;
+; |keypad_ctrl|held~0                                                              ; |keypad_ctrl|held~0                                                                   ; out              ;
+; |keypad_ctrl|press_count~3                                                       ; |keypad_ctrl|press_count~3                                                            ; out              ;
+; |keypad_ctrl|press_count~4                                                       ; |keypad_ctrl|press_count~4                                                            ; out              ;
+; |keypad_ctrl|press_count~5                                                       ; |keypad_ctrl|press_count~5                                                            ; out              ;
+; |keypad_ctrl|key_valid_o~0                                                       ; |keypad_ctrl|key_valid_o~0                                                            ; out              ;
+; |keypad_ctrl|held~1                                                              ; |keypad_ctrl|held~1                                                                   ; out              ;
+; |keypad_ctrl|debounce_code~0                                                     ; |keypad_ctrl|debounce_code~0                                                          ; out              ;
+; |keypad_ctrl|release_count~0                                                     ; |keypad_ctrl|release_count~0                                                          ; out              ;
+; |keypad_ctrl|release_count~1                                                     ; |keypad_ctrl|release_count~1                                                          ; out              ;
+; |keypad_ctrl|release_count~2                                                     ; |keypad_ctrl|release_count~2                                                          ; out              ;
+; |keypad_ctrl|release_count~3                                                     ; |keypad_ctrl|release_count~3                                                          ; out              ;
+; |keypad_ctrl|release_count~4                                                     ; |keypad_ctrl|release_count~4                                                          ; out              ;
+; |keypad_ctrl|release_count~5                                                     ; |keypad_ctrl|release_count~5                                                          ; out              ;
+; |keypad_ctrl|held~2                                                              ; |keypad_ctrl|held~2                                                                   ; out              ;
+; |keypad_ctrl|release_count~6                                                     ; |keypad_ctrl|release_count~6                                                          ; out              ;
+; |keypad_ctrl|release_count~7                                                     ; |keypad_ctrl|release_count~7                                                          ; out              ;
+; |keypad_ctrl|release_count~8                                                     ; |keypad_ctrl|release_count~8                                                          ; out              ;
+; |keypad_ctrl|press_count~6                                                       ; |keypad_ctrl|press_count~6                                                            ; out              ;
+; |keypad_ctrl|press_count~7                                                       ; |keypad_ctrl|press_count~7                                                            ; out              ;
+; |keypad_ctrl|press_count~8                                                       ; |keypad_ctrl|press_count~8                                                            ; out              ;
+; |keypad_ctrl|key_valid_o~1                                                       ; |keypad_ctrl|key_valid_o~1                                                            ; out              ;
+; |keypad_ctrl|held~3                                                              ; |keypad_ctrl|held~3                                                                   ; out              ;
+; |keypad_ctrl|scan_col~0                                                          ; |keypad_ctrl|scan_col~0                                                               ; out              ;
+; |keypad_ctrl|scan_col~1                                                          ; |keypad_ctrl|scan_col~1                                                               ; out              ;
+; |keypad_ctrl|frame_pressed~0                                                     ; |keypad_ctrl|frame_pressed~0                                                          ; out              ;
+; |keypad_ctrl|frame_code~0                                                        ; |keypad_ctrl|frame_code~0                                                             ; out              ;
+; |keypad_ctrl|release_count~9                                                     ; |keypad_ctrl|release_count~9                                                          ; out              ;
+; |keypad_ctrl|release_count~10                                                    ; |keypad_ctrl|release_count~10                                                         ; out              ;
+; |keypad_ctrl|release_count~11                                                    ; |keypad_ctrl|release_count~11                                                         ; out              ;
+; |keypad_ctrl|press_count~9                                                       ; |keypad_ctrl|press_count~9                                                            ; out              ;
+; |keypad_ctrl|press_count~10                                                      ; |keypad_ctrl|press_count~10                                                           ; out              ;
+; |keypad_ctrl|press_count~11                                                      ; |keypad_ctrl|press_count~11                                                           ; out              ;
+; |keypad_ctrl|key_valid_o~2                                                       ; |keypad_ctrl|key_valid_o~2                                                            ; out              ;
+; |keypad_ctrl|held~4                                                              ; |keypad_ctrl|held~4                                                                   ; out              ;
+; |keypad_ctrl|key_valid_o~3                                                       ; |keypad_ctrl|key_valid_o~3                                                            ; out              ;
+; |keypad_ctrl|scan_col[1]                                                         ; |keypad_ctrl|scan_col[1]                                                              ; regout           ;
+; |keypad_ctrl|scan_col[0]                                                         ; |keypad_ctrl|scan_col[0]                                                              ; regout           ;
+; |keypad_ctrl|frame_pressed                                                       ; |keypad_ctrl|frame_pressed                                                            ; regout           ;
+; |keypad_ctrl|frame_code[3]                                                       ; |keypad_ctrl|frame_code[3]                                                            ; regout           ;
+; |keypad_ctrl|held                                                                ; |keypad_ctrl|held                                                                     ; regout           ;
+; |keypad_ctrl|press_count[2]                                                      ; |keypad_ctrl|press_count[2]                                                           ; regout           ;
+; |keypad_ctrl|press_count[1]                                                      ; |keypad_ctrl|press_count[1]                                                           ; regout           ;
+; |keypad_ctrl|press_count[0]                                                      ; |keypad_ctrl|press_count[0]                                                           ; regout           ;
+; |keypad_ctrl|release_count[2]                                                    ; |keypad_ctrl|release_count[2]                                                         ; regout           ;
+; |keypad_ctrl|release_count[1]                                                    ; |keypad_ctrl|release_count[1]                                                         ; regout           ;
+; |keypad_ctrl|release_count[0]                                                    ; |keypad_ctrl|release_count[0]                                                         ; regout           ;
+; |keypad_ctrl|key_valid_o~reg0                                                    ; |keypad_ctrl|key_valid_o~reg0                                                         ; regout           ;
+; |keypad_ctrl|clk_i                                                               ; |keypad_ctrl|clk_i                                                                    ; out              ;
+; |keypad_ctrl|ce_scan_i                                                           ; |keypad_ctrl|ce_scan_i                                                                ; out              ;
+; |keypad_ctrl|kb_row_i[3]                                                         ; |keypad_ctrl|kb_row_i[3]                                                              ; out              ;
+; |keypad_ctrl|kb_col_o[0]                                                         ; |keypad_ctrl|kb_col_o[0]                                                              ; pin_out          ;
+; |keypad_ctrl|kb_col_o[1]                                                         ; |keypad_ctrl|kb_col_o[1]                                                              ; pin_out          ;
+; |keypad_ctrl|kb_col_o[2]                                                         ; |keypad_ctrl|kb_col_o[2]                                                              ; pin_out          ;
+; |keypad_ctrl|kb_col_o[3]                                                         ; |keypad_ctrl|kb_col_o[3]                                                              ; pin_out          ;
+; |keypad_ctrl|key_valid_o                                                         ; |keypad_ctrl|key_valid_o                                                              ; pin_out          ;
+; |keypad_ctrl|Decoder0~0                                                          ; |keypad_ctrl|Decoder0~0                                                               ; out0             ;
+; |keypad_ctrl|Decoder0~1                                                          ; |keypad_ctrl|Decoder0~1                                                               ; out0             ;
+; |keypad_ctrl|Decoder0~2                                                          ; |keypad_ctrl|Decoder0~2                                                               ; out0             ;
+; |keypad_ctrl|Decoder0~3                                                          ; |keypad_ctrl|Decoder0~3                                                               ; out0             ;
+; |keypad_ctrl|LessThan0~0                                                         ; |keypad_ctrl|LessThan0~0                                                              ; out0             ;
+; |keypad_ctrl|LessThan0~1                                                         ; |keypad_ctrl|LessThan0~1                                                              ; out0             ;
+; |keypad_ctrl|LessThan0~2                                                         ; |keypad_ctrl|LessThan0~2                                                              ; out0             ;
+; |keypad_ctrl|LessThan1~0                                                         ; |keypad_ctrl|LessThan1~0                                                              ; out0             ;
+; |keypad_ctrl|LessThan1~1                                                         ; |keypad_ctrl|LessThan1~1                                                              ; out0             ;
+; |keypad_ctrl|LessThan1~2                                                         ; |keypad_ctrl|LessThan1~2                                                              ; out0             ;
+; |keypad_ctrl|Equal0~0                                                            ; |keypad_ctrl|Equal0~0                                                                 ; out0             ;
+; |keypad_ctrl|Equal1~0                                                            ; |keypad_ctrl|Equal1~0                                                                 ; out0             ;
+; |keypad_ctrl|Equal2~0                                                            ; |keypad_ctrl|Equal2~0                                                                 ; out0             ;
+; |keypad_ctrl|Equal3~3                                                            ; |keypad_ctrl|Equal3~3                                                                 ; out0             ;
+; |keypad_ctrl|Equal3~4                                                            ; |keypad_ctrl|Equal3~4                                                                 ; out0             ;
+; |keypad_ctrl|Equal4~0                                                            ; |keypad_ctrl|Equal4~0                                                                 ; out0             ;
+; |keypad_ctrl|Equal5~0                                                            ; |keypad_ctrl|Equal5~0                                                                 ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|result_node[0]                                     ; |keypad_ctrl|lpm_add_sub:Add2|result_node[0]                                          ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|result_node[1]                                     ; |keypad_ctrl|lpm_add_sub:Add2|result_node[1]                                          ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]~0                  ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]                    ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~0                                  ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~0                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~3                                  ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~3                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[1]~1                  ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[1]~1                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[1]                    ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[1]                         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~5                                  ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~5                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~6                                  ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~6                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~7                                  ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~7                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]      ; sout             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]      ; sout             ;
+; |keypad_ctrl|lpm_add_sub:Add1|result_node[0]                                     ; |keypad_ctrl|lpm_add_sub:Add1|result_node[0]                                          ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|result_node[1]                                     ; |keypad_ctrl|lpm_add_sub:Add1|result_node[1]                                          ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|result_node[2]                                     ; |keypad_ctrl|lpm_add_sub:Add1|result_node[2]                                          ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[0]~0                  ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[0]                    ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~0                                  ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~0                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~3                                  ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~3                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[2]~1                  ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[2]~1                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[1]~2                  ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[1]~2                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[2]                    ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[2]                         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[1]                    ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[1]                         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~6                                  ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~6                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~7                                  ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~7                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~8                                  ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~8                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~9                                  ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~9                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~10                                 ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~10                                      ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~11                                 ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~11                                      ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]      ; sout             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]~COUT ; cout             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]      ; sout             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]      ; sout             ;
+; |keypad_ctrl|lpm_add_sub:Add0|result_node[0]                                     ; |keypad_ctrl|lpm_add_sub:Add0|result_node[0]                                          ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|result_node[1]                                     ; |keypad_ctrl|lpm_add_sub:Add0|result_node[1]                                          ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|result_node[2]                                     ; |keypad_ctrl|lpm_add_sub:Add0|result_node[2]                                          ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[0]~0                  ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[0]                    ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~0                                  ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~0                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~3                                  ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~3                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[2]~1                  ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[2]~1                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[1]~2                  ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[1]~2                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[2]                    ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[2]                         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[1]                    ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[1]                         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~6                                  ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~6                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~7                                  ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~7                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~8                                  ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~8                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~9                                  ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~9                                       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~10                                 ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~10                                      ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~11                                 ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~11                                      ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]      ; sout             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]~COUT ; cout             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]      ; sout             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]      ; sout             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~1                             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~1                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~2                             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~2                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~3                             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~3                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~4                             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~4                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~6                             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~6                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~7                             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~7                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~8                             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~8                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~9                             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~9                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~10                            ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~10                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~11                            ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~11                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~12                            ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~12                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~14                            ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~14                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~15                            ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~15                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~16                            ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~16                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|result_node[0]~1                ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|result_node[0]~1                     ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|result_node[0]                  ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|result_node[0]                       ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~0                             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~0                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~1                             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~1                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~3                             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~3                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~6                             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~6                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~7                             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~7                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~8                             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~8                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|result_node[0]~0                ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|result_node[0]~0                     ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~9                             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~9                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~11                            ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~11                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~14                            ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~14                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~15                            ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~15                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~16                            ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~16                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~17                            ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~17                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|result_node[0]~1                ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|result_node[0]~1                     ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|result_node[0]                  ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|result_node[0]                       ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~1                             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~1                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~3                             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~3                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~5                             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~5                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~6                             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~6                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~7                             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~7                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~8                             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~8                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~9                             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~9                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~11                            ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~11                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~13                            ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~13                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~14                            ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~14                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~15                            ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~15                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~16                            ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~16                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|result_node[0]~1                ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|result_node[0]~1                     ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|result_node[0]                  ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|result_node[0]                       ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~0                             ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~0                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~1                             ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~1                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~2                             ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~2                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~3                             ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~3                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~4                             ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~4                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~6                             ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~6                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~7                             ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~7                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~8                             ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~8                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|result_node[0]~0                ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|result_node[0]~0                     ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~9                             ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~9                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~10                            ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~10                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~11                            ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~11                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~12                            ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~12                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~14                            ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~14                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~15                            ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~15                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~16                            ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~16                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~17                            ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~17                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|result_node[0]~1                ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|result_node[0]~1                     ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|result_node[0]                  ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|result_node[0]                       ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~1                             ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~1                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~2                             ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~2                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~3                             ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~3                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~4                             ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~4                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~5                             ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~5                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~6                             ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~6                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~7                             ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~7                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~8                             ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~8                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~9                             ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~9                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~10                            ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~10                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~11                            ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~11                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~12                            ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~12                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~13                            ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~13                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~14                            ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~14                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~15                            ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~15                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~16                            ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~16                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|result_node[0]~1                ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|result_node[0]~1                     ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|result_node[0]                  ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|result_node[0]                       ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~1                             ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~1                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~2                             ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~2                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~3                             ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~3                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~4                             ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~4                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~5                             ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~5                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~6                             ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~6                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~7                             ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~7                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~8                             ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~8                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~9                             ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~9                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~10                            ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~10                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~11                            ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~11                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~12                            ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~12                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~13                            ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~13                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~14                            ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~14                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~15                            ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~15                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~16                            ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~16                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~17                            ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~17                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|result_node[0]~1                ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|result_node[0]~1                     ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|result_node[0]                  ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|result_node[0]                       ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~0                             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~0                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~1                             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~1                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~3                             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~3                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~6                             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~6                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~7                             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~7                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~8                             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~8                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|result_node[0]~0                ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|result_node[0]~0                     ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~9                             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~9                                  ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~11                            ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~11                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~14                            ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~14                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~15                            ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~15                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~16                            ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~16                                 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|result_node[0]~1                ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|result_node[0]~1                     ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|result_node[0]                  ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|result_node[0]                       ; out0             ;
++----------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 1 during simulation.
++----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Missing 1-Value Coverage                                                                                                                                 ;
++-------------------------------------------------------------------+-------------------------------------------------------------------+------------------+
+; Node Name                                                         ; Output Port Name                                                  ; Output Port Type ;
++-------------------------------------------------------------------+-------------------------------------------------------------------+------------------+
+; |keypad_ctrl|row_meta[2]                                          ; |keypad_ctrl|row_meta[2]                                          ; regout           ;
+; |keypad_ctrl|row_meta[1]                                          ; |keypad_ctrl|row_meta[1]                                          ; regout           ;
+; |keypad_ctrl|row_meta[0]                                          ; |keypad_ctrl|row_meta[0]                                          ; regout           ;
+; |keypad_ctrl|row_sync[2]                                          ; |keypad_ctrl|row_sync[2]                                          ; regout           ;
+; |keypad_ctrl|row_sync[1]                                          ; |keypad_ctrl|row_sync[1]                                          ; regout           ;
+; |keypad_ctrl|result~0                                             ; |keypad_ctrl|result~0                                             ; out              ;
+; |keypad_ctrl|result~1                                             ; |keypad_ctrl|result~1                                             ; out              ;
+; |keypad_ctrl|result~2                                             ; |keypad_ctrl|result~2                                             ; out              ;
+; |keypad_ctrl|result~3                                             ; |keypad_ctrl|result~3                                             ; out              ;
+; |keypad_ctrl|result~4                                             ; |keypad_ctrl|result~4                                             ; out              ;
+; |keypad_ctrl|result~5                                             ; |keypad_ctrl|result~5                                             ; out              ;
+; |keypad_ctrl|result~6                                             ; |keypad_ctrl|result~6                                             ; out              ;
+; |keypad_ctrl|result~7                                             ; |keypad_ctrl|result~7                                             ; out              ;
+; |keypad_ctrl|result~8                                             ; |keypad_ctrl|result~8                                             ; out              ;
+; |keypad_ctrl|result~9                                             ; |keypad_ctrl|result~9                                             ; out              ;
+; |keypad_ctrl|result~11                                            ; |keypad_ctrl|result~11                                            ; out              ;
+; |keypad_ctrl|result~12                                            ; |keypad_ctrl|result~12                                            ; out              ;
+; |keypad_ctrl|result~13                                            ; |keypad_ctrl|result~13                                            ; out              ;
+; |keypad_ctrl|v_code~1                                             ; |keypad_ctrl|v_code~1                                             ; out              ;
+; |keypad_ctrl|v_code~2                                             ; |keypad_ctrl|v_code~2                                             ; out              ;
+; |keypad_ctrl|v_code~3                                             ; |keypad_ctrl|v_code~3                                             ; out              ;
+; |keypad_ctrl|key_code_o~1                                         ; |keypad_ctrl|key_code_o~1                                         ; out              ;
+; |keypad_ctrl|key_code_o~2                                         ; |keypad_ctrl|key_code_o~2                                         ; out              ;
+; |keypad_ctrl|key_code_o~3                                         ; |keypad_ctrl|key_code_o~3                                         ; out              ;
+; |keypad_ctrl|key_code_o~4                                         ; |keypad_ctrl|key_code_o~4                                         ; out              ;
+; |keypad_ctrl|key_code_o~5                                         ; |keypad_ctrl|key_code_o~5                                         ; out              ;
+; |keypad_ctrl|key_code_o~6                                         ; |keypad_ctrl|key_code_o~6                                         ; out              ;
+; |keypad_ctrl|key_code_o~7                                         ; |keypad_ctrl|key_code_o~7                                         ; out              ;
+; |keypad_ctrl|debounce_code~1                                      ; |keypad_ctrl|debounce_code~1                                      ; out              ;
+; |keypad_ctrl|debounce_code~2                                      ; |keypad_ctrl|debounce_code~2                                      ; out              ;
+; |keypad_ctrl|debounce_code~3                                      ; |keypad_ctrl|debounce_code~3                                      ; out              ;
+; |keypad_ctrl|key_code_o~8                                         ; |keypad_ctrl|key_code_o~8                                         ; out              ;
+; |keypad_ctrl|key_code_o~9                                         ; |keypad_ctrl|key_code_o~9                                         ; out              ;
+; |keypad_ctrl|key_code_o~10                                        ; |keypad_ctrl|key_code_o~10                                        ; out              ;
+; |keypad_ctrl|key_code_o~11                                        ; |keypad_ctrl|key_code_o~11                                        ; out              ;
+; |keypad_ctrl|debounce_code~4                                      ; |keypad_ctrl|debounce_code~4                                      ; out              ;
+; |keypad_ctrl|debounce_code~5                                      ; |keypad_ctrl|debounce_code~5                                      ; out              ;
+; |keypad_ctrl|debounce_code~6                                      ; |keypad_ctrl|debounce_code~6                                      ; out              ;
+; |keypad_ctrl|debounce_code~7                                      ; |keypad_ctrl|debounce_code~7                                      ; out              ;
+; |keypad_ctrl|frame_code~1                                         ; |keypad_ctrl|frame_code~1                                         ; out              ;
+; |keypad_ctrl|frame_code~2                                         ; |keypad_ctrl|frame_code~2                                         ; out              ;
+; |keypad_ctrl|frame_code~3                                         ; |keypad_ctrl|frame_code~3                                         ; out              ;
+; |keypad_ctrl|key_code_o~12                                        ; |keypad_ctrl|key_code_o~12                                        ; out              ;
+; |keypad_ctrl|key_code_o~13                                        ; |keypad_ctrl|key_code_o~13                                        ; out              ;
+; |keypad_ctrl|key_code_o~14                                        ; |keypad_ctrl|key_code_o~14                                        ; out              ;
+; |keypad_ctrl|key_code_o~15                                        ; |keypad_ctrl|key_code_o~15                                        ; out              ;
+; |keypad_ctrl|debounce_code~8                                      ; |keypad_ctrl|debounce_code~8                                      ; out              ;
+; |keypad_ctrl|debounce_code~9                                      ; |keypad_ctrl|debounce_code~9                                      ; out              ;
+; |keypad_ctrl|debounce_code~10                                     ; |keypad_ctrl|debounce_code~10                                     ; out              ;
+; |keypad_ctrl|debounce_code~11                                     ; |keypad_ctrl|debounce_code~11                                     ; out              ;
+; |keypad_ctrl|row_sync[0]                                          ; |keypad_ctrl|row_sync[0]                                          ; regout           ;
+; |keypad_ctrl|key_code_o[0]~reg0                                   ; |keypad_ctrl|key_code_o[0]~reg0                                   ; regout           ;
+; |keypad_ctrl|frame_code[2]                                        ; |keypad_ctrl|frame_code[2]                                        ; regout           ;
+; |keypad_ctrl|frame_code[1]                                        ; |keypad_ctrl|frame_code[1]                                        ; regout           ;
+; |keypad_ctrl|frame_code[0]                                        ; |keypad_ctrl|frame_code[0]                                        ; regout           ;
+; |keypad_ctrl|debounce_code[3]                                     ; |keypad_ctrl|debounce_code[3]                                     ; regout           ;
+; |keypad_ctrl|debounce_code[2]                                     ; |keypad_ctrl|debounce_code[2]                                     ; regout           ;
+; |keypad_ctrl|debounce_code[1]                                     ; |keypad_ctrl|debounce_code[1]                                     ; regout           ;
+; |keypad_ctrl|debounce_code[0]                                     ; |keypad_ctrl|debounce_code[0]                                     ; regout           ;
+; |keypad_ctrl|key_code_o[3]~reg0                                   ; |keypad_ctrl|key_code_o[3]~reg0                                   ; regout           ;
+; |keypad_ctrl|key_code_o[2]~reg0                                   ; |keypad_ctrl|key_code_o[2]~reg0                                   ; regout           ;
+; |keypad_ctrl|key_code_o[1]~reg0                                   ; |keypad_ctrl|key_code_o[1]~reg0                                   ; regout           ;
+; |keypad_ctrl|kb_row_i[0]                                          ; |keypad_ctrl|kb_row_i[0]                                          ; out              ;
+; |keypad_ctrl|kb_row_i[1]                                          ; |keypad_ctrl|kb_row_i[1]                                          ; out              ;
+; |keypad_ctrl|kb_row_i[2]                                          ; |keypad_ctrl|kb_row_i[2]                                          ; out              ;
+; |keypad_ctrl|key_code_o[0]                                        ; |keypad_ctrl|key_code_o[0]                                        ; pin_out          ;
+; |keypad_ctrl|key_code_o[1]                                        ; |keypad_ctrl|key_code_o[1]                                        ; pin_out          ;
+; |keypad_ctrl|key_code_o[2]                                        ; |keypad_ctrl|key_code_o[2]                                        ; pin_out          ;
+; |keypad_ctrl|key_code_o[3]                                        ; |keypad_ctrl|key_code_o[3]                                        ; pin_out          ;
+; |keypad_ctrl|Equal3~0                                             ; |keypad_ctrl|Equal3~0                                             ; out0             ;
+; |keypad_ctrl|Equal3~1                                             ; |keypad_ctrl|Equal3~1                                             ; out0             ;
+; |keypad_ctrl|Equal3~2                                             ; |keypad_ctrl|Equal3~2                                             ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]~0       ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]~0       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]         ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~1                   ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~1                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~2                   ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~2                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]~1       ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]~1       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]         ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~4                   ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~4                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]~0       ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]~0       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]         ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~1                   ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~1                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~2                   ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~2                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]~1       ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]~1       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]         ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[1]         ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[1]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~4                   ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~4                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~5                   ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~5                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]~0       ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]~0       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]         ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~1                   ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~1                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~2                   ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~2                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]~1       ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]~1       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]         ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[1]         ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[1]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~4                   ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~4                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~5                   ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~5                   ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~0              ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~0              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~5              ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~5              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|result_node[0]~0 ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|result_node[0]~0 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~13             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~13             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~17             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~17             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~2              ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~2              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~4              ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~4              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~5              ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~5              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~10             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~10             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~12             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~12             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~13             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~13             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~0              ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~0              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~2              ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~2              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~4              ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~4              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|result_node[0]~0 ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|result_node[0]~0 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~10             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~10             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~12             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~12             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~17             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~17             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~5              ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~5              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~13             ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~13             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~0              ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~0              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|result_node[0]~0 ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|result_node[0]~0 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~17             ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~17             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~0              ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~0              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|result_node[0]~0 ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|result_node[0]~0 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~2              ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~2              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~4              ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~4              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~5              ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~5              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~10             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~10             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~12             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~12             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~13             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~13             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~17             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~17             ; out0             ;
++-------------------------------------------------------------------+-------------------------------------------------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 0 during simulation.
++----------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Missing 0-Value Coverage                                                                                                                                 ;
++-------------------------------------------------------------------+-------------------------------------------------------------------+------------------+
+; Node Name                                                         ; Output Port Name                                                  ; Output Port Type ;
++-------------------------------------------------------------------+-------------------------------------------------------------------+------------------+
+; |keypad_ctrl|row_meta[2]                                          ; |keypad_ctrl|row_meta[2]                                          ; regout           ;
+; |keypad_ctrl|row_meta[1]                                          ; |keypad_ctrl|row_meta[1]                                          ; regout           ;
+; |keypad_ctrl|row_meta[0]                                          ; |keypad_ctrl|row_meta[0]                                          ; regout           ;
+; |keypad_ctrl|row_sync[2]                                          ; |keypad_ctrl|row_sync[2]                                          ; regout           ;
+; |keypad_ctrl|row_sync[1]                                          ; |keypad_ctrl|row_sync[1]                                          ; regout           ;
+; |keypad_ctrl|result~0                                             ; |keypad_ctrl|result~0                                             ; out              ;
+; |keypad_ctrl|result~1                                             ; |keypad_ctrl|result~1                                             ; out              ;
+; |keypad_ctrl|result~2                                             ; |keypad_ctrl|result~2                                             ; out              ;
+; |keypad_ctrl|result~3                                             ; |keypad_ctrl|result~3                                             ; out              ;
+; |keypad_ctrl|result~4                                             ; |keypad_ctrl|result~4                                             ; out              ;
+; |keypad_ctrl|result~5                                             ; |keypad_ctrl|result~5                                             ; out              ;
+; |keypad_ctrl|result~6                                             ; |keypad_ctrl|result~6                                             ; out              ;
+; |keypad_ctrl|result~7                                             ; |keypad_ctrl|result~7                                             ; out              ;
+; |keypad_ctrl|result~8                                             ; |keypad_ctrl|result~8                                             ; out              ;
+; |keypad_ctrl|result~9                                             ; |keypad_ctrl|result~9                                             ; out              ;
+; |keypad_ctrl|result~11                                            ; |keypad_ctrl|result~11                                            ; out              ;
+; |keypad_ctrl|result~12                                            ; |keypad_ctrl|result~12                                            ; out              ;
+; |keypad_ctrl|result~13                                            ; |keypad_ctrl|result~13                                            ; out              ;
+; |keypad_ctrl|v_code~1                                             ; |keypad_ctrl|v_code~1                                             ; out              ;
+; |keypad_ctrl|v_code~2                                             ; |keypad_ctrl|v_code~2                                             ; out              ;
+; |keypad_ctrl|v_code~3                                             ; |keypad_ctrl|v_code~3                                             ; out              ;
+; |keypad_ctrl|key_code_o~1                                         ; |keypad_ctrl|key_code_o~1                                         ; out              ;
+; |keypad_ctrl|key_code_o~2                                         ; |keypad_ctrl|key_code_o~2                                         ; out              ;
+; |keypad_ctrl|key_code_o~3                                         ; |keypad_ctrl|key_code_o~3                                         ; out              ;
+; |keypad_ctrl|key_code_o~5                                         ; |keypad_ctrl|key_code_o~5                                         ; out              ;
+; |keypad_ctrl|key_code_o~6                                         ; |keypad_ctrl|key_code_o~6                                         ; out              ;
+; |keypad_ctrl|key_code_o~7                                         ; |keypad_ctrl|key_code_o~7                                         ; out              ;
+; |keypad_ctrl|debounce_code~1                                      ; |keypad_ctrl|debounce_code~1                                      ; out              ;
+; |keypad_ctrl|debounce_code~2                                      ; |keypad_ctrl|debounce_code~2                                      ; out              ;
+; |keypad_ctrl|debounce_code~3                                      ; |keypad_ctrl|debounce_code~3                                      ; out              ;
+; |keypad_ctrl|key_code_o~9                                         ; |keypad_ctrl|key_code_o~9                                         ; out              ;
+; |keypad_ctrl|key_code_o~10                                        ; |keypad_ctrl|key_code_o~10                                        ; out              ;
+; |keypad_ctrl|key_code_o~11                                        ; |keypad_ctrl|key_code_o~11                                        ; out              ;
+; |keypad_ctrl|debounce_code~5                                      ; |keypad_ctrl|debounce_code~5                                      ; out              ;
+; |keypad_ctrl|debounce_code~6                                      ; |keypad_ctrl|debounce_code~6                                      ; out              ;
+; |keypad_ctrl|debounce_code~7                                      ; |keypad_ctrl|debounce_code~7                                      ; out              ;
+; |keypad_ctrl|frame_code~1                                         ; |keypad_ctrl|frame_code~1                                         ; out              ;
+; |keypad_ctrl|frame_code~2                                         ; |keypad_ctrl|frame_code~2                                         ; out              ;
+; |keypad_ctrl|frame_code~3                                         ; |keypad_ctrl|frame_code~3                                         ; out              ;
+; |keypad_ctrl|key_code_o~13                                        ; |keypad_ctrl|key_code_o~13                                        ; out              ;
+; |keypad_ctrl|key_code_o~14                                        ; |keypad_ctrl|key_code_o~14                                        ; out              ;
+; |keypad_ctrl|key_code_o~15                                        ; |keypad_ctrl|key_code_o~15                                        ; out              ;
+; |keypad_ctrl|debounce_code~9                                      ; |keypad_ctrl|debounce_code~9                                      ; out              ;
+; |keypad_ctrl|debounce_code~10                                     ; |keypad_ctrl|debounce_code~10                                     ; out              ;
+; |keypad_ctrl|debounce_code~11                                     ; |keypad_ctrl|debounce_code~11                                     ; out              ;
+; |keypad_ctrl|row_sync[0]                                          ; |keypad_ctrl|row_sync[0]                                          ; regout           ;
+; |keypad_ctrl|key_code_o[0]~reg0                                   ; |keypad_ctrl|key_code_o[0]~reg0                                   ; regout           ;
+; |keypad_ctrl|frame_code[2]                                        ; |keypad_ctrl|frame_code[2]                                        ; regout           ;
+; |keypad_ctrl|frame_code[1]                                        ; |keypad_ctrl|frame_code[1]                                        ; regout           ;
+; |keypad_ctrl|frame_code[0]                                        ; |keypad_ctrl|frame_code[0]                                        ; regout           ;
+; |keypad_ctrl|debounce_code[2]                                     ; |keypad_ctrl|debounce_code[2]                                     ; regout           ;
+; |keypad_ctrl|debounce_code[1]                                     ; |keypad_ctrl|debounce_code[1]                                     ; regout           ;
+; |keypad_ctrl|debounce_code[0]                                     ; |keypad_ctrl|debounce_code[0]                                     ; regout           ;
+; |keypad_ctrl|key_code_o[2]~reg0                                   ; |keypad_ctrl|key_code_o[2]~reg0                                   ; regout           ;
+; |keypad_ctrl|key_code_o[1]~reg0                                   ; |keypad_ctrl|key_code_o[1]~reg0                                   ; regout           ;
+; |keypad_ctrl|reset_n_i                                            ; |keypad_ctrl|reset_n_i                                            ; out              ;
+; |keypad_ctrl|kb_row_i[0]                                          ; |keypad_ctrl|kb_row_i[0]                                          ; out              ;
+; |keypad_ctrl|kb_row_i[1]                                          ; |keypad_ctrl|kb_row_i[1]                                          ; out              ;
+; |keypad_ctrl|kb_row_i[2]                                          ; |keypad_ctrl|kb_row_i[2]                                          ; out              ;
+; |keypad_ctrl|key_code_o[0]                                        ; |keypad_ctrl|key_code_o[0]                                        ; pin_out          ;
+; |keypad_ctrl|key_code_o[1]                                        ; |keypad_ctrl|key_code_o[1]                                        ; pin_out          ;
+; |keypad_ctrl|key_code_o[2]                                        ; |keypad_ctrl|key_code_o[2]                                        ; pin_out          ;
+; |keypad_ctrl|Equal3~0                                             ; |keypad_ctrl|Equal3~0                                             ; out0             ;
+; |keypad_ctrl|Equal3~1                                             ; |keypad_ctrl|Equal3~1                                             ; out0             ;
+; |keypad_ctrl|Equal3~2                                             ; |keypad_ctrl|Equal3~2                                             ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]~0       ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]~0       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]         ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~1                   ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~1                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~2                   ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~2                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]~1       ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]~1       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]         ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~4                   ; |keypad_ctrl|lpm_add_sub:Add2|addcore:adder|_~4                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]~0       ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]~0       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]         ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~1                   ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~1                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~2                   ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~2                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]~1       ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]~1       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]         ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[1]         ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[1]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~4                   ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~4                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~5                   ; |keypad_ctrl|lpm_add_sub:Add1|addcore:adder|_~5                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]~0       ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]~0       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]         ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~1                   ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~1                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~2                   ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~2                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]~1       ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]~1       ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]         ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[1]         ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[1]         ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~4                   ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~4                   ; out0             ;
+; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~5                   ; |keypad_ctrl|lpm_add_sub:Add0|addcore:adder|_~5                   ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~0              ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~0              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~5              ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~5              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|result_node[0]~0 ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|result_node[0]~0 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~13             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~13             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~17             ; |keypad_ctrl|lpm_mux:Mux6|mux_n9c:auto_generated|_~17             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~2              ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~2              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~4              ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~4              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~5              ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~5              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~10             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~10             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~12             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~12             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~13             ; |keypad_ctrl|lpm_mux:Mux5|mux_n9c:auto_generated|_~13             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~0              ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~0              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~2              ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~2              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~4              ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~4              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|result_node[0]~0 ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|result_node[0]~0 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~10             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~10             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~12             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~12             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~17             ; |keypad_ctrl|lpm_mux:Mux4|mux_n9c:auto_generated|_~17             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~5              ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~5              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~13             ; |keypad_ctrl|lpm_mux:Mux3|mux_n9c:auto_generated|_~13             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~0              ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~0              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|result_node[0]~0 ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|result_node[0]~0 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~17             ; |keypad_ctrl|lpm_mux:Mux2|mux_n9c:auto_generated|_~17             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~0              ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|_~0              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|result_node[0]~0 ; |keypad_ctrl|lpm_mux:Mux1|mux_n9c:auto_generated|result_node[0]~0 ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~2              ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~2              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~4              ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~4              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~5              ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~5              ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~10             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~10             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~12             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~12             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~13             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~13             ; out0             ;
+; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~17             ; |keypad_ctrl|lpm_mux:Mux0|mux_n9c:auto_generated|_~17             ; out0             ;
++-------------------------------------------------------------------+-------------------------------------------------------------------+------------------+
+
+
++---------------------+
+; Simulator INI Usage ;
++--------+------------+
+; Option ; Usage      ;
++--------+------------+
+
+
++--------------------+
+; Simulator Messages ;
++--------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Simulator
+    Info: Version 9.1 Build 222 10/21/2009 SJ Full Version
+    Info: Copyright (C) 1991-2009 Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and its AMPP partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, Altera MegaCore Function License 
+    Info: Agreement, or other applicable license agreement, including, 
+    Info: without limitation, that your use is for the sole purpose of 
+    Info: programming logic devices manufactured by Altera and sold by 
+    Info: Altera or its authorized distributors.  Please refer to the 
+    Info: applicable agreement for further details.
+    Info: Processing started: Sun Oct 18 23:45:56 2026
+Info: Command: quartus_sim sim_keypad_ctrl --mode=functional --vector_source=stimulus_keypad_ctrl.vcd --simulation_results_format=VCD --overwrite_waveform=on
+Warning: You have instructed the Simulator to generate the simulation results in "VCD" format, which is different from what has been set in the Options page under "Simulation results format"
+Info: Using vector source file "D:/desktop/digtal-test/puzzle_game/tmp/verification_2026-10-18/simulation/keypad_ctrl/stimulus_keypad_ctrl.vcd"
+Warning: Ignored Overwrite simulation input file with simulation results option - valid only for Vector Waveform Files or Vector Table Files
+Info: Option to preserve fewer signal transitions to reduce memory requirements is enabled
+    Info: Simulation has been partitioned into sub-simulations according to the maximum transition count determined by the engine. Transitions from memory will be flushed out to disk at the end of each sub-simulation to reduce memory requirements.
+Info: Simulation partitioned into 1 sub-simulations
+Info: Simulation coverage is      66.32 %
+Info: Number of transitions in simulation is 10633
+Info: Quartus II 64-Bit Simulator was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 4310 megabytes
+    Info: Processing ended: Sun Oct 18 23:45:56 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+

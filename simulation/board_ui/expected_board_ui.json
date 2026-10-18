@@ -1,0 +1,2485 @@
+{
+  "schemaVersion": 1,
+  "clockHz": 50000000,
+  "groups": [
+    {
+      "id": "core",
+      "entity": "piece_core",
+      "checks": [
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 15,
+          "label": "raw 8 moves world y +1 then locks: blank initial selection",
+          "ns": 140
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 1,
+          "label": "piece 1 selected",
+          "ns": 180
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: red row 0",
+          "ns": 180
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: green row 0",
+          "ns": 180
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: red row 1",
+          "ns": 200
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "before vertical move: green row 1",
+          "ns": 200
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: red row 2",
+          "ns": 220
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": "before vertical move: green row 2",
+          "ns": 220
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 16,
+          "label": "before vertical move: red row 3",
+          "ns": 240
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "before vertical move: green row 3",
+          "ns": 240
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 24,
+          "label": "before vertical move: red row 4",
+          "ns": 260
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: green row 4",
+          "ns": 260
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "before vertical move: red row 5",
+          "ns": 280
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: green row 5",
+          "ns": 280
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: red row 6",
+          "ns": 300
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: green row 6",
+          "ns": 300
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: red row 7",
+          "ns": 320
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: green row 7",
+          "ns": 320
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "width": 1,
+          "expected": 0,
+          "label": "raw 8 accepted exactly once: movement never fails game",
+          "ns": 3340
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: red row 0",
+          "ns": 3340
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: green row 0",
+          "ns": 3340
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: red row 1",
+          "ns": 3360
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: green row 1",
+          "ns": 3360
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: red row 2",
+          "ns": 3380
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "after vertical move: green row 2",
+          "ns": 3380
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 16,
+          "label": "after vertical move: red row 3",
+          "ns": 3400
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": "after vertical move: green row 3",
+          "ns": 3400
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 24,
+          "label": "after vertical move: red row 4",
+          "ns": 3420
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "after vertical move: green row 4",
+          "ns": 3420
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "after vertical move: red row 5",
+          "ns": 3440
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: green row 5",
+          "ns": 3440
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: red row 6",
+          "ns": 3460
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: green row 6",
+          "ns": 3460
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: red row 7",
+          "ns": 3480
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: green row 7",
+          "ns": 3480
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 15,
+          "label": "lock clears selection",
+          "ns": 4400
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: red row 0",
+          "ns": 4400
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: green row 0",
+          "ns": 4400
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: red row 1",
+          "ns": 4420
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: green row 1",
+          "ns": 4420
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "locked yellow pixels: red row 2",
+          "ns": 4440
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "locked yellow pixels: green row 2",
+          "ns": 4440
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "locked yellow pixels: red row 3",
+          "ns": 4460
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": "locked yellow pixels: green row 3",
+          "ns": 4460
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "locked yellow pixels: red row 4",
+          "ns": 4480
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "locked yellow pixels: green row 4",
+          "ns": 4480
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "locked yellow pixels: red row 5",
+          "ns": 4500
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: green row 5",
+          "ns": 4500
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: red row 6",
+          "ns": 4520
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: green row 6",
+          "ns": 4520
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: red row 7",
+          "ns": 4540
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: green row 7",
+          "ns": 4540
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 15,
+          "label": "raw 2 moves world y -1 then locks: blank initial selection",
+          "ns": 4740
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 1,
+          "label": "piece 1 selected",
+          "ns": 4780
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: red row 0",
+          "ns": 4780
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: green row 0",
+          "ns": 4780
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: red row 1",
+          "ns": 4800
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: green row 1",
+          "ns": 4800
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "before vertical move: red row 2",
+          "ns": 4820
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: green row 2",
+          "ns": 4820
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 24,
+          "label": "before vertical move: red row 3",
+          "ns": 4840
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: green row 3",
+          "ns": 4840
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 16,
+          "label": "before vertical move: red row 4",
+          "ns": 4860
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "before vertical move: green row 4",
+          "ns": 4860
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: red row 5",
+          "ns": 4880
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": "before vertical move: green row 5",
+          "ns": 4880
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: red row 6",
+          "ns": 4900
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "before vertical move: green row 6",
+          "ns": 4900
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: red row 7",
+          "ns": 4920
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "before vertical move: green row 7",
+          "ns": 4920
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "width": 1,
+          "expected": 0,
+          "label": "raw 2 accepted exactly once: movement never fails game",
+          "ns": 7940
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: red row 0",
+          "ns": 7940
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: green row 0",
+          "ns": 7940
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: red row 1",
+          "ns": 7960
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: green row 1",
+          "ns": 7960
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "after vertical move: red row 2",
+          "ns": 7980
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: green row 2",
+          "ns": 7980
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 24,
+          "label": "after vertical move: red row 3",
+          "ns": 8000
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "after vertical move: green row 3",
+          "ns": 8000
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 16,
+          "label": "after vertical move: red row 4",
+          "ns": 8020
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": "after vertical move: green row 4",
+          "ns": 8020
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: red row 5",
+          "ns": 8040
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "after vertical move: green row 5",
+          "ns": 8040
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: red row 6",
+          "ns": 8060
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: green row 6",
+          "ns": 8060
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: red row 7",
+          "ns": 8080
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "after vertical move: green row 7",
+          "ns": 8080
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 15,
+          "label": "lock clears selection",
+          "ns": 9000
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: red row 0",
+          "ns": 9000
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: green row 0",
+          "ns": 9000
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: red row 1",
+          "ns": 9020
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: green row 1",
+          "ns": 9020
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "locked yellow pixels: red row 2",
+          "ns": 9040
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: green row 2",
+          "ns": 9040
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "locked yellow pixels: red row 3",
+          "ns": 9060
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "locked yellow pixels: green row 3",
+          "ns": 9060
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "locked yellow pixels: red row 4",
+          "ns": 9080
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": "locked yellow pixels: green row 4",
+          "ns": 9080
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "locked yellow pixels: red row 5",
+          "ns": 9100
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "locked yellow pixels: green row 5",
+          "ns": 9100
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: red row 6",
+          "ns": 9120
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: green row 6",
+          "ns": 9120
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: red row 7",
+          "ns": 9140
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "locked yellow pixels: green row 7",
+          "ns": 9140
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 15,
+          "label": "vertical round-trip and unchanged left/right: blank initial selection",
+          "ns": 9340
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 1,
+          "label": "piece 1 selected",
+          "ns": 9380
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 192,
+          "label": ": red row 0",
+          "ns": 9380
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": ": green row 0",
+          "ns": 9380
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 128,
+          "label": ": red row 1",
+          "ns": 9400
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": ": green row 1",
+          "ns": 9400
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": ": red row 2",
+          "ns": 9420
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": ": green row 2",
+          "ns": 9420
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": ": red row 3",
+          "ns": 9440
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": ": green row 3",
+          "ns": 9440
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": ": red row 4",
+          "ns": 9460
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": ": green row 4",
+          "ns": 9460
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": ": red row 5",
+          "ns": 9480
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": ": green row 5",
+          "ns": 9480
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": ": red row 6",
+          "ns": 9500
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": ": green row 6",
+          "ns": 9500
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 224,
+          "label": ": red row 7",
+          "ns": 9520
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": ": green row 7",
+          "ns": 9520
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "width": 1,
+          "expected": 0,
+          "label": "raw 8 legal action: movement never fails game",
+          "ns": 12540
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 192,
+          "label": "raw 8 geometry: red row 0",
+          "ns": 12540
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 8 geometry: green row 0",
+          "ns": 12540
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 128,
+          "label": "raw 8 geometry: red row 1",
+          "ns": 12560
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 8 geometry: green row 1",
+          "ns": 12560
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 8 geometry: red row 2",
+          "ns": 12580
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 8 geometry: green row 2",
+          "ns": 12580
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 8 geometry: red row 3",
+          "ns": 12600
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "raw 8 geometry: green row 3",
+          "ns": 12600
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 8 geometry: red row 4",
+          "ns": 12620
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": "raw 8 geometry: green row 4",
+          "ns": 12620
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 8 geometry: red row 5",
+          "ns": 12640
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "raw 8 geometry: green row 5",
+          "ns": 12640
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 8 geometry: red row 6",
+          "ns": 12660
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 8 geometry: green row 6",
+          "ns": 12660
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 224,
+          "label": "raw 8 geometry: red row 7",
+          "ns": 12680
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 8 geometry: green row 7",
+          "ns": 12680
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "width": 1,
+          "expected": 0,
+          "label": "raw 2 legal action: movement never fails game",
+          "ns": 15700
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 192,
+          "label": "raw 2 geometry: red row 0",
+          "ns": 15700
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 2 geometry: green row 0",
+          "ns": 15700
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 128,
+          "label": "raw 2 geometry: red row 1",
+          "ns": 15720
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 2 geometry: green row 1",
+          "ns": 15720
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 2 geometry: red row 2",
+          "ns": 15740
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "raw 2 geometry: green row 2",
+          "ns": 15740
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 2 geometry: red row 3",
+          "ns": 15760
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": "raw 2 geometry: green row 3",
+          "ns": 15760
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 2 geometry: red row 4",
+          "ns": 15780
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "raw 2 geometry: green row 4",
+          "ns": 15780
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 2 geometry: red row 5",
+          "ns": 15800
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 2 geometry: green row 5",
+          "ns": 15800
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 2 geometry: red row 6",
+          "ns": 15820
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 2 geometry: green row 6",
+          "ns": 15820
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 224,
+          "label": "raw 2 geometry: red row 7",
+          "ns": 15840
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 2 geometry: green row 7",
+          "ns": 15840
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "width": 1,
+          "expected": 0,
+          "label": "raw 4 legal action: movement never fails game",
+          "ns": 18860
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 192,
+          "label": "raw 4 geometry: red row 0",
+          "ns": 18860
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 4 geometry: green row 0",
+          "ns": 18860
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 128,
+          "label": "raw 4 geometry: red row 1",
+          "ns": 18880
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 4 geometry: green row 1",
+          "ns": 18880
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 4 geometry: red row 2",
+          "ns": 18900
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 2,
+          "label": "raw 4 geometry: green row 2",
+          "ns": 18900
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 4 geometry: red row 3",
+          "ns": 18920
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 6,
+          "label": "raw 4 geometry: green row 3",
+          "ns": 18920
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 4 geometry: red row 4",
+          "ns": 18940
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 14,
+          "label": "raw 4 geometry: green row 4",
+          "ns": 18940
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 4 geometry: red row 5",
+          "ns": 18960
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 4 geometry: green row 5",
+          "ns": 18960
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 4 geometry: red row 6",
+          "ns": 18980
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 4 geometry: green row 6",
+          "ns": 18980
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 224,
+          "label": "raw 4 geometry: red row 7",
+          "ns": 19000
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 4 geometry: green row 7",
+          "ns": 19000
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "width": 1,
+          "expected": 0,
+          "label": "raw 6 legal action: movement never fails game",
+          "ns": 22020
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 192,
+          "label": "raw 6 geometry: red row 0",
+          "ns": 22020
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 6 geometry: green row 0",
+          "ns": 22020
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 128,
+          "label": "raw 6 geometry: red row 1",
+          "ns": 22040
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 6 geometry: green row 1",
+          "ns": 22040
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 6 geometry: red row 2",
+          "ns": 22060
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "raw 6 geometry: green row 2",
+          "ns": 22060
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 6 geometry: red row 3",
+          "ns": 22080
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": "raw 6 geometry: green row 3",
+          "ns": 22080
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 6 geometry: red row 4",
+          "ns": 22100
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "raw 6 geometry: green row 4",
+          "ns": 22100
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 6 geometry: red row 5",
+          "ns": 22120
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 6 geometry: green row 5",
+          "ns": 22120
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 6 geometry: red row 6",
+          "ns": 22140
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 6 geometry: green row 6",
+          "ns": 22140
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 224,
+          "label": "raw 6 geometry: red row 7",
+          "ns": 22160
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "raw 6 geometry: green row 7",
+          "ns": 22160
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 15,
+          "label": "raw 2 boundary rejected: blank initial selection",
+          "ns": 22360
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 1,
+          "label": "piece 1 selected",
+          "ns": 22400
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "width": 1,
+          "expected": 0,
+          "label": "cannot cross boundary: movement never fails game",
+          "ns": 25400
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 192,
+          "label": "boundary unchanged: red row 0",
+          "ns": 25400
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 1,
+          "label": "boundary unchanged: green row 0",
+          "ns": 25400
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 128,
+          "label": "boundary unchanged: red row 1",
+          "ns": 25420
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 3,
+          "label": "boundary unchanged: green row 1",
+          "ns": 25420
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: red row 2",
+          "ns": 25440
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 7,
+          "label": "boundary unchanged: green row 2",
+          "ns": 25440
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: red row 3",
+          "ns": 25460
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: green row 3",
+          "ns": 25460
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: red row 4",
+          "ns": 25480
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: green row 4",
+          "ns": 25480
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: red row 5",
+          "ns": 25500
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: green row 5",
+          "ns": 25500
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: red row 6",
+          "ns": 25520
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: green row 6",
+          "ns": 25520
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 224,
+          "label": "boundary unchanged: red row 7",
+          "ns": 25540
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: green row 7",
+          "ns": 25540
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 15,
+          "label": "raw 8 boundary rejected: blank initial selection",
+          "ns": 25740
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 1,
+          "label": "piece 1 selected",
+          "ns": 25780
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "width": 1,
+          "expected": 0,
+          "label": "cannot cross boundary: movement never fails game",
+          "ns": 28780
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 192,
+          "label": "boundary unchanged: red row 0",
+          "ns": 28780
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: green row 0",
+          "ns": 28780
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 128,
+          "label": "boundary unchanged: red row 1",
+          "ns": 28800
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: green row 1",
+          "ns": 28800
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: red row 2",
+          "ns": 28820
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: green row 2",
+          "ns": 28820
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: red row 3",
+          "ns": 28840
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: green row 3",
+          "ns": 28840
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: red row 4",
+          "ns": 28860
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: green row 4",
+          "ns": 28860
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: red row 5",
+          "ns": 28880
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 1,
+          "label": "boundary unchanged: green row 5",
+          "ns": 28880
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "boundary unchanged: red row 6",
+          "ns": 28900
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 3,
+          "label": "boundary unchanged: green row 6",
+          "ns": 28900
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 224,
+          "label": "boundary unchanged: red row 7",
+          "ns": 28920
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 7,
+          "label": "boundary unchanged: green row 7",
+          "ns": 28920
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 15,
+          "label": "raw 2 vertical collision rejected: blank initial selection",
+          "ns": 29120
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 1,
+          "label": "piece 1 selected",
+          "ns": 29160
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "width": 1,
+          "expected": 0,
+          "label": "collision emits no move event: movement never fails game",
+          "ns": 32160
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 6,
+          "label": "collision unchanged: red row 0",
+          "ns": 32160
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: green row 0",
+          "ns": 32160
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "collision unchanged: red row 1",
+          "ns": 32180
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: green row 1",
+          "ns": 32180
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: red row 2",
+          "ns": 32200
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "collision unchanged: green row 2",
+          "ns": 32200
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: red row 3",
+          "ns": 32220
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": "collision unchanged: green row 3",
+          "ns": 32220
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: red row 4",
+          "ns": 32240
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "collision unchanged: green row 4",
+          "ns": 32240
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: red row 5",
+          "ns": 32260
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: green row 5",
+          "ns": 32260
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: red row 6",
+          "ns": 32280
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: green row 6",
+          "ns": 32280
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 224,
+          "label": "collision unchanged: red row 7",
+          "ns": 32300
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: green row 7",
+          "ns": 32300
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 15,
+          "label": "raw 8 vertical collision rejected: blank initial selection",
+          "ns": 32500
+        },
+        {
+          "signal": "selected_digit_o",
+          "width": 4,
+          "expected": 1,
+          "label": "piece 1 selected",
+          "ns": 32540
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "width": 1,
+          "expected": 0,
+          "label": "collision emits no move event: movement never fails game",
+          "ns": 35540
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: red row 0",
+          "ns": 35540
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: green row 0",
+          "ns": 35540
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: red row 1",
+          "ns": 35560
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: green row 1",
+          "ns": 35560
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: red row 2",
+          "ns": 35580
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "collision unchanged: green row 2",
+          "ns": 35580
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: red row 3",
+          "ns": 35600
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 12,
+          "label": "collision unchanged: green row 3",
+          "ns": 35600
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: red row 4",
+          "ns": 35620
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 28,
+          "label": "collision unchanged: green row 4",
+          "ns": 35620
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 6,
+          "label": "collision unchanged: red row 5",
+          "ns": 35640
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: green row 5",
+          "ns": 35640
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 4,
+          "label": "collision unchanged: red row 6",
+          "ns": 35660
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: green row 6",
+          "ns": 35660
+        },
+        {
+          "signal": "red_row_o",
+          "width": 8,
+          "expected": 224,
+          "label": "collision unchanged: red row 7",
+          "ns": 35680
+        },
+        {
+          "signal": "green_row_o",
+          "width": 8,
+          "expected": 0,
+          "label": "collision unchanged: green row 7",
+          "ns": 35680
+        }
+      ],
+      "pulseWindows": [
+        {
+          "signal": "move_accepted_o",
+          "startNs": 325,
+          "endNs": 3325,
+          "count": 1,
+          "label": "raw 8 accepted exactly once"
+        },
+        {
+          "signal": "lock_accepted_o",
+          "startNs": 3485,
+          "endNs": 4385,
+          "count": 1,
+          "label": "vertical move target remains a legal solution"
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "startNs": 3485,
+          "endNs": 4385,
+          "count": 0,
+          "label": "correct confirmation accepted"
+        },
+        {
+          "signal": "move_accepted_o",
+          "startNs": 4925,
+          "endNs": 7925,
+          "count": 1,
+          "label": "raw 2 accepted exactly once"
+        },
+        {
+          "signal": "lock_accepted_o",
+          "startNs": 8085,
+          "endNs": 8985,
+          "count": 1,
+          "label": "vertical move target remains a legal solution"
+        },
+        {
+          "signal": "wrong_confirm_o",
+          "startNs": 8085,
+          "endNs": 8985,
+          "count": 0,
+          "label": "correct confirmation accepted"
+        },
+        {
+          "signal": "move_accepted_o",
+          "startNs": 9525,
+          "endNs": 12525,
+          "count": 1,
+          "label": "raw 8 legal action"
+        },
+        {
+          "signal": "move_accepted_o",
+          "startNs": 12685,
+          "endNs": 15685,
+          "count": 1,
+          "label": "raw 2 legal action"
+        },
+        {
+          "signal": "move_accepted_o",
+          "startNs": 15845,
+          "endNs": 18845,
+          "count": 1,
+          "label": "raw 4 legal action"
+        },
+        {
+          "signal": "move_accepted_o",
+          "startNs": 19005,
+          "endNs": 22005,
+          "count": 1,
+          "label": "raw 6 legal action"
+        },
+        {
+          "signal": "move_accepted_o",
+          "startNs": 22385,
+          "endNs": 25385,
+          "count": 0,
+          "label": "cannot cross boundary"
+        },
+        {
+          "signal": "move_accepted_o",
+          "startNs": 25765,
+          "endNs": 28765,
+          "count": 0,
+          "label": "cannot cross boundary"
+        },
+        {
+          "signal": "move_accepted_o",
+          "startNs": 29145,
+          "endNs": 32145,
+          "count": 0,
+          "label": "collision emits no move event"
+        },
+        {
+          "signal": "move_accepted_o",
+          "startNs": 32525,
+          "endNs": 35525,
+          "count": 0,
+          "label": "collision emits no move event"
+        }
+      ],
+      "cases": [
+        "raw 8 moves world y +1 then locks",
+        "raw 2 moves world y -1 then locks",
+        "vertical round-trip and unchanged left/right",
+        "raw 2 boundary rejected",
+        "raw 8 boundary rejected",
+        "raw 2 vertical collision rejected",
+        "raw 8 vertical collision rejected"
+      ],
+      "expectedEndNs": 35800,
+      "resultFile": "board_ui_core.vcd"
+    },
+    {
+      "id": "matrix",
+      "entity": "matrix_driver",
+      "checks": [
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 0,
+          "label": "victory scan row 0",
+          "ns": 80
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 254,
+          "label": "active-low row 0",
+          "ns": 80
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 0",
+          "ns": 80
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 0,
+          "label": "corrected victory green row 0",
+          "ns": 80
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 1,
+          "label": "victory scan row 1",
+          "ns": 100
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 253,
+          "label": "active-low row 1",
+          "ns": 100
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 1",
+          "ns": 100
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 60,
+          "label": "corrected victory green row 1",
+          "ns": 100
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 2,
+          "label": "victory scan row 2",
+          "ns": 120
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 251,
+          "label": "active-low row 2",
+          "ns": 120
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 2",
+          "ns": 120
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 66,
+          "label": "corrected victory green row 2",
+          "ns": 120
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 3,
+          "label": "victory scan row 3",
+          "ns": 140
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 247,
+          "label": "active-low row 3",
+          "ns": 140
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 3",
+          "ns": 140
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 153,
+          "label": "corrected victory green row 3",
+          "ns": 140
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 4,
+          "label": "victory scan row 4",
+          "ns": 160
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 239,
+          "label": "active-low row 4",
+          "ns": 160
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 4",
+          "ns": 160
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 165,
+          "label": "corrected victory green row 4",
+          "ns": 160
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 5,
+          "label": "victory scan row 5",
+          "ns": 180
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 223,
+          "label": "active-low row 5",
+          "ns": 180
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 5",
+          "ns": 180
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 129,
+          "label": "corrected victory green row 5",
+          "ns": 180
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 6,
+          "label": "victory scan row 6",
+          "ns": 200
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 191,
+          "label": "active-low row 6",
+          "ns": 200
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 6",
+          "ns": 200
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 66,
+          "label": "corrected victory green row 6",
+          "ns": 200
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 7,
+          "label": "victory scan row 7",
+          "ns": 220
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 127,
+          "label": "active-low row 7",
+          "ns": 220
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 7",
+          "ns": 220
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 60,
+          "label": "corrected victory green row 7",
+          "ns": 220
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 0,
+          "label": "victory scan row 8",
+          "ns": 240
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 254,
+          "label": "active-low row 8",
+          "ns": 240
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 8",
+          "ns": 240
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 0,
+          "label": "corrected victory green row 8",
+          "ns": 240
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 1,
+          "label": "victory scan row 9",
+          "ns": 260
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 253,
+          "label": "active-low row 9",
+          "ns": 260
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 9",
+          "ns": 260
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 60,
+          "label": "corrected victory green row 9",
+          "ns": 260
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 2,
+          "label": "victory scan row 10",
+          "ns": 280
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 251,
+          "label": "active-low row 10",
+          "ns": 280
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 10",
+          "ns": 280
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 66,
+          "label": "corrected victory green row 10",
+          "ns": 280
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 3,
+          "label": "victory scan row 11",
+          "ns": 300
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 247,
+          "label": "active-low row 11",
+          "ns": 300
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 11",
+          "ns": 300
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 153,
+          "label": "corrected victory green row 11",
+          "ns": 300
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 4,
+          "label": "victory scan row 12",
+          "ns": 320
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 239,
+          "label": "active-low row 12",
+          "ns": 320
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 12",
+          "ns": 320
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 165,
+          "label": "corrected victory green row 12",
+          "ns": 320
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 5,
+          "label": "victory scan row 13",
+          "ns": 340
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 223,
+          "label": "active-low row 13",
+          "ns": 340
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 13",
+          "ns": 340
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 129,
+          "label": "corrected victory green row 13",
+          "ns": 340
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 6,
+          "label": "victory scan row 14",
+          "ns": 360
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 191,
+          "label": "active-low row 14",
+          "ns": 360
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 14",
+          "ns": 360
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 66,
+          "label": "corrected victory green row 14",
+          "ns": 360
+        },
+        {
+          "signal": "scan_row_o",
+          "width": 3,
+          "expected": 7,
+          "label": "victory scan row 15",
+          "ns": 380
+        },
+        {
+          "signal": "row_o",
+          "width": 8,
+          "expected": 127,
+          "label": "active-low row 15",
+          "ns": 380
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 0,
+          "label": "victory red off row 15",
+          "ns": 380
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 60,
+          "label": "corrected victory green row 15",
+          "ns": 380
+        },
+        {
+          "signal": "col_r_o",
+          "width": 8,
+          "expected": 165,
+          "label": "PLAY row passthrough unchanged",
+          "ns": 420
+        },
+        {
+          "signal": "col_g_o",
+          "width": 8,
+          "expected": 90,
+          "label": "PLAY row passthrough unchanged",
+          "ns": 420
+        }
+      ],
+      "pulseWindows": [],
+      "cases": [
+        "actual matrix_driver scans source-extracted victory frame, two complete frames",
+        "PLAY row passthrough still bypasses WIN frame"
+      ],
+      "expectedEndNs": 440,
+      "resultFile": "board_ui_matrix.vcd"
+    }
+  ],
+  "sourceContracts": {
+    "rawUpCode": 2,
+    "rawDownCode": 8,
+    "leftCode": 4,
+    "rightCode": 6,
+    "originalVictoryFrame": "003C4299A581423C",
+    "correctedVictoryFrame": "3C4281A599423C00",
+    "correctedVictoryRowsByScanIndex": [
+      0,
+      60,
+      66,
+      153,
+      165,
+      129,
+      66,
+      60
+    ],
+    "packageSha256": "A2F4C1B468CAB2F67783019C884CABB0C7933CC57781981E174C369A42CF65AB",
+    "topSha256": "5BB278C0EE6EDC77CD9A0E061A73C547DB55F07D2F65C6CBEE0F5B6E760FA09C",
+    "coreSha256": "357729523D67298F7879E052A65049713D5D59087A3896E442A8B39A83727FAE",
+    "matrixDriverSha256": "57BE9B7AC6D21D093B7EC5A1E2A2769F4D81FCC2ABA19757B6473740A8202D02",
+    "scope": "Actual core movement/lock and matrix-driver simulation; WIN top source constant and branch contract. Whole-top WIN transition not simulated."
+  },
+  "expectedChecks": 332,
+  "expectedPulseWindows": 14
+}

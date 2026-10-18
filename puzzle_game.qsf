@@ -11,6 +11,7 @@ set_global_assignment -name VHDL_FILE tick_gen.vhd
 set_global_assignment -name VHDL_FILE keypad_ctrl.vhd
 set_global_assignment -name VHDL_FILE game_ctrl.vhd
 set_global_assignment -name VHDL_FILE layout_loader.vhd
+set_global_assignment -name VHDL_FILE goal_solutions_pkg.vhd
 set_global_assignment -name VHDL_FILE piece_core.vhd
 set_global_assignment -name VHDL_FILE score_ctrl.vhd
 set_global_assignment -name VHDL_FILE buzzer_ctrl.vhd

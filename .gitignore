@@ -2,6 +2,7 @@
 db/
 incremental_db/
 output_files/
+build_history/
 
 # Generated reports and workspace state
 *.rpt
@@ -14,6 +15,15 @@ output_files/
 # Legacy Quartus vector files kept open by some GUI sessions.  The canonical
 # reproducible stimuli are simulation/*/stimulus_*.vcd.
 simulation/*/*_input.vcd
+
+# Reproducible exhaustive fixtures and four temporary simulator projects.
+# Keep the generators and actual results/*.vcd exports, not the 13 MB cache.
+simulation/multisolution/
+
+# Regenerated timer/display fixtures and simulator DBs; retain scripts/results.
+simulation/preview_display/timer/
+simulation/preview_display/display/
+simulation/preview_display/expected_preview_display.json
 
 # Regenerated programming/debug files (the final POF files are intentionally tracked)
 *.sof
@@ -36,6 +46,10 @@ figures/sim_*_waveform.svg
 figures/quartus_raw_sim_piece_core.png
 
 # Editor and operating-system files
+__pycache__/
+*.py[cod]
+.DS_Store
+.AppleDouble/
 .vscode/
 .idea/
 Thumbs.db

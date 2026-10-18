@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-12",
+  "feature": "All exact target tilings with serial compatible-solution filtering",
+  "compiler": "Quartus II 64-Bit 9.1 Build 222",
+  "device": "EPM1270T144C5",
+  "topLevel": "puzzle_game_top",
+  "compilation": {
+    "result": "Successful",
+    "errors": 0,
+    "warnings": 2,
+    "synthesizedLogicElements": 1267,
+    "fittedLogicElements": 1243,
+    "availableLogicElements": 1270,
+    "pinsUsed": 51,
+    "pinsAvailable": 116
+  },
+  "timing": {
+    "clock": "clk_i",
+    "constraintMHz": 50,
+    "reportedFmaxMHz": 54.15,
+    "reportedPeriodNs": 18.467,
+    "setupSlackNs": 1.533,
+    "holdSlackNs": 1.38,
+    "failedPaths": 0
+  },
+  "sourceSha256": {
+    "puzzle_game.qsf": "4C363E09CF05709FF136CEE4C9B76BD86D8C9846D520A6F63C38FC2147122A01",
+    "puzzle_game.qpf": "3295FB6B490A43F090222FC7EBB08C9C9B776ACA65BFA0CB08DC159A660BC0B7",
+    "puzzle_game_pkg.vhd": "3D03FE776570CF9A7D2B9324BE57AD9013D3BF4DD70088FDFF35A3979E36E06F",
+    "tick_gen.vhd": "209140492FB34FA445AB4E1234B8977C9A62CCFDFFAC0E58796163BA0A9F47E3",
+    "keypad_ctrl.vhd": "24D09F9CEFF5A2EBA4AF6D5F43C605BC100CFCACB67CED734B9EEDD809573D11",
+    "game_ctrl.vhd": "9A5D1B862C5A58F1B5F0820A76C086C071677821893FD78AE75D7A49692ADB77",
+    "layout_loader.vhd": "D0165283F087EBE6F1A08D33006299FDC70D66E61607005914C494A2C79BF914",
+    "goal_solutions_pkg.vhd": "A5BE89D09C641A7769CA1F0045C3BB18E7A1EB195D33F8DED6F7697607A7BE70",
+    "piece_core.vhd": "357729523D67298F7879E052A65049713D5D59087A3896E442A8B39A83727FAE",
+    "score_ctrl.vhd": "60BE85A07533BCDEA37E5CA393251AA3D074ABF63C7D4B439E572413492DA145",
+    "buzzer_ctrl.vhd": "7006107E778E1A7299B0DFCD09D51DBB70B42DEF832B6963F1A72012ABB03DBF",
+    "matrix_driver.vhd": "57BE9B7AC6D21D093B7EC5A1E2A2769F4D81FCC2ABA19757B6473740A8202D02",
+    "seg_driver.vhd": "F907F9ECBA1CF79A5E24C8E0F6125A7004BC5098E6BCDDF904C2B1BEA21FE7FA",
+    "puzzle_game_top.vhd": "817EE27C945F7B23A6D5296038380F599D031A99EBF7F0BB2C1E43A552E55266"
+  },
+  "reportSha256": {
+    "puzzle_game.fit.rpt": "5C1E3639D8BA4BB8FA1660E53D7362B0826C3135E7261EFC0C5BC401EF9CB97B",
+    "puzzle_game.tan.rpt": "DA28BFE4BDC30E42D5E9A37986FB3EC0200EA9DBCD0F2FDB8B80C20784DBBA61",
+    "puzzle_game.flow.rpt": "0175EFAEB3F44C3BC2B3D37DD2FC15EDF1BA03C47D25B024B74FE9FDC222CDD1",
+    "puzzle_game.asm.rpt": "44D119DCC93EF17DF5C5760093FC0E6B300E9BCA7C2088CA2B438067FCB68375"
+  },
+  "pof": {
+    "path": "puzzle_game.pof",
+    "bytes": 27319,
+    "sha256": "03025938030B9BBF7162E5BA840D8203FFBAC7D4C87C947DD3F3DB7E7CF563C7",
+    "programmedToHardware": true
+  },
+  "hardwareProgramming": {
+    "date": "2026-10-12",
+    "timeZone": "Asia/Shanghai",
+    "cable": "USB-Blaster [USB-0]",
+    "device": "EPM1270",
+    "chainPosition": 1,
+    "jtagId": "0x020A30DD",
+    "siliconId": "ALTERA04-1",
+    "pofSha256": "03025938030B9BBF7162E5BA840D8203FFBAC7D4C87C947DD3F3DB7E7CF563C7",
+    "programAndVerify": {
+      "operation": "PV",
+      "startedAt": "2026-10-12T13:09:45+08:00",
+      "finishedAt": "2026-10-12T13:10:04+08:00",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "independentVerify": {
+      "operation": "V",
+      "startedAt": "2026-10-12T13:10:34+08:00",
+      "finishedAt": "2026-10-12T13:10:46+08:00",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "evidenceFile": "evidence/hardware_programming_2026-10-12.md",
+    "physicalGameplayObserved": false
+  },
+  "previousHardwareImage": {
+    "programmedOn": "2026-09-28",
+    "sha256": "A94316B6C000D646B3A726AAEABCBB7036059CFF2F17266F707B70B371B757D8",
+    "localBackup": "build_history/2026-10-12-before-multisolution/puzzle_game.pof"
+  },
+  "simulation": {
+    "result": "PASS",
+    "runner": "simulation/run_all.ps1",
+    "runnerExitCode": 0,
+    "functionalClockMHz": 50,
+    "existingModuleRegressions": 6,
+    "geometricSolutions": [
+      12,
+      1,
+      4,
+      3
+    ],
+    "labeledOrientedCovers": 216,
+    "fullSolutionCases": 432,
+    "exceptionAndControlCases": 17,
+    "cases": 449,
+    "checkedOutputValues": 75112,
+    "checkedPulseWindows": 3856,
+    "sharedDividerScalarAssertions": 400016,
+    "confirmationLatencyNs": {
+      "minimum": 200,
+      "maximum": 680
+    },
+    "outputEventWidthNs": 20,
+    "summaryFile": "simulation/results/multisolution_verification.json",
+    "summarySha256": "D49294C8456D8F1E0B340E9BFED5E86BBC541AD43F9E94953A2DBA5255280AF9",
+    "rawWaveformSha256": {
+      "simulation/results/game_ctrl.vcd": "AD51FCE280F25FED96C556D267F4BFAE4083F5956005538CB1BA45C4E186CAD1",
+      "simulation/results/score_ctrl.vcd": "AC1DCC6341D7D0862266DEC14B8333577F14F1718E50A4E22FF37AA459A26EAE",
+      "simulation/results/keypad_ctrl.vcd": "28AC622200E72EA16AD3B0FC9F1912975DE4C2C9A5CE5D1DD050B8F7DCE640EA",
+      "simulation/results/buzzer_ctrl.vcd": "DACF9E48ECC38F2734A9FDBD5C4515894E00B45449DE8CC515BA6A66236F4E02",
+      "simulation/results/piece_core.vcd": "594CB88D9C86DBAB90316E98BBD5BFF71FE1000F1C2735442F6C8BDD9D52B89D",
+      "simulation/results/layout_loader.vcd": "E8A0B970322066358FA1ABD31B1D9C31A3198C946E7894435403E39C9584F3C8",
+      "simulation/results/multisolution_level1.vcd": "0018E02E97A80DF64B9156F1A701685CDC7C56EAB33C56E37231A1DFA7EB4AA8",
+      "simulation/results/multisolution_level2.vcd": "78663843C6672D2B60359668626BC8F01BF9DEDCFA3DEDA0082F23DACD6C7A50",
+      "simulation/results/multisolution_level3_rectangle.vcd": "A47D08A2C3F295321383FAEE5ED03B88BDD9116477187B1AC9DE3529DCC8A0F1",
+      "simulation/results/multisolution_level3_cross.vcd": "6C8FB0342F5B09FA63A7B066F6C0A7D5BB9BA182A664477F66F1B96D192021F4",
+      "simulation/results/tick_gen.vcd": "ABB47A689CB9BD98EF246A4C7D9C49D74504831ECF43D2187609A9182AA47597"
+    }
+  }
+}

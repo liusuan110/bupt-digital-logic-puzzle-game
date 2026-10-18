@@ -2,6 +2,7 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use work.puzzle_game_pkg.all;
+use work.goal_solutions_pkg.all;
 
 entity piece_core is
     port (
@@ -49,7 +50,9 @@ architecture rtl of piece_core is
     signal p3_o : integer range 0 to 3;
 
     -- A move or rotation is registered, checked over the candidate's 3 x 3
-    -- bounding area in nine clocks, then committed. This reuses one small
+    -- bounding area against four piece slots in 72 clocks, then committed.
+    -- Confirmation shares its pose registers and two-phase comparison path.
+    -- This reuses one small
     -- collision circuit instead of expanding every orientation in parallel.
     signal move_pending_reg   : std_logic;
     signal move_piece_reg     : integer range 0 to 3;
@@ -76,6 +79,10 @@ architecture rtl of piece_core is
     signal commit_x_reg       : integer range 0 to 7;
     signal commit_y_reg       : integer range 0 to 7;
     signal commit_o_reg       : integer range 0 to 3;
+    signal confirm_mode_reg   : std_logic;
+    signal solution_index_reg : integer range 0 to 11;
+    signal possible_solutions_reg : std_logic_vector(11 downto 0);
+    signal trial_solutions_reg    : std_logic_vector(11 downto 0);
 
     function base_width(level_code : std_logic_vector(1 downto 0);
                         piece_index : integer) return integer is
@@ -251,60 +258,6 @@ architecture rtl of piece_core is
         return (orientation + base_offset) mod 4;
     end function;
 
-    -- Each target is partitioned into a proven set of non-overlapping slots.
-    -- Level 1 keeps its three shape-specific slots. In levels 2 and 3 all four
-    -- pieces are rotations of the same L triomino, so any piece identity may
-    -- occupy a slot when its effective orientation matches. This accepts
-    -- identity-swapped visual solutions without allowing a locally valid but
-    -- globally unsolvable lock.
-    function at_goal(level_code   : std_logic_vector(1 downto 0);
-                     piece_index  : integer;
-                     base_x       : integer;
-                     base_y       : integer;
-                     orientation  : integer;
-                     pattern_code : std_logic) return boolean is
-        variable effective_o : integer range 0 to 3;
-    begin
-        effective_o := normalized_orientation(piece_index, orientation);
-
-        if level_code = "01" then
-            case piece_index is
-                when 0 =>
-                    return orientation = 0 and base_x = 2 and base_y = 2;
-                when 1 =>
-                    return orientation = 0 and base_x = 3 and base_y = 2;
-                when 2 =>
-                    -- A 180-degree rotation renders the straight triomino
-                    -- identically, so both equivalent orientations are valid.
-                    return (orientation = 0 or orientation = 2) and
-                           base_x = 2 and base_y = 5;
-                when others => return false;
-            end case;
-        elsif level_code = "10" then
-            -- Four oriented L triominoes form the hollow 4 x 4 square.
-            case effective_o is
-                when 0 => return base_x = 2 and base_y = 2;
-                when 1 => return base_x = 4 and base_y = 2;
-                when 2 => return base_x = 4 and base_y = 4;
-                when others => return base_x = 2 and base_y = 4;
-            end case;
-        elsif pattern_code = '0' then
-            case effective_o is
-                when 0 => return base_x = 1 and base_y = 3;
-                when 1 => return base_x = 5 and base_y = 3;
-                when 2 => return base_x = 2 and base_y = 3;
-                when others => return base_x = 4 and base_y = 3;
-            end case;
-        else
-            case effective_o is
-                when 0 => return base_x = 3 and base_y = 2;
-                when 1 => return base_x = 4 and base_y = 3;
-                when 2 => return base_x = 3 and base_y = 4;
-                when others => return base_x = 2 and base_y = 3;
-            end case;
-        end if;
-    end function;
-
     function render_row(level_code  : std_logic_vector(1 downto 0);
                         piece_index : integer;
                         base_x      : integer;
@@ -344,6 +297,10 @@ begin
         variable move_allowed  : boolean;
         variable collision_now : boolean;
         variable next_locks    : std_logic_vector(3 downto 0);
+        variable goal_pose     : std_logic_vector(7 downto 0);
+        variable solution_slot : integer range 0 to 3;
+        variable solution_match : boolean;
+        variable next_solutions : std_logic_vector(11 downto 0);
     begin
         if reset_n_i = '0' then
             previous_state <= C_STATE_SELF_TEST;
@@ -372,6 +329,9 @@ begin
             commit_pending_reg <= '0'; commit_allowed_reg <= '0';
             commit_piece_reg <= 0; commit_x_reg <= 0;
             commit_y_reg <= 0; commit_o_reg <= 0;
+            confirm_mode_reg <= '0'; solution_index_reg <= 0;
+            possible_solutions_reg <= (others => '1');
+            trial_solutions_reg <= (others => '0');
         elsif rising_edge(clk_i) then
             previous_state <= state_i;
             move_accepted_reg <= '0';
@@ -385,6 +345,7 @@ begin
                 check_active_reg <= '0';
                 compare_pending_reg <= '0';
                 commit_pending_reg <= '0';
+                confirm_mode_reg <= '0';
             elsif previous_state /= C_STATE_PLAY then
                 selected_reg <= 0;
                 selected_valid_reg <= '0';
@@ -393,6 +354,9 @@ begin
                 check_active_reg <= '0';
                 compare_pending_reg <= '0';
                 commit_pending_reg <= '0';
+                confirm_mode_reg <= '0'; solution_index_reg <= 0;
+                possible_solutions_reg <= (others => '1');
+                trial_solutions_reg <= (others => '0');
                 if level_i = "01" then locked_reg <= "1000";
                 else locked_reg <= "0000";
                 end if;
@@ -410,19 +374,81 @@ begin
                 p3_o <= to_integer(unsigned(orientation_i(1 downto 0)));
             else
                 commit_pending_reg <= '0';
-                if commit_pending_reg = '1' and commit_allowed_reg = '1' then
-                    move_accepted_reg <= '1';
-                    case commit_piece_reg is
-                        when 0 => p0_x <= commit_x_reg; p0_y <= commit_y_reg; p0_o <= commit_o_reg;
-                        when 1 => p1_x <= commit_x_reg; p1_y <= commit_y_reg; p1_o <= commit_o_reg;
-                        when 2 => p2_x <= commit_x_reg; p2_y <= commit_y_reg; p2_o <= commit_o_reg;
-                        when others => p3_x <= commit_x_reg; p3_y <= commit_y_reg; p3_o <= commit_o_reg;
-                    end case;
+                if commit_pending_reg = '1' then
+                    if confirm_mode_reg = '1' then
+                        if commit_allowed_reg = '1' then
+                            lock_accepted_reg <= '1';
+                            possible_solutions_reg <= trial_solutions_reg;
+                            next_locks := locked_reg;
+                            next_locks(commit_piece_reg) := '1';
+                            locked_reg <= next_locks;
+                            if next_locks = "1111" then
+                                complete_reg <= '1';
+                            else
+                                selected_valid_reg <= '0';
+                            end if;
+                        else
+                            wrong_confirm_reg <= '1';
+                        end if;
+                    elsif commit_allowed_reg = '1' then
+                        move_accepted_reg <= '1';
+                        case commit_piece_reg is
+                            when 0 => p0_x <= commit_x_reg; p0_y <= commit_y_reg; p0_o <= commit_o_reg;
+                            when 1 => p1_x <= commit_x_reg; p1_y <= commit_y_reg; p1_o <= commit_o_reg;
+                            when 2 => p2_x <= commit_x_reg; p2_y <= commit_y_reg; p2_o <= commit_o_reg;
+                            when others => p3_x <= commit_x_reg; p3_y <= commit_y_reg; p3_o <= commit_o_reg;
+                        end case;
+                    end if;
                 end if;
 
                 move_pending_reg <= '0';
                 if check_active_reg = '1' then
-                    if compare_pending_reg = '0' then
+                    if confirm_mode_reg = '1' then
+                        -- A common complete tiling must survive every lock.
+                        -- ROM lookup and pose comparison are separate cycles;
+                        -- equal L pieces share canonical orientations, avoiding
+                        -- a table of all 24 identity permutations per tiling.
+                        if compare_pending_reg = '0' then
+                            if level_i = "01" then solution_slot := move_piece_reg;
+                            else solution_slot := check_other_reg;
+                            end if;
+                            goal_pose := solution_pose(level_i, pattern_i,
+                                                      solution_index_reg, solution_slot);
+                            compare_other_x_reg <= to_integer(unsigned(goal_pose(7 downto 5)));
+                            compare_other_y_reg <= to_integer(unsigned(goal_pose(4 downto 2)));
+                            compare_other_o_reg <= to_integer(unsigned(goal_pose(1 downto 0)));
+                            compare_valid_reg <= possible_solutions_reg(solution_index_reg);
+                            compare_pending_reg <= '1';
+                        else
+                            compare_pending_reg <= '0';
+                            solution_match := compare_valid_reg = '1' and
+                                move_x_reg = compare_other_x_reg and
+                                move_y_reg = compare_other_y_reg and
+                                move_o_reg = compare_other_o_reg;
+                            next_solutions := trial_solutions_reg;
+                            if solution_match then
+                                next_solutions(solution_index_reg) := '1';
+                            end if;
+                            trial_solutions_reg <= next_solutions;
+                            if level_i = "01" or check_other_reg = 3 then
+                                check_other_reg <= 0;
+                                if solution_index_reg = solution_count(level_i, pattern_i) - 1 then
+                                    check_active_reg <= '0';
+                                    commit_piece_reg <= move_piece_reg;
+                                    commit_pending_reg <= '1';
+                                    if next_solutions = "000000000000" then
+                                        commit_allowed_reg <= '0';
+                                    else
+                                        commit_allowed_reg <= '1';
+                                    end if;
+                                else
+                                    solution_index_reg <= solution_index_reg + 1;
+                                end if;
+                            else
+                                check_other_reg <= check_other_reg + 1;
+                            end if;
+                        end if;
+                    elsif compare_pending_reg = '0' then
                         local_x := check_x_reg;
                         local_y := check_y_reg;
                         board_x := move_x_reg + local_x;
@@ -494,6 +520,8 @@ begin
                     check_other_reg <= 0;
                     compare_pending_reg <= '0';
                     collision_reg <= '0';
+                    solution_index_reg <= 0;
+                    trial_solutions_reg <= (others => '0');
                 end if;
 
                 if key_valid_i = '1' and complete_reg = '0' and
@@ -516,24 +544,19 @@ begin
                     elsif selected_valid_reg = '1' and
                           key_code_i = C_KEY_CONFIRM and
                           locked_reg(selected_reg) = '0' then
-                        if at_goal(level_i, selected_reg, current_x, current_y,
-                                   current_o, pattern_i) then
-                            lock_accepted_reg <= '1';
-                            next_locks := locked_reg;
-                            next_locks(selected_reg) := '1';
-                            locked_reg <= next_locks;
-                            if next_locks = "1111" then
-                                complete_reg <= '1';
-                            else
-                                -- A new piece becomes active only after the
-                                -- player presses SELECT again.
-                                selected_valid_reg <= '0';
-                            end if;
+                        move_piece_reg <= selected_reg;
+                        move_x_reg <= current_x;
+                        move_y_reg <= current_y;
+                        if level_i /= "01" then
+                            move_o_reg <= normalized_orientation(selected_reg, current_o);
+                        elsif selected_reg = 2 then
+                            -- Straight-piece rotations 0/2 and 1/3 are equal.
+                            move_o_reg <= current_o mod 2;
                         else
-                            -- CONFIRM is a submission: an incorrect position
-                            -- or orientation ends the current game.
-                            wrong_confirm_reg <= '1';
+                            move_o_reg <= current_o;
                         end if;
+                        confirm_mode_reg <= '1';
+                        move_pending_reg <= '1';
                     elsif selected_valid_reg = '1' and
                           locked_reg(selected_reg) = '0' then
                         candidate_x := current_x;
@@ -577,6 +600,7 @@ begin
                             move_x_reg <= candidate_x;
                             move_y_reg <= candidate_y;
                             move_o_reg <= candidate_o;
+                            confirm_mode_reg <= '0';
                             move_pending_reg <= '1';
                         end if;
                     end if;

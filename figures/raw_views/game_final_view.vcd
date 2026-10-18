@@ -1,0 +1,260 @@
+$comment
+Exact selected-port view for Quartus Waveform Editor.
+Source: simulation/results/game_ctrl.vcd
+Source SHA-256: 1EF5FCFD4586EDFA1946FA4B48E594DF5AC3157D57DD889250C291776915796C
+Port filtering and split-bit bus merging only; no waveform redraw.
+Original signal values and absolute event times are retained.
+Displayed continuous window: 0 .. 460 ns; source is not modified.
+The endpoint timestamp marks the requested crop boundary, not a new event.
+$end
+$date
+10/12/2026 14:33:13
+$end
+$version
+Exact port projection of QUARTUS_VCD_EXPORT 1.0
+$end
+$timescale 1 ps $end
+$scope module game_final $end
+$var reg 1 a clk_i $end
+$var reg 1 b reset_n_i $end
+$var reg 1 c key_valid_i $end
+$var reg 4 d key_code_i [3:0] $end
+$var reg 1 e ce_1s_i $end
+$var reg 1 f level_complete_i $end
+$var reg 1 g level_failed_i $end
+$var reg 3 h state_o [2:0] $end
+$var reg 2 i level_o [1:0] $end
+$var reg 4 j time_tens_o [3:0] $end
+$var reg 4 k time_ones_o [3:0] $end
+$var reg 1 l ce_game_1s_o $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+0a
+0b
+0c
+b1111 d
+0e
+0f
+0g
+b000 h
+b01 i
+b0000 j
+b0000 k
+0l
+$end
+#10000
+1a
+#20000
+0a
+1b
+#25000
+1e
+#30000
+1a
+#35000
+0e
+#40000
+0a
+#45000
+1e
+#50000
+1a
+b001 h
+#55000
+0e
+#60000
+0a
+#65000
+1c
+b0111 d
+#70000
+1a
+b010 h
+b0101 k
+1l
+#75000
+0c
+b1111 d
+#80000
+0a
+#85000
+1e
+#90000
+1a
+b0100 k
+#95000
+0e
+#100000
+0a
+#105000
+1e
+#110000
+1a
+b0011 k
+#115000
+0e
+#120000
+0a
+#125000
+1e
+#130000
+1a
+b0010 k
+#135000
+0e
+#140000
+0a
+#145000
+1e
+#150000
+1a
+b0001 k
+#155000
+0e
+#160000
+0a
+#165000
+1e
+#170000
+1a
+b011 h
+b0011 j
+b0000 k
+#175000
+0e
+#180000
+0a
+#185000
+1f
+#190000
+1a
+b010 h
+b10 i
+b0000 j
+b0101 k
+#195000
+0f
+#200000
+0a
+#205000
+1e
+#210000
+1a
+b0100 k
+#215000
+0e
+#220000
+0a
+#225000
+1e
+#230000
+1a
+b0011 k
+#235000
+0e
+#240000
+0a
+#245000
+1e
+#250000
+1a
+b0010 k
+#255000
+0e
+#260000
+0a
+#265000
+1e
+#270000
+1a
+b0001 k
+#275000
+0e
+#280000
+0a
+#285000
+1e
+#290000
+1a
+b011 h
+b0100 j
+b0000 k
+#295000
+0e
+#300000
+0a
+#305000
+1f
+#310000
+1a
+b010 h
+b11 i
+b0000 j
+b0101 k
+#315000
+0f
+#320000
+0a
+#325000
+1e
+#330000
+1a
+b0100 k
+#335000
+0e
+#340000
+0a
+#345000
+1e
+#350000
+1a
+b0011 k
+#355000
+0e
+#360000
+0a
+#365000
+1e
+#370000
+1a
+b0010 k
+#375000
+0e
+#380000
+0a
+#385000
+1e
+#390000
+1a
+b0001 k
+#395000
+0e
+#400000
+0a
+#405000
+1e
+#410000
+1a
+b011 h
+b0101 j
+b0000 k
+#415000
+0e
+#420000
+0a
+#425000
+1f
+#430000
+1a
+b100 h
+0l
+#435000
+0f
+#440000
+0a
+#450000
+1a
+#460000
+0a

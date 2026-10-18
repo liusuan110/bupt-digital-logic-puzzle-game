@@ -204,30 +204,36 @@ fs.writeFileSync(path.join(figures, 'sim_score_waveform.svg'), makeWaveSvg({
 }));
 
 const piece = parseVcd(path.join(results, 'piece_core.vcd'));
+const pieceEnd = 18660;
+const moveTimes = piece.scalarTimeline('move_accepted_o', 0, pieceEnd)
+  .filter(([, value]) => value === '1').map(([time]) => time);
+const lockTimes = piece.scalarTimeline('lock_accepted_o', 0, pieceEnd)
+  .filter(([, value]) => value === '1').map(([time]) => time);
 const keyNames = { '0000': 'ROTATE', '0100': 'LEFT', '0110': 'RIGHT', '1001': 'CONFIRM', '1111': 'NONE' };
 fs.writeFileSync(path.join(figures, 'sim_piece_action_waveform.svg'), makeWaveSvg({
   title: '拼图片旋转、移动、碰撞与锁定功能仿真',
   subtitle: 'Quartus 功能仿真输出；拼图片动作经过逐像素碰撞扫描后，仅合法候选产生 move_accepted',
-  start: 0, end: 6600,
+  start: 0, end: pieceEnd,
   lanes: [
-    { label: 'key_valid', type: 'digital', data: piece.scalarTimeline('key_valid_i', 0, 6600), color: '#7c3aed' },
-    { label: 'key_code', type: 'bus', data: piece.busTimeline('key_code_i', 4, 0, 6600), format: v => keyNames[v] || v, fill: '#eff6ff', color: '#2563eb' },
-    { label: 'move_accepted', type: 'digital', data: piece.scalarTimeline('move_accepted_o', 0, 6600), color: '#16a34a' },
-    { label: 'lock_accepted', type: 'digital', data: piece.scalarTimeline('lock_accepted_o', 0, 6600), color: '#ea580c' },
-    { label: 'selected_piece', type: 'bus', data: piece.busTimeline('selected_digit_o', 4, 0, 6600), format: v => `P${Number.parseInt(v, 2)}`, fill: '#fdf4ff', color: '#c026d3' },
-    { label: 'scan_row', type: 'bus', data: piece.busTimeline('scan_row_i', 3, 0, 6600), format: v => String(Number.parseInt(v, 2)), fill: '#f8fafc', color: '#64748b' },
-    { label: 'red_row', type: 'bus', data: piece.busTimeline('red_row_o', 8, 0, 6600), format: v => `0x${Number.parseInt(v, 2).toString(16).padStart(2, '0').toUpperCase()}`, fill: '#fef2f2', color: '#dc2626' },
-    { label: 'green_row', type: 'bus', data: piece.busTimeline('green_row_o', 8, 0, 6600), format: v => `0x${Number.parseInt(v, 2).toString(16).padStart(2, '0').toUpperCase()}`, fill: '#f0fdf4', color: '#16a34a' },
+    { label: 'key_valid', type: 'digital', data: piece.scalarTimeline('key_valid_i', 0, pieceEnd), color: '#7c3aed' },
+    { label: 'key_code', type: 'bus', data: piece.busTimeline('key_code_i', 4, 0, pieceEnd), format: v => keyNames[v] || v, fill: '#eff6ff', color: '#2563eb' },
+    { label: 'move_accepted', type: 'digital', data: piece.scalarTimeline('move_accepted_o', 0, pieceEnd), color: '#16a34a' },
+    { label: 'lock_accepted', type: 'digital', data: piece.scalarTimeline('lock_accepted_o', 0, pieceEnd), color: '#ea580c' },
+    { label: 'wrong_confirm', type: 'digital', data: piece.scalarTimeline('wrong_confirm_o', 0, pieceEnd), color: '#dc2626' },
+    { label: 'selected_piece', type: 'bus', data: piece.busTimeline('selected_digit_o', 4, 0, pieceEnd), format: v => v === '1111' ? 'NONE' : `P${Number.parseInt(v, 2)}`, fill: '#fdf4ff', color: '#c026d3' },
+    { label: 'scan_row', type: 'bus', data: piece.busTimeline('scan_row_i', 3, 0, pieceEnd), format: v => String(Number.parseInt(v, 2)), fill: '#f8fafc', color: '#64748b' },
+    { label: 'red_row', type: 'bus', data: piece.busTimeline('red_row_o', 8, 0, pieceEnd), format: v => `0x${Number.parseInt(v, 2).toString(16).padStart(2, '0').toUpperCase()}`, fill: '#fef2f2', color: '#dc2626' },
+    { label: 'green_row', type: 'bus', data: piece.busTimeline('green_row_o', 8, 0, pieceEnd), format: v => `0x${Number.parseInt(v, 2).toString(16).padStart(2, '0').toUpperCase()}`, fill: '#f0fdf4', color: '#16a34a' },
   ],
   markers: [
-    { time: 45, label: '旋转请求' }, { time: 1530, label: '旋转接受' },
-    { time: 2045, label: '左移越界→拒绝' }, { time: 2245, label: '右移请求' },
-    { time: 3730, label: '右移接受' }, { time: 4145, label: '右移碰撞→拒绝' },
-    { time: 6245, label: '目标位确认' }, { time: 6250, label: '锁定接受', offset: 18 },
+    { time: 85, label: '旋转请求' }, { time: moveTimes[0], label: '旋转接受' },
+    { time: 5045, label: '左移越界→拒绝' }, { time: 5245, label: '右移请求' },
+    { time: moveTimes[1], label: '右移接受' }, { time: 7145, label: '右移碰撞→拒绝' },
+    { time: 9245, label: '目标位确认' }, { time: lockTimes[0], label: '锁定接受', offset: 18 },
   ],
   notes: [
-    '结果：合法旋转和合法右移分别在 1530 ns、3730 ns 产生接受脉冲；边界越界及拼图片碰撞均无接受脉冲。',
-    '锁定测试重新装载 P1 到目标坐标且方向为 0，CONFIRM 后在 6250 ns 产生 lock_accepted。',
+    `结果：合法旋转和右移分别在 ${moveTimes[0]} ns、${moveTimes[1]} ns 产生接受脉冲；边界和碰撞均无接受脉冲。`,
+    `确认按串行兼容解集合检查；首次目标位提交后在 ${lockTimes[0]} ns 产生 lock_accepted。此图仅用于开发分析。`,
   ],
   width: 1900,
 }));
@@ -255,4 +261,4 @@ fs.writeFileSync(path.join(figures, 'sim_random_layout_waveform.svg'), makeWaveS
   ],
 }));
 
-console.log('Rendered four report-ready SVG waveform figures from Quartus VCD results.');
+console.log('Rendered four development SVG waveform figures from Quartus VCD results; these are not raw software screenshots.');

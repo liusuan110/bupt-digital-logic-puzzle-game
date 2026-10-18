@@ -19,13 +19,14 @@ end entity;
 
 architecture rtl of puzzle_game_top is
     constant C_WIN_GREEN : std_logic_vector(63 downto 0) :=
-        x"003C4299A581423C";
+        x"3C4281A599423C00"; -- Reverse rows only for upright board presentation.
     constant C_LOSE_RED : std_logic_vector(63 downto 0) :=
         x"8142241818244281";
 
     signal ce_500us       : std_logic;
     signal ce_1ms         : std_logic;
     signal ce_1s          : std_logic;
+    signal ce_game_1s     : std_logic;
     signal blink_2hz      : std_logic;
     signal key_valid      : std_logic;
     signal key_code       : std_logic_vector(3 downto 0);
@@ -45,13 +46,10 @@ architecture rtl of puzzle_game_top is
     signal piece_red_row   : std_logic_vector(7 downto 0);
     signal piece_grn_row   : std_logic_vector(7 downto 0);
     signal matrix_scan_row : std_logic_vector(2 downto 0);
-    signal selected_digit  : std_logic_vector(3 downto 0);
     signal level_complete  : std_logic;
     signal piece_mode      : std_logic;
     signal initial_layout  : std_logic_vector(23 downto 0);
     signal initial_orientation : std_logic_vector(7 downto 0);
-    signal layout_digit    : std_logic_vector(3 downto 0);
-    signal pattern_digit   : std_logic_vector(3 downto 0);
     signal pattern_select  : std_logic;
     signal move_accepted   : std_logic;
     signal lock_accepted   : std_logic;
@@ -107,6 +105,9 @@ begin
         );
 
     u_game_ctrl : entity work.game_ctrl
+        generic map (
+            G_CLK_HZ => 50000000
+        )
         port map (
             clk_i            => clk_i,
             reset_n_i        => reset_n_sync,
@@ -118,7 +119,8 @@ begin
             state_o          => state,
             level_o          => level,
             time_tens_o      => time_tens,
-            time_ones_o      => time_ones
+            time_ones_o      => time_ones,
+            ce_game_1s_o      => ce_game_1s
         );
 
     u_layout_loader : entity work.layout_loader
@@ -130,8 +132,8 @@ begin
             layout_o       => initial_layout,
             orientation_o  => initial_orientation,
             pattern_o      => pattern_select,
-            layout_digit_o => layout_digit,
-            pattern_digit_o => pattern_digit
+            layout_digit_o => open,
+            pattern_digit_o => open
         );
 
     u_piece_core : entity work.piece_core
@@ -148,7 +150,7 @@ begin
             scan_row_i       => matrix_scan_row,
             red_row_o        => piece_red_row,
             green_row_o      => piece_grn_row,
-            selected_digit_o => selected_digit,
+            selected_digit_o => open,
             level_complete_o => level_complete,
             move_accepted_o  => move_accepted,
             lock_accepted_o  => lock_accepted,
@@ -161,7 +163,7 @@ begin
             reset_n_i        => reset_n_sync,
             restart_i        => restart_game,
             state_i          => state,
-            ce_1s_i          => ce_1s,
+            ce_1s_i          => ce_game_1s,
             level_complete_i => level_complete,
             move_accepted_i  => move_accepted,
             steps_tens_o     => steps_tens,
@@ -214,8 +216,7 @@ begin
 
     piece_mode <= '1' when state = C_STATE_PLAY else '0';
 
-    process (state, level, time_tens, time_ones, blink_2hz,
-             selected_digit, layout_digit, pattern_digit, pattern_select,
+    process (state, level, time_tens, time_ones, blink_2hz, pattern_select,
              steps_tens, steps_ones,
              score_tens, score_ones)
     begin
@@ -236,10 +237,9 @@ begin
                 digits(3 downto 0)   <= x"1"; -- DISP0
 
             when C_STATE_PREVIEW =>
-                digits(31 downto 28) <= time_ones;
-                digits(27 downto 24) <= layout_digit; -- Random layout 1..8
-                digits(23 downto 20) <= pattern_digit; -- Target pattern 1..2
-                digits(3 downto 0)   <= "00" & level;
+                digits(31 downto 28) <= time_ones; -- DISP7: preview countdown
+                digits(3 downto 0)   <= "00" & level; -- DISP0: level
+                -- All unrequested preview digits remain blank (x"F").
                 if level = "01" then
                     red_frame <= C_TARGET_LEVEL1;
                 elsif level = "10" then
@@ -251,14 +251,10 @@ begin
                 end if;
 
             when C_STATE_PLAY =>
-                digits(31 downto 28) <= selected_digit; -- Selected piece 1..4
-                digits(27 downto 24) <= layout_digit;   -- Layout 1..8
-                digits(23 downto 20) <= pattern_digit;  -- Target pattern 1..2
                 digits(19 downto 16) <= time_tens; -- DISP4
                 digits(15 downto 12) <= time_ones; -- DISP3
-                digits(11 downto 8)  <= steps_tens; -- DISP2
-                digits(7 downto 4)   <= steps_ones; -- DISP1
-                digits(3 downto 0)   <= "00" & level;
+                digits(3 downto 0)   <= "00" & level; -- DISP0
+                -- Keep steps and score internally; show them only at game end.
 
             when C_STATE_WIN =>
                 digits(31 downto 28) <= score_tens; -- DISP7/6: score

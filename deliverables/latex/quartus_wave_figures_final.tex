@@ -1,0 +1,113 @@
+% Final Quartus waveform panels: 2026-10-18 rerun batch;
+% captures taken directly from the Quartus UI on 2026-10-18/19.
+% The source PNGs are retained untouched in figures/quartus_2026-10-18/.
+% Screenshot geometry is supplied per panel; 96 dpi means 1 pixel = 0.75 bp.
+% Capture sizes vary with the host display; no shared size is assumed.
+% All crop/event coordinates below are source-image pixels, measured from the
+% top-left corner. Cropping retains Name, the time ruler and waveform rows.
+% No application menu, project tree, message pane or editor toolbar is kept.
+
+\tikzset{
+  clean wave event/.style={draw=black,line width=0.35pt,fill=none},
+  clean wave guide/.style={draw=black,densely dashed,line width=0.22pt},
+  clean wave letter/.style={circle,draw=black,fill=white,inner sep=1.25pt,
+    font=\sffamily\bfseries\scriptsize,text=black}
+}
+
+% #1 label; #2 horizontal label position; #3/#4 and #5/#6 event box corners.
+% Both the letter and its leader start outside the cropped waveform image.
+\newcommand{\cleanWaveEvent}[6]{%
+  \draw[clean wave event]
+    ({(#3-\CleanWaveLeft)/\CleanWaveWidth},
+     {(\CleanWaveBottom-#4)/\CleanWaveHeight}) rectangle
+    ({(#5-\CleanWaveLeft)/\CleanWaveWidth},
+     {(\CleanWaveBottom-#6)/\CleanWaveHeight});
+  \node[clean wave letter] (CleanWaveLetter#1) at
+    ({(#2-\CleanWaveLeft)/\CleanWaveWidth},-0.085) {#1};
+  \draw[clean wave guide] (CleanWaveLetter#1.north) --
+    ({(#2-\CleanWaveLeft)/\CleanWaveWidth},
+     {(\CleanWaveBottom-#6)/\CleanWaveHeight}) --
+    ({((#3+#5)/2-\CleanWaveLeft)/\CleanWaveWidth},
+     {(\CleanWaveBottom-#6)/\CleanWaveHeight});}
+
+% A short, external interval bracket; it never enters the waveform image.
+\newcommand{\cleanWaveInterval}[3]{%
+  \draw[clean wave event]
+    ({(#1-\CleanWaveLeft)/\CleanWaveWidth},-0.16) --
+    ({(#2-\CleanWaveLeft)/\CleanWaveWidth},-0.16);
+  \draw[clean wave event]
+    ({(#1-\CleanWaveLeft)/\CleanWaveWidth},-0.14) --
+    ({(#1-\CleanWaveLeft)/\CleanWaveWidth},-0.18);
+  \draw[clean wave event]
+    ({(#2-\CleanWaveLeft)/\CleanWaveWidth},-0.14) --
+    ({(#2-\CleanWaveLeft)/\CleanWaveWidth},-0.18);
+  \node[fill=white,inner sep=1pt,font=\sffamily\scriptsize,text=black] at
+    ({((#1+#2)/2-\CleanWaveLeft)/\CleanWaveWidth},-0.16) {#3};}
+
+% #1 PNG; #2/#3 original width/height; #4/#5 left/top; #6/#7 right/bottom;
+% #8 marks; #9 brief analysis. No raster pixels are removed or modified.
+% graphicx trim uses left / bottom / right / top, in PostScript big points.
+\newcommand{\cleanWavePanel}[9]{%
+  \par\begingroup
+  \pgfmathsetmacro{\CleanWaveLeft}{#4}
+  \pgfmathsetmacro{\CleanWaveBottom}{#7}
+  \pgfmathsetmacro{\CleanWaveWidth}{#6-#4}
+  \pgfmathsetmacro{\CleanWaveHeight}{#7-#5}
+  \pgfmathsetmacro{\CleanWaveTrimLeft}{0.75*(#4)}
+  \pgfmathsetmacro{\CleanWaveTrimBottom}{0.75*(#3-#7)}
+  \pgfmathsetmacro{\CleanWaveTrimRight}{0.75*(#2-#6)}
+  \pgfmathsetmacro{\CleanWaveTrimTop}{0.75*(#5)}
+  \noindent\begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (CleanWaveImage) at (0,0)
+      {\includegraphics[width=0.98\linewidth,
+        trim=\CleanWaveTrimLeft bp \CleanWaveTrimBottom bp
+             \CleanWaveTrimRight bp \CleanWaveTrimTop bp,
+        clip]{#1}};
+    \begin{scope}[x={(CleanWaveImage.south east)},y={(CleanWaveImage.north west)}]
+      #8
+    \end{scope}
+  \end{tikzpicture}\par\vspace{0.15em}
+  \noindent\begin{minipage}{0.98\linewidth}\footnotesize\raggedright #9\end{minipage}\par
+  \endgroup}
+
+% Each panel below was checked against its actual raw UI capture and the
+% port-projection manifest waveform_sources.json. Marks do not alter signals.
+\newcommand{\FinalGameWave}{%
+  \cleanWavePanel{quartus_2026-10-18/game.png}{2048}{1179}{572}{216}{2044}{642}{%
+    \cleanWaveEvent{A}{1422}{1414}{493}{1430}{601}
+    \cleanWaveEvent{B}{2038}{1973}{493}{1987}{520}
+  }{\textbf{A}：170~ns进入PLAY并装载30；\textbf{B}：430~ns进入WIN。
+    \texttt{G\_CLK\_HZ}=1（每20~ns一逻辑秒），不表示实物秒长。}}
+\newcommand{\CurrentGameWave}{\FinalGameWave}
+
+\newcommand{\CurrentScoreWave}{%
+  \cleanWavePanel{quartus_2026-10-18/score.png}{2048}{1411}{538}{216}{2044}{612}{%
+    \cleanWaveEvent{A}{1599}{1589}{522}{1609}{603}
+    \cleanWaveEvent{B}{1854}{1844}{522}{1864}{603}
+  }{\textbf{A}：90~ns动作与秒使能同拍，变为02步/95分；\textbf{B}：130~ns重启恢复00步/99分。
+    时钟为50~MHz，秒使能由测试激励给出。}}
+
+\newcommand{\CurrentPieceWave}{%
+  \cleanWavePanel{quartus_2026-10-18/piece.png}{2560}{1529}{536}{205}{2557}{628}{%
+    \cleanWaveEvent{A}{1227}{1218}{423}{1236}{448}
+    \cleanWaveEvent{B}{1331}{1322}{480}{1340}{504}
+    \cleanWaveEvent{C}{2452}{2442}{451}{2462}{476}
+  }{\textbf{A}：1570~ns合法动作；\textbf{B}：2270~ns错误确认；\textbf{C}：9770~ns正确锁定。
+    50~MHz功能仿真，图中为多个独立测试场景的片段。}}
+
+\newcommand{\CurrentMultisolutionWave}{%
+  \cleanWavePanel{quartus_2026-10-18/multisolution.png}{2048}{1411}{538}{216}{2044}{642}{%
+    % Keep the two long leaders in the blank Name margin and along the
+    % right crop edge; their horizontal legs lie between waveform rows.
+    \cleanWaveEvent{A}{550}{1263}{464}{1277}{489}
+    \cleanWaveEvent{B}{2044}{1850}{464}{1874}{545}
+  }{\textbf{A}：1010~ns首次锁定；\textbf{B}：3490~ns第三次锁定并完成本关。
+    50~MHz功能仿真，锁定脉冲宽20~ns。}}
+
+\newcommand{\FinalPreviewWave}{%
+  \cleanWavePanel{quartus_2026-10-18/preview.png}{2048}{1411}{538}{216}{2044}{642}{%
+    \cleanWaveEvent{A}{1138}{1131}{435}{1146}{548}
+    \cleanWaveEvent{B}{1638}{1631}{435}{1646}{548}
+    \cleanWaveInterval{1138}{1638}{5个逻辑秒}
+  }{\textbf{A}→\textbf{B}：1990--11990~ns跨500个输入时钟，预览5个逻辑秒后进入PLAY并装载30。
+    \texttt{G\_CLK\_HZ}=100，为缩参数验证，不表示实物秒长。}}

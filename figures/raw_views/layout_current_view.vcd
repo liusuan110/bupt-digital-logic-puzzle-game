@@ -1,0 +1,193 @@
+$comment
+Exact selected-port view for Quartus Waveform Editor.
+Source: simulation/results/layout_loader.vcd
+Source SHA-256: E8A0B970322066358FA1ABD31B1D9C31A3198C946E7894435403E39C9584F3C8
+Port filtering and split-bit bus merging only; no waveform redraw.
+Original signal values and absolute event times are retained.
+Displayed continuous window: 0 .. 490 ns; source is not modified.
+The endpoint timestamp marks the requested crop boundary, not a new event.
+$end
+$date
+10/12/2026 10:40:31
+$end
+$version
+Exact port projection of QUARTUS_VCD_EXPORT 1.0
+$end
+$timescale 1 ps $end
+$scope module layout $end
+$var reg 1 a clk_i $end
+$var reg 1 b reset_n_i $end
+$var reg 3 c state_i [2:0] $end
+$var reg 2 d level_i [1:0] $end
+$var reg 4 e layout_digit_o [3:0] $end
+$var reg 4 f pattern_digit_o [3:0] $end
+$var reg 1 g pattern_o $end
+$var reg 8 h orientation_o [7:0] $end
+$var reg 24 i layout_o [23:0] $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+0a
+0b
+b001 c
+b01 d
+b0001 e
+b0001 f
+0g
+b11010000 h
+b001100010001100110000000 i
+$end
+#10000
+1a
+#20000
+0a
+1b
+#30000
+1a
+#40000
+0a
+#50000
+1a
+#60000
+0a
+#65000
+b010 c
+#70000
+1a
+b1000 e
+b01101100 h
+b011000100101010100000000 i
+#80000
+0a
+#85000
+b001 c
+#90000
+1a
+#100000
+0a
+#110000
+1a
+#120000
+0a
+#130000
+1a
+#140000
+0a
+#145000
+b010 c
+#150000
+1a
+b0010 e
+b01110000 h
+b000011011010000110000000 i
+#160000
+0a
+#165000
+b001 c
+#170000
+1a
+#180000
+0a
+#190000
+1a
+#200000
+0a
+#205000
+b10 d
+b10001111 h
+b000010101001100110110100 i
+#210000
+1a
+#220000
+0a
+#225000
+b010 c
+#230000
+1a
+b0101 e
+b10000001 h
+b001011011000011010011100 i
+#240000
+0a
+#245000
+b001 c
+#250000
+1a
+#260000
+0a
+#270000
+1a
+#280000
+0a
+#285000
+b11 d
+b0001 e
+b00111111 h
+b001001110100011011000101 i
+#290000
+1a
+#300000
+0a
+#305000
+b010 c
+#310000
+1a
+b0010 f
+1g
+b00101011 h
+b101000100010010100100110 i
+#320000
+0a
+#325000
+b001 c
+#330000
+1a
+#340000
+0a
+#350000
+1a
+#360000
+0a
+#370000
+1a
+#380000
+0a
+#390000
+1a
+#400000
+0a
+#405000
+b010 c
+#410000
+1a
+b0100 e
+b10011111 h
+b100000100011010000101101 i
+#420000
+0a
+#425000
+b001 c
+#430000
+1a
+#440000
+0a
+#445000
+b010 c
+#450000
+1a
+b0010 e
+b0001 f
+0g
+b00111010 h
+b000001110000100001011100 i
+#460000
+0a
+#465000
+b001 c
+#470000
+1a
+#480000
+0a
+#490000
+1a

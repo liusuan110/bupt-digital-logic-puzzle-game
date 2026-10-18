@@ -1,0 +1,108 @@
+% Real Quartus UI screenshots with a separate, editable vector annotation layer.
+% The 1898 x 1092 screenshots use 96 dpi; 1 screenshot pixel = 0.75 bp.
+% Cropping retains names, the absolute time ruler and all selected signals.
+% Mouse and its control halo are outside the retained rectangle at capture time.
+\tikzset{quartus event/.style={draw=black!65,line width=0.45pt},
+  quartus guide/.style={draw=black!55,densely dotted,line width=0.25pt},
+  quartus letter/.style={circle,draw=black!70,fill=white,inner sep=1.5pt,
+    font=\sffamily\bfseries\footnotesize,text=black}}
+
+% A label stays in the unused bottom margin. Its open outline and thin guide
+% identify a raw transition without a filled text box over any signal.
+\newcommand{\waveMark}[6]{%
+  \draw[quartus event] ({(#3-505)/1393},{(\WaveBottom-#4)/\WaveHeight}) rectangle
+    ({(#5-505)/1393},{(\WaveBottom-#6)/\WaveHeight});
+  \draw[quartus guide] ({(#2-505)/1393},0.10) --
+    ({((#3+#5)/2-505)/1393},{(\WaveBottom-#6)/\WaveHeight-0.012});
+  \node[quartus letter] at ({(#2-505)/1393},0.055) {#1};}
+
+\newcommand{\quartusWavePanel}[4]{%
+  \pgfmathsetmacro{\WaveBottom}{#2}
+  \pgfmathsetmacro{\WaveHeight}{#2-216}
+  \pgfmathsetmacro{\WaveTrimBottom}{0.75*(1092-#2)}
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (WaveImage) at (0,0)
+      {\includegraphics[width=0.98\textwidth,
+        trim=378.75bp \WaveTrimBottom bp 0bp 162bp,clip]{#1}};
+    \begin{scope}[x={(WaveImage.south east)},y={(WaveImage.north west)}]
+      #3
+    \end{scope}
+  \end{tikzpicture}\par\vspace{0.25em}
+  \begin{minipage}{0.98\textwidth}\footnotesize\raggedright #4\end{minipage}}
+
+\newcommand{\CurrentGameWave}{\quartusWavePanel{quartus_raw_current_game.png}{696}{%
+  \waveMark{A}{1450}{1419}{548}{1458}{606}
+  \waveMark{B}{1820}{1844}{492}{1892}{520}
+}{\textbf{A}：170~ns进入第一关PLAY，BCD装载30~s；后续关卡装载40/50~s。
+  \quad\textbf{B}：430~ns第三关完成，状态变为100（WIN）。}}
+
+\newcommand{\CurrentScoreWave}{\quartusWavePanel{quartus_raw_current_score.png}{696}{%
+  \waveMark{A}{1380}{1377}{549}{1415}{604}
+  \waveMark{B}{1560}{1560}{549}{1598}{604}
+  \waveMark{C}{1750}{1748}{493}{1790}{604}
+}{\textbf{A}：50~ns合法动作后更新为01步/98分。
+  \quad\textbf{B}：90~ns动作与秒使能同拍，更新为02步/95分。
+  \quad\textbf{C}：130~ns重启后恢复00步/99分。}}
+
+\newcommand{\CurrentKeypadWave}{\quartusWavePanel{quartus_raw_current_keypad.png}{575}{%
+  \waveMark{A}{1340}{1312}{435}{1329}{488}
+  \waveMark{B}{1820}{1880}{435}{1895}{463}
+}{\textbf{A}：1210~ns稳定按下后输出一次事件，键码0111（7）。
+  \quad\textbf{B}：4330~ns释放后再次按下才输出第二次事件；长按不连发。}}
+
+\newcommand{\CurrentPieceWave}{\quartusWavePanel{quartus_raw_current_piece.png}{725}{%
+  \waveMark{A}{1190}{1212}{435}{1225}{463}
+  \waveMark{B}{1340}{1263}{493}{1277}{520}
+  \waveMark{C}{1830}{1834}{464}{1848}{490}
+}{\textbf{A}：1570~ns合法动作提交，输出接受脉冲。
+  \quad\textbf{B}：2270~ns错误确认输出失败事件。
+  \quad\textbf{C}：9770~ns正确确认输出锁定脉冲。}}
+
+\newcommand{\CurrentLayoutWave}{\quartusWavePanel{quartus_raw_current_layout.png}{638}{%
+  \waveMark{A}{1600}{1600}{405}{1641}{462}
+  \waveMark{B}{1810}{1829}{405}{1875}{462}
+}{\textbf{A}：310~ns锁存第三关预览布局，图案号2、布局号1。
+  \quad\textbf{B}：450~ns重新锁存，图案号1、布局号2；方向与所选ROM项一起锁存。}}
+
+\newcommand{\CurrentMultisolutionWave}{\quartusWavePanel{quartus_raw_current_multisolution.png}{725}{%
+  \waveMark{A}{1300}{1282}{464}{1298}{490}
+  \waveMark{B}{1730}{1741}{464}{1759}{548}
+}{\textbf{A}：1010~ns第一次合法确认，锁定脉冲宽20~ns。
+  \quad\textbf{B}：3490~ns第三次锁定，同时置位关卡完成；本合法用例中错误确认始终为0。}}
+
+\newcommand{\CurrentTickWave}{\quartusWavePanel{quartus_raw_current_tick.png}{668}{%
+  \waveMark{A}{1390}{1448}{321}{1467}{347}
+  \waveMark{B}{1620}{1491}{347}{1599}{405}
+}{\textbf{A}：15123--15128~ns非时钟沿异步复位。
+  \quad\textbf{B}：4000~Hz实例复位释放后，15150~ns首次500~$\mu$s使能、
+  15190~ns首次1~ms使能；这里使用缩小分频参数，截图范围14.9--15.4~$\mu$s。}}
+
+\newcommand{\CurrentBuzzerWave}{\quartusWavePanel{quartus_raw_current_buzzer.png}{638}{%
+  \waveMark{A}{1160}{1107}{518}{1208}{547}
+  \waveMark{B}{1480}{1393}{518}{1522}{547}
+}{\textbf{A}：移动提示音有效区间的周期为240~ns。
+  \quad\textbf{B}：锁定提示音有效区间的周期为160~ns；两段之间可见结束及重启静音。
+  此处为12~kHz参数化仿真，不能把界面时间直接视为实物音调周期。}}
+
+\newcommand{\CurrentCompileSummary}{%
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (CompileImage) at (0,0)
+      {\includegraphics[width=0.98\textwidth,
+        trim=468.75bp 330.75bp 0bp 123.75bp,clip]{compile_report_2026-10-12.png}};
+    \begin{scope}[x={(CompileImage.south east)},y={(CompileImage.north west)}]
+      \draw[quartus event] ({(945-625)/1273},{(651-311)/486}) rectangle
+        ({(1570-625)/1273},{(651-342)/486});
+      \draw[quartus guide] ({(905-625)/1273},{(651-327)/486}) --
+        ({(939-625)/1273},{(651-327)/486});
+      \node[quartus letter] at ({(875-625)/1273},{(651-327)/486}) {A};
+      \draw[quartus event] ({(945-625)/1273},{(651-518)/486}) rectangle
+        ({(1425-625)/1273},{(651-543)/486});
+      \draw[quartus guide] ({(905-625)/1273},{(651-531)/486}) --
+        ({(939-625)/1273},{(651-531)/486});
+      \node[quartus letter] at ({(875-625)/1273},{(651-531)/486}) {B};
+    \end{scope}
+  \end{tikzpicture}\par\vspace{0.25em}
+  \begin{minipage}{0.98\textwidth}\footnotesize\raggedright
+    \textbf{A}：当天10:22:39编译成功，版本与日期可直接核对。
+    \quad\textbf{B}：适配结果1243/1270个逻辑单元（98\%），不是综合阶段估算值。
+  \end{minipage}}

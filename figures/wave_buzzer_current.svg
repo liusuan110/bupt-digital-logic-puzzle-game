@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="744" viewBox="0 0 2100 744">
+<rect width="100%" height="100%" fill="white"/>
+<text x="45" y="58.599999999999994" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="36" fill="#26313d">蜂鸣器功能仿真：移动音与锁定音</text>
+<text x="45" y="103.55" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#56616d">包装层 G_CLK_HZ=12 kHz，用 20 ns 激励周期加速检查；下方是实际仿真 ns。</text>
+<text x="305" y="172.1" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#26313d">(a) 移动事件与起始音调</text>
+<polyline points="305.000,193.000 305.000,314.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="305.0" y="342.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">0</text>
+<polyline points="521.250,193.000 521.250,314.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="521.25" y="342.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">188</text>
+<polyline points="737.500,193.000 737.500,314.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="737.5" y="342.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">375</text>
+<polyline points="953.750,193.000 953.750,314.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="953.75" y="342.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">562</text>
+<polyline points="1170.000,193.000 1170.000,314.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1170.0" y="342.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">750</text>
+<polyline points="1386.250,193.000 1386.250,314.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1386.25" y="342.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">938</text>
+<polyline points="1602.500,193.000 1602.500,314.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1602.5" y="342.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">1125</text>
+<polyline points="1818.750,193.000 1818.750,314.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1818.75" y="342.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">1312</text>
+<polyline points="2035.000,193.000 2035.000,314.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="2035.0" y="342.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">1500</text>
+<text x="287" y="232.55" text-anchor="end" font-family="Consolas,sans-serif" font-size="23" fill="#26313d">move_accepted_i</text>
+<polyline points="305.000,247.000 2035.000,247.000" fill="none" stroke="#edf0f3" stroke-width="1"/>
+<polyline points="305.000,233.000 356.900,233.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="356.900,233.000 356.900,202.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="356.900,202.000 368.433,202.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="368.433,202.000 368.433,233.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="368.433,233.000 2035.000,233.000" fill="none" stroke="#356795" stroke-width="3"/>
+<text x="287" y="297.55" text-anchor="end" font-family="Consolas,sans-serif" font-size="23" fill="#26313d">buzzer_o</text>
+<polyline points="305.000,312.000 2035.000,312.000" fill="none" stroke="#edf0f3" stroke-width="1"/>
+<polyline points="305.000,298.000 501.067,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="501.067,298.000 501.067,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="501.067,267.000 639.467,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="639.467,267.000 639.467,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="639.467,298.000 777.867,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="777.867,298.000 777.867,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="777.867,267.000 916.267,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="916.267,267.000 916.267,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="916.267,298.000 1054.667,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1054.667,298.000 1054.667,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1054.667,267.000 1193.067,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1193.067,267.000 1193.067,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1193.067,298.000 1331.467,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1331.467,298.000 1331.467,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1331.467,267.000 1469.867,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1469.867,267.000 1469.867,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1469.867,298.000 1608.267,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1608.267,298.000 1608.267,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1608.267,267.000 1746.667,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1746.667,267.000 1746.667,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1746.667,298.000 1885.067,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1885.067,298.000 1885.067,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1885.067,267.000 2023.467,267.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="2023.467,267.000 2023.467,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="2023.467,298.000 2035.000,298.000" fill="none" stroke="#527956" stroke-width="3"/>
+<text x="2035" y="369.85" text-anchor="end" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#56616d">实际仿真时间 / ns</text>
+<text x="305" y="369.85" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#56616d">实际输出上升沿周期 240 ns，对应 12 kHz 参数下的移动音分频关系。</text>
+<text x="305" y="414.1" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#26313d">(b) 锁定事件与起始音调</text>
+<polyline points="305.000,435.000 305.000,556.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="305.0" y="584.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">9900</text>
+<polyline points="521.250,435.000 521.250,556.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="521.25" y="584.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">10088</text>
+<polyline points="737.500,435.000 737.500,556.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="737.5" y="584.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">10275</text>
+<polyline points="953.750,435.000 953.750,556.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="953.75" y="584.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">10462</text>
+<polyline points="1170.000,435.000 1170.000,556.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1170.0" y="584.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">10650</text>
+<polyline points="1386.250,435.000 1386.250,556.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1386.25" y="584.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">10838</text>
+<polyline points="1602.500,435.000 1602.500,556.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1602.5" y="584.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">11025</text>
+<polyline points="1818.750,435.000 1818.750,556.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1818.75" y="584.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">11212</text>
+<polyline points="2035.000,435.000 2035.000,556.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="2035.0" y="584.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">11400</text>
+<text x="287" y="474.55" text-anchor="end" font-family="Consolas,sans-serif" font-size="23" fill="#26313d">lock_accepted_i</text>
+<polyline points="305.000,489.000 2035.000,489.000" fill="none" stroke="#edf0f3" stroke-width="1"/>
+<polyline points="305.000,475.000 472.233,475.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="472.233,475.000 472.233,444.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="472.233,444.000 483.767,444.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="483.767,444.000 483.767,475.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="483.767,475.000 2035.000,475.000" fill="none" stroke="#356795" stroke-width="3"/>
+<text x="287" y="539.55" text-anchor="end" font-family="Consolas,sans-serif" font-size="23" fill="#26313d">buzzer_o</text>
+<polyline points="305.000,554.000 2035.000,554.000" fill="none" stroke="#edf0f3" stroke-width="1"/>
+<polyline points="305.000,540.000 570.267,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="570.267,540.000 570.267,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="570.267,509.000 662.533,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="662.533,509.000 662.533,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="662.533,540.000 754.800,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="754.800,540.000 754.800,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="754.800,509.000 847.067,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="847.067,509.000 847.067,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="847.067,540.000 939.333,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="939.333,540.000 939.333,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="939.333,509.000 1031.600,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1031.600,509.000 1031.600,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1031.600,540.000 1123.867,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1123.867,540.000 1123.867,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1123.867,509.000 1216.133,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1216.133,509.000 1216.133,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1216.133,540.000 1308.400,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1308.400,540.000 1308.400,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1308.400,509.000 1400.667,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1400.667,509.000 1400.667,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1400.667,540.000 1492.933,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1492.933,540.000 1492.933,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1492.933,509.000 1585.200,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1585.200,509.000 1585.200,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1585.200,540.000 1677.467,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1677.467,540.000 1677.467,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1677.467,509.000 1769.733,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1769.733,509.000 1769.733,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1769.733,540.000 1862.000,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1862.000,540.000 1862.000,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1862.000,509.000 1954.267,509.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1954.267,509.000 1954.267,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1954.267,540.000 2035.000,540.000" fill="none" stroke="#527956" stroke-width="3"/>
+<text x="2035" y="611.85" text-anchor="end" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#56616d">实际仿真时间 / ns</text>
+<text x="305" y="611.85" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#56616d">实际输出上升沿周期 160 ns；硬件 50 MHz 映射下移动/锁定音为 1.0/1.5 kHz。</text>
+<text x="45" y="693.7" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#56616d">数据来源：simulation/results/buzzer_ctrl.vcd；缩放仿真 ns 不直接解释为实体音调周期。</text>
+<text x="45" y="724.85" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#56616d">依据 2026-10-12 Quartus 功能仿真原始 VCD 重绘；不是 Quartus 原始界面截图。总线仅标注可辨认的稳定区间。</text>
+</svg>

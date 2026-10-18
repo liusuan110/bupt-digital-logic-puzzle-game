@@ -1,0 +1,176 @@
+$comment
+Exact selected-port view for Quartus Waveform Editor.
+Source: simulation/results/piece_core.vcd
+Source SHA-256: 594CB88D9C86DBAB90316E98BBD5BFF71FE1000F1C2735442F6C8BDD9D52B89D
+Port filtering and split-bit bus merging only; no waveform redraw.
+Original signal values and absolute event times are retained.
+Displayed continuous window: 0 .. 10500 ns; source is not modified.
+The endpoint timestamp marks the requested crop boundary, not a new event.
+$end
+$date
+10/12/2026 10:40:29
+$end
+$version
+Exact port projection of QUARTUS_VCD_EXPORT 1.0
+$end
+$timescale 1 ps $end
+$scope module piece $end
+$var reg 3 a state_i [2:0] $end
+$var reg 2 b level_i [1:0] $end
+$var reg 1 c key_valid_i $end
+$var reg 4 d key_code_i [3:0] $end
+$var reg 4 e selected_digit_o [3:0] $end
+$var reg 1 f move_accepted_o $end
+$var reg 1 g lock_accepted_o $end
+$var reg 1 h wrong_confirm_o $end
+$var reg 1 i level_complete_o $end
+$var reg 3 j scan_row_i [2:0] $end
+$var reg 8 k red_row_o [7:0] $end
+$var reg 8 l green_row_o [7:0] $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b001 a
+b01 b
+0c
+b1111 d
+b1111 e
+0f
+0g
+0h
+0i
+b000 j
+b00000111 k
+b00000111 l
+$end
+#25000
+b011 a
+#30000
+b00110001 k
+b00000000 l
+#45000
+1c
+b0101 d
+#50000
+b0001 e
+b00110000 k
+b00000001 l
+#55000
+0c
+b1111 d
+#85000
+1c
+b0000 d
+#95000
+0c
+b1111 d
+#1570000
+1f
+b00000111 l
+#1590000
+0f
+#1605000
+1c
+b0101 d
+#1610000
+b0010 e
+b00000111 k
+b00110000 l
+#1615000
+0c
+b1111 d
+#1645000
+1c
+b0101 d
+#1650000
+b0011 e
+b00110111 k
+b00000000 l
+#1655000
+0c
+b1111 d
+#1685000
+1c
+b0101 d
+#1690000
+b0001 e
+b00110000 k
+b00000111 l
+#1695000
+0c
+b1111 d
+#1745000
+1c
+b1001 d
+#1755000
+0c
+b1111 d
+#2270000
+1h
+#2290000
+0h
+#5045000
+1c
+b0100 d
+#5055000
+0c
+b1111 d
+#5245000
+1c
+b0110 d
+#5255000
+0c
+b1111 d
+#6730000
+1f
+b00001110 l
+#6750000
+0f
+#6900000
+b001 j
+b00100000 k
+b00000110 l
+#7145000
+1c
+b0110 d
+#7155000
+0c
+b1111 d
+#9000000
+b010 j
+b00000000 k
+b00000010 l
+#9100000
+b010 a
+#9110000
+b1111 e
+b00000010 k
+b00000000 l
+#9140000
+b011 a
+#9150000
+b00000100 k
+#9185000
+1c
+b0101 d
+#9190000
+b0001 e
+b00000000 k
+b00000100 l
+#9195000
+0c
+b1111 d
+#9245000
+1c
+b1001 d
+#9255000
+0c
+b1111 d
+#9770000
+b1111 e
+1g
+b00000100 k
+#9790000
+0g
+#10500000

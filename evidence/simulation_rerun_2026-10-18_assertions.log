@@ -1,0 +1,132 @@
+2026-10-18T23:53:58.2799613+08:00
+Post-export read-only verifier: node .\verify_results.js
+PASS game state at 55 ns: 001
+PASS game level at 55 ns: 01
+PASS game timer at 55 ns: 0
+PASS game state at 75 ns: 010
+PASS game level at 75 ns: 01
+PASS game timer at 75 ns: 5
+PASS game state at 175 ns: 011
+PASS game level at 175 ns: 01
+PASS game timer at 175 ns: 30
+PASS game state at 195 ns: 010
+PASS game level at 195 ns: 10
+PASS game timer at 195 ns: 5
+PASS game state at 295 ns: 011
+PASS game level at 295 ns: 10
+PASS game timer at 295 ns: 40
+PASS game state at 315 ns: 010
+PASS game level at 315 ns: 11
+PASS game timer at 315 ns: 5
+PASS game state at 415 ns: 011
+PASS game level at 415 ns: 11
+PASS game timer at 415 ns: 50
+PASS game state at 435 ns: 100
+PASS game level at 435 ns: 11
+PASS game timer at 435 ns: 50
+PASS game state at 475 ns: 010
+PASS game level at 475 ns: 01
+PASS game timer at 475 ns: 5
+PASS game state at 575 ns: 011
+PASS game level at 575 ns: 01
+PASS game timer at 575 ns: 30
+PASS game state at 595 ns: 101
+PASS game level at 595 ns: 01
+PASS game timer at 595 ns: 30
+PASS game state at 615 ns: 010
+PASS game level at 615 ns: 01
+PASS game timer at 615 ns: 5
+PASS game state at 715 ns: 011
+PASS game level at 715 ns: 01
+PASS game timer at 715 ns: 30
+PASS game state at 1315 ns: 101
+PASS game level at 1315 ns: 01
+PASS game timer at 1315 ns: 0
+PASS game state at 1335 ns: 010
+PASS game level at 1335 ns: 01
+PASS game timer at 1335 ns: 5
+PASS steps at 60 ns: 1
+PASS score at 60 ns: 98
+PASS steps at 80 ns: 1
+PASS score at 80 ns: 97
+PASS steps at 100 ns: 2
+PASS score at 100 ns: 95
+PASS steps at 120 ns: 2
+PASS score at 120 ns: 95
+PASS steps at 140 ns: 0
+PASS score at 140 ns: 99
+PASS steps at 2120 ns: 99
+PASS score at 2120 ns: 0
+PASS steps at 2140 ns: 99
+PASS score at 2140 ns: 0
+PASS steps at 2160 ns: 99
+PASS score at 2160 ns: 0
+PASS debounced key event times (ns): [1210,4330]
+PASS decoded key at 1220 ns: 7
+PASS decoded key at 4340 ns: 7
+PASS keypad column drive at 60 ns: 1110
+PASS keypad column drive at 80 ns: 1101
+PASS keypad column drive at 140 ns: 1011
+PASS keypad column drive at 200 ns: 0111
+PASS keypad column drive at 260 ns: 1110
+PASS movement tone period at scaled 12 kHz clock: 240 ns (33 rising edges)
+PASS lock tone period at scaled 12 kHz clock: 160 ns (106 rising edges)
+PASS level tone period at scaled 12 kHz clock: 160 ns (162 rising edges)
+PASS win tone period at scaled 12 kHz clock: 120 ns (167 rising edges)
+PASS lose tone period at scaled 12 kHz clock: 480 ns (104 rising edges)
+PASS buzzer silence at 40 ns: 0
+PASS buzzer silence at 30000 ns: 0
+PASS buzzer silence at 35000 ns: 0
+PASS buzzer silence at 90000 ns: 0
+PASS buzzer silence at 95000 ns: 0
+PASS buzzer silence at 155000 ns: 0
+PASS buzzer silence at 160000 ns: 0
+PASS buzzer silence at 190000 ns: 0
+PASS buzzer silence at 195000 ns: 0
+PASS buzzer silence at 315000 ns: 0
+PASS buzzer silence at 325000 ns: 0
+PASS buzzer silence at 393500 ns: 0
+PASS accepted move pulse times (ns): [1570,6730]
+PASS exactly two accepted lock pulses: 2
+PASS exactly two wrong-confirm pulses: 2
+PASS level-1 target lock completes within 3 us: 1
+PASS level-2 identity-swapped target lock completes within 3 us: 1
+PASS off-target rotated piece rejected within 3 us: 1
+PASS incorrect level-2 orientation rejected within 3 us: 1
+PASS invalid boundary and collision operations produced no acceptance pulse.
+PASS no selected piece before SELECT: 15
+PASS all pieces red before SELECT: 00000000
+PASS selected piece at 60 ns: 1
+PASS selected piece at 1590 ns: 1
+PASS selected piece at 1620 ns: 2
+PASS selected piece at 1660 ns: 3
+PASS selected piece at 1700 ns: 1
+PASS selected target row red channel before lock: 00000000
+PASS selected target row green channel before lock: 00000100
+PASS locked target row red channel after lock: 00000100
+PASS locked target row green channel after lock: 00000100
+PASS layout number at 75 ns: 8
+PASS pattern number at 75 ns: 1
+PASS orientation vector at 75 ns: 01101100
+PASS layout number at 155 ns: 2
+PASS pattern number at 155 ns: 1
+PASS orientation vector at 155 ns: 01110000
+PASS layout number at 235 ns: 5
+PASS pattern number at 235 ns: 1
+PASS orientation vector at 235 ns: 10000001
+PASS layout number at 315 ns: 1
+PASS pattern number at 315 ns: 2
+PASS orientation vector at 315 ns: 00101011
+PASS layout number at 415 ns: 4
+PASS pattern number at 415 ns: 2
+PASS orientation vector at 415 ns: 10011111
+PASS layout number at 455 ns: 2
+PASS pattern number at 455 ns: 1
+PASS orientation vector at 455 ns: 00111010
+All functional simulation assertions passed.
+Post-export read-only verifier: node .\tick_gen\test_tick_gen.js verify .\results\tick_gen.vcd
+PASS 2000 Hz: every rising-edge output matches original periods; 12 second pulses.
+PASS 4000 Hz: every rising-edge output matches original periods; 6 second pulses.
+PASS 6000 Hz: every rising-edge output matches original periods; 4 second pulses.
+PASS 4001 Hz: every rising-edge output matches original periods; 6 second pulses.
+PASS asynchronous reset and exact restart phase; 400016 scalar assertions.

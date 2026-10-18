@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-12",
+  "feature": "Exact phase-restarted five-second preview and blank unrequested seven-segment digits",
+  "compiler": "Quartus II 64-Bit 9.1 Build 222",
+  "device": "EPM1270T144C5",
+  "topLevel": "puzzle_game_top",
+  "changes": {
+    "hardwareClockHz": 50000000,
+    "previewSeconds": 5,
+    "previewClockPeriods": 250000000,
+    "playSeconds": [
+      30,
+      40,
+      50
+    ],
+    "phaseReloadOn": [
+      "START",
+      "START during preview",
+      "START during play",
+      "START after WIN/LOSE",
+      "automatic next-level preview"
+    ],
+    "previewVisibleDigits": [
+      "DISP7 countdown",
+      "DISP0 level"
+    ],
+    "playVisibleDigits": [
+      "DISP4 remaining tens",
+      "DISP3 remaining ones",
+      "DISP0 level"
+    ],
+    "blankCodeHex": "F",
+    "internalStepsAndScorePreserved": true,
+    "endVisibleDigits": [
+      "DISP7/6 score",
+      "DISP3/2 steps",
+      "DISP0 level"
+    ],
+    "unchangedPhysicalUpKey": "KEY2",
+    "unchangedPhysicalDownKey": "KEY4",
+    "unchangedWinBitmapHex": "3C4281A599423C00",
+    "reportAndReportImagesEditedThisTurn": false
+  },
+  "compilation": {
+    "result": "Successful",
+    "completedAt": "2026-10-12T14:25:18+08:00",
+    "errors": 0,
+    "warnings": 2,
+    "warningScope": "Existing unused decimal-point seg_o[7] tied low: summary and detail.",
+    "synthesizedLogicElements": 1276,
+    "fittedLogicElements": 1252,
+    "availableLogicElements": 1270,
+    "remainingLogicElements": 18,
+    "pinsUsed": 51,
+    "pinsAvailable": 116
+  },
+  "timing": {
+    "constraintMHz": 50,
+    "reportedFmaxMHz": 51.95,
+    "reportedPeriodNs": 19.248,
+    "setupSlackNs": 0.752,
+    "holdSlackNs": 1.382,
+    "failedPaths": 0
+  },
+  "sourceSha256": {
+    "puzzle_game.qsf": "4C363E09CF05709FF136CEE4C9B76BD86D8C9846D520A6F63C38FC2147122A01",
+    "puzzle_game.qpf": "3295FB6B490A43F090222FC7EBB08C9C9B776ACA65BFA0CB08DC159A660BC0B7",
+    "puzzle_game_pkg.vhd": "A2F4C1B468CAB2F67783019C884CABB0C7933CC57781981E174C369A42CF65AB",
+    "tick_gen.vhd": "209140492FB34FA445AB4E1234B8977C9A62CCFDFFAC0E58796163BA0A9F47E3",
+    "keypad_ctrl.vhd": "24D09F9CEFF5A2EBA4AF6D5F43C605BC100CFCACB67CED734B9EEDD809573D11",
+    "game_ctrl.vhd": "B8E63FEA74DB454F00BEE5245D9BE3E0FE75E64A436F4900EA02F90B12E83A7B",
+    "layout_loader.vhd": "D0165283F087EBE6F1A08D33006299FDC70D66E61607005914C494A2C79BF914",
+    "goal_solutions_pkg.vhd": "A5BE89D09C641A7769CA1F0045C3BB18E7A1EB195D33F8DED6F7697607A7BE70",
+    "piece_core.vhd": "357729523D67298F7879E052A65049713D5D59087A3896E442A8B39A83727FAE",
+    "score_ctrl.vhd": "60BE85A07533BCDEA37E5CA393251AA3D074ABF63C7D4B439E572413492DA145",
+    "buzzer_ctrl.vhd": "7006107E778E1A7299B0DFCD09D51DBB70B42DEF832B6963F1A72012ABB03DBF",
+    "matrix_driver.vhd": "57BE9B7AC6D21D093B7EC5A1E2A2769F4D81FCC2ABA19757B6473740A8202D02",
+    "seg_driver.vhd": "F907F9ECBA1CF79A5E24C8E0F6125A7004BC5098E6BCDDF904C2B1BEA21FE7FA",
+    "puzzle_game_top.vhd": "5BB278C0EE6EDC77CD9A0E061A73C547DB55F07D2F65C6CBEE0F5B6E760FA09C"
+  },
+  "reportSha256": {
+    "puzzle_game.fit.rpt": "129B91F8B0F34D258F39B0D0FC27BF3CEF1D5A9954B632E6927622147CF46551",
+    "puzzle_game.tan.rpt": "3008CD7F28A337664DE269454CF1F9E7DA5C98C2E0954442E049ACACA228E4F9",
+    "puzzle_game.flow.rpt": "1154C0DE560B45014319F880B716D5D53CC782CBD6AB0BC888E99D9610BE7562",
+    "puzzle_game.asm.rpt": "4A4037C0F09BE5023451DAAF1F607F1115A29029539055AB1DD482529A29B0F8"
+  },
+  "pof": {
+    "path": "puzzle_game.pof",
+    "bytes": 27319,
+    "sha256": "AC82935AFC1C3D957AE3EA0A15F98C064D2A016B12A7FC8BDFAA82DE73933B01",
+    "programmedToHardware": true,
+    "assemblerChecksum": "0x0055B947"
+  },
+  "previousHardwareImage": {
+    "sha256": "9FE68C7B9CA2BA4661875A04F1449EC69DF7584F2A30743AA921918D22D7A6A4",
+    "localBackup": "build_history/2026-10-12-before-preview-blank-fix",
+    "all14BackupSourceHashesMatched": true,
+    "userReportedFunctionNormal": true
+  },
+  "simulation": {
+    "result": "PASS",
+    "runners": [
+      {
+        "path": "simulation/run_all.ps1",
+        "arguments": [
+          "-CoreOnly",
+          "-SkipPlots"
+        ],
+        "exitCode": 0
+      },
+      {
+        "path": "simulation/run_multisolution.ps1",
+        "exitCode": 0
+      },
+      {
+        "path": "simulation/tick_gen/run_tick_gen.ps1",
+        "exitCode": 0
+      },
+      {
+        "path": "simulation/run_board_ui.ps1",
+        "exitCode": 0
+      },
+      {
+        "path": "simulation/run_preview_display.ps1",
+        "result": "PASS",
+        "execution": "Timer netlist and actual simulation completed; display fixture end-time rounding was corrected, then display regenerated and simulated. Final source-bound verifier passed on both VCDs. No RTL change was required."
+      }
+    ],
+    "existingModuleRegressions": 6,
+    "multiSolutionCases": 449,
+    "multiSolutionOutputValues": 75112,
+    "multiSolutionPulseWindows": 3856,
+    "sharedDividerScalarAssertions": 400016,
+    "boardUiCases": 9,
+    "boardUiOutputValues": 332,
+    "boardUiPulseWindows": 14,
+    "previewDisplayCases": 136,
+    "previewDisplayOutputValues": 726570,
+    "previewDisplayTimerCases": 112,
+    "previewDisplayDriverCases": 24,
+    "startPhaseSweeps": 100,
+    "exactPreviewIntervals": 114,
+    "fullTimeoutSeconds": [
+      30,
+      40,
+      50
+    ],
+    "previewDisplayScope": "Actual game_ctrl/score_ctrl at G_CLK_HZ=100, 50MHz simulation clock; actual top display process/segment instance/SW7 gates extracted verbatim with actual seg_driver. Clock-count accelerated logic checks, not a five-second wall-time simulation or whole-top keypad-to-WIN integration simulation.",
+    "summaryFiles": {
+      "simulation/results/multisolution_verification.json": "4D9EC7DBE2A2F483B87C295B39315B33439E001B278674F3B8D234E0E4BC5D66",
+      "simulation/results/board_ui_verification.json": "D09421B4FEB376C4C7B4773427589499A6A05F97C77298D86B2EC8142499E473",
+      "simulation/results/preview_display_verification.json": "E4D406130FC610400FE0609C127009CB31D17DE9946CC51C01F1021295FEB362"
+    },
+    "rawWaveformSha256": {
+      "simulation/results/board_ui_core.vcd": "BAF7E11F9F32A922893AA3151EED35D08F01512032EF745FA2B591A0A9B05CDD",
+      "simulation/results/board_ui_matrix.vcd": "2F72F0C119EB8F42C7121300940482684445A205C3A817565094B4CEE1F55708",
+      "simulation/results/buzzer_ctrl.vcd": "CF29C1EBC1CE5183BD648211A14C43256473381367D1354D743F8DF6FA938CF1",
+      "simulation/results/game_ctrl.vcd": "1EF5FCFD4586EDFA1946FA4B48E594DF5AC3157D57DD889250C291776915796C",
+      "simulation/results/keypad_ctrl.vcd": "D39A2601483644F87EC8388D50F90F03D0C9A922D9E410C2232BAA552372E617",
+      "simulation/results/layout_loader.vcd": "D9D23046E2EA96576148EFEF37B59C041E29395C75A9B6182427F29580BC2FFF",
+      "simulation/results/multisolution_level1.vcd": "80E30433195994E920B8B79B5E42F756E18CDFCC97B594CEFEADA7532F5C6F7D",
+      "simulation/results/multisolution_level2.vcd": "A6189EE2982135F98DD864862C29E2764997CE5385AD28E6711BB9E1E24321FE",
+      "simulation/results/multisolution_level3_cross.vcd": "A3B97B4F10D72978B52FB9826388726C1826972F4100B538EF444ADE69181EE4",
+      "simulation/results/multisolution_level3_rectangle.vcd": "AE9750A156F79A4870C89034ACEC145BFBCD77C4B37FD8089BE8B697B10DCFE9",
+      "simulation/results/piece_core.vcd": "5D38359C44B1E4E3BFDF985604306B752C20257E62A1C741D66686653B89603B",
+      "simulation/results/preview_display_display.vcd": "C70DF68E320F661647EABAAECE4687A2B125D3EEC195ABD6482D1D0F8A8A912C",
+      "simulation/results/preview_display_timer.vcd": "C02C0BBA808D2CC47EFB6B3AFCE047031938AA1F260C53135B19519B5DF2639D",
+      "simulation/results/score_ctrl.vcd": "E1931DE4AFABB22C7D0B9F1C59AE7A6C5ED9E480135F785F77DFA1BFFDCDE9A0",
+      "simulation/results/tick_gen.vcd": "ABFC2B3DE817A919E80DD17861A447EB00639282492900DF55690A9BD28B6A24"
+    }
+  },
+  "hardwareProgramming": {
+    "timeZone": "Asia/Shanghai",
+    "cable": "USB-Blaster [USB-0]",
+    "device": "EPM1270",
+    "chainPosition": 1,
+    "jtagId": "0x020A30DD",
+    "siliconId": "ALTERA04-1",
+    "pofSha256": "AC82935AFC1C3D957AE3EA0A15F98C064D2A016B12A7FC8BDFAA82DE73933B01",
+    "programAndVerify": {
+      "operation": "PV",
+      "startedAt": "2026-10-12T14:39:08+08:00",
+      "finishedAt": "2026-10-12T14:39:27+08:00",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "log": "evidence/hardware_programming_preview_display_fix_2026-10-12_PV.log"
+    },
+    "independentVerify": {
+      "operation": "V",
+      "startedAt": "2026-10-12T14:40:18+08:00",
+      "finishedAt": "2026-10-12T14:40:31+08:00",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0,
+      "log": "evidence/hardware_programming_preview_display_fix_2026-10-12_V.log"
+    },
+    "physicalValidation": {
+      "source": "user report after programming this revision",
+      "userReportedThreeLevelsNormalAndConforming": true,
+      "reportText": "我手工检查了一篇 3关正常符合要求",
+      "independentInstrumentedPreviewDurationSeconds": null,
+      "note": "User-performed three-level functional acceptance; not an agent-observed or separately instrumented five-second measurement."
+    }
+  }
+}

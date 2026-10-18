@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-12",
+  "feature": "Reverse board vertical keys and vertically flip only the victory bitmap",
+  "compiler": "Quartus II 64-Bit 9.1 Build 222",
+  "device": "EPM1270T144C5",
+  "topLevel": "puzzle_game_top",
+  "changes": {
+    "keyUpDecodedHex": "2",
+    "keyDownDecodedHex": "8",
+    "physicalSilkKeyUp": "KEY2",
+    "physicalSilkKeyDown": "KEY4",
+    "keyLeftDecodedHex": "4",
+    "keyRightDecodedHex": "6",
+    "previousWinBitmapHex": "003C4299A581423C",
+    "winBitmapHex": "3C4281A599423C00",
+    "bitmapTransform": "reverse eight row bytes, preserve column bit order"
+  },
+  "compilation": {
+    "result": "Successful",
+    "completedAt": "2026-10-12T13:36:04+08:00",
+    "errors": 0,
+    "warnings": 2,
+    "synthesizedLogicElements": 1268,
+    "fittedLogicElements": 1244,
+    "availableLogicElements": 1270,
+    "pinsUsed": 51,
+    "pinsAvailable": 116
+  },
+  "timing": {
+    "clock": "clk_i",
+    "constraintMHz": 50,
+    "reportedFmaxMHz": 54.6,
+    "reportedPeriodNs": 18.315,
+    "setupSlackNs": 1.685,
+    "holdSlackNs": 1.376,
+    "failedPaths": 0
+  },
+  "sourceSha256": {
+    "puzzle_game.qsf": "4C363E09CF05709FF136CEE4C9B76BD86D8C9846D520A6F63C38FC2147122A01",
+    "puzzle_game.qpf": "3295FB6B490A43F090222FC7EBB08C9C9B776ACA65BFA0CB08DC159A660BC0B7",
+    "puzzle_game_pkg.vhd": "A2F4C1B468CAB2F67783019C884CABB0C7933CC57781981E174C369A42CF65AB",
+    "tick_gen.vhd": "209140492FB34FA445AB4E1234B8977C9A62CCFDFFAC0E58796163BA0A9F47E3",
+    "keypad_ctrl.vhd": "24D09F9CEFF5A2EBA4AF6D5F43C605BC100CFCACB67CED734B9EEDD809573D11",
+    "game_ctrl.vhd": "9A5D1B862C5A58F1B5F0820A76C086C071677821893FD78AE75D7A49692ADB77",
+    "layout_loader.vhd": "D0165283F087EBE6F1A08D33006299FDC70D66E61607005914C494A2C79BF914",
+    "goal_solutions_pkg.vhd": "A5BE89D09C641A7769CA1F0045C3BB18E7A1EB195D33F8DED6F7697607A7BE70",
+    "piece_core.vhd": "357729523D67298F7879E052A65049713D5D59087A3896E442A8B39A83727FAE",
+    "score_ctrl.vhd": "60BE85A07533BCDEA37E5CA393251AA3D074ABF63C7D4B439E572413492DA145",
+    "buzzer_ctrl.vhd": "7006107E778E1A7299B0DFCD09D51DBB70B42DEF832B6963F1A72012ABB03DBF",
+    "matrix_driver.vhd": "57BE9B7AC6D21D093B7EC5A1E2A2769F4D81FCC2ABA19757B6473740A8202D02",
+    "seg_driver.vhd": "F907F9ECBA1CF79A5E24C8E0F6125A7004BC5098E6BCDDF904C2B1BEA21FE7FA",
+    "puzzle_game_top.vhd": "3E238C7CF584F5AD9FFC48573B8D192EBF70CD73646B68568AAE302A68C6ABFA"
+  },
+  "reportSha256": {
+    "puzzle_game.fit.rpt": "322EB311A513061653F05C0E81F4923EB96FDAA3E3E4DD1AEED9666BAC7E296B",
+    "puzzle_game.tan.rpt": "983D47FE77401D3AF4C4AE92B2B04475FA8134B5586720BE9DFD3DF14EFE47C6",
+    "puzzle_game.flow.rpt": "224F25D12FB6E531B8E3C00455E57BA405F7606DEAE56F0E34AAD1B7B255246A",
+    "puzzle_game.asm.rpt": "C553DDD4A4C938F73827CA6C1E2A8964BFBA08860762F29C1EC6D91262CA4ED5"
+  },
+  "pof": {
+    "path": "puzzle_game.pof",
+    "bytes": 27319,
+    "sha256": "9FE68C7B9CA2BA4661875A04F1449EC69DF7584F2A30743AA921918D22D7A6A4",
+    "programmedToHardware": true
+  },
+  "previousHardwareImage": {
+    "sha256": "03025938030B9BBF7162E5BA840D8203FFBAC7D4C87C947DD3F3DB7E7CF563C7",
+    "programmingEvidence": "evidence/hardware_programming_2026-10-12.md",
+    "localBackup": "build_history/2026-10-12-before-board-ui-fix",
+    "userReportedMultiSolutionLogicCorrect": true,
+    "userReportedCorrections": [
+      "vertical keys reversed",
+      "victory face vertically inverted"
+    ]
+  },
+  "simulation": {
+    "result": "PASS",
+    "runners": [
+      "simulation/run_all.ps1",
+      "simulation/run_board_ui.ps1"
+    ],
+    "fullSuiteExitCode": 0,
+    "existingModuleRegressions": 6,
+    "multiSolutionCases": 449,
+    "multiSolutionOutputValues": 75112,
+    "multiSolutionPulseWindows": 3856,
+    "sharedDividerScalarAssertions": 400016,
+    "boardUiCases": 9,
+    "boardUiOutputValues": 332,
+    "boardUiPulseWindows": 14,
+    "boardUiScope": "Actual core movement/lock and matrix-driver simulation; WIN top source constant and branch contract. Whole-top WIN transition not simulated.",
+    "summaryFiles": {
+      "simulation/results/multisolution_verification.json": "ECC00813BCEA177A54F16DF4652E46F328C751E3E1725D57CEB3FA74D8A828F2",
+      "simulation/results/board_ui_verification.json": "D79C2E938B71F9F2027433EA2BF1D3BF5206765CEF3312711818431FAB7AA461"
+    },
+    "rawWaveformSha256": {
+      "simulation/results/game_ctrl.vcd": "739FD9AE6E5171A7EB5AD1B02F4E80773DA4E0505F44473000F13B79B253EB3E",
+      "simulation/results/score_ctrl.vcd": "2958A1ED4AAC384709820BFB3270F37C376704B95A754C2447D0FC1DACECB563",
+      "simulation/results/keypad_ctrl.vcd": "81E94DA676C77293D0B06802E7B7C88CE6F8F5D1E27DFB306F8B9FDA2CC93EAF",
+      "simulation/results/buzzer_ctrl.vcd": "800C9F88400E4516A851BD505BE7608F4BAE7BBDD4CC40C726002B2E04113178",
+      "simulation/results/piece_core.vcd": "1A7DC5CDE52CBD814FC24BDABF98BAD5F5892FDFBF030BD0D937ADEEAAA0B68D",
+      "simulation/results/layout_loader.vcd": "3E1A6D21CAA547E788282ACF147A39F94ECA913DF41782CA581AB7F4E4EA8EE4",
+      "simulation/results/multisolution_level1.vcd": "02B19A0EE4C8B2C46A635D3B02C894F1B962806816FAA6F4D6DAB2082E635B1D",
+      "simulation/results/multisolution_level2.vcd": "1421174704868F9ECECE87D28FBAA3234BE2B6AE50F30FE707F88280DC2EE9DA",
+      "simulation/results/multisolution_level3_rectangle.vcd": "766469F5D0E1813D0F865635278298CAB9A610216E2112B29509F34FF8AACE56",
+      "simulation/results/multisolution_level3_cross.vcd": "4F502C338AE8BE230A3CB6E4DAAC2F19C3E0F665A51816036D683EE383931136",
+      "simulation/results/tick_gen.vcd": "697726D87A507FE37169949CFD63FAD3D294B0E7706C4486DA1F704927F33DF5",
+      "simulation/results/board_ui_core.vcd": "2CBD7CD7B476F86ABC440B5CAA713831D48B110CC789984D46237D9C7D861FA0",
+      "simulation/results/board_ui_matrix.vcd": "0E4C20D93E08AB862636605DD79262793EDCED29D3A4D96C532F6D2A5D113B45"
+    }
+  },
+  "hardwareProgramming": {
+    "timeZone": "Asia/Shanghai",
+    "cable": "USB-Blaster [USB-0]",
+    "device": "EPM1270",
+    "chainPosition": 1,
+    "jtagId": "0x020A30DD",
+    "siliconId": "ALTERA04-1",
+    "pofSha256": "9FE68C7B9CA2BA4661875A04F1449EC69DF7584F2A30743AA921918D22D7A6A4",
+    "programAndVerify": {
+      "operation": "PV",
+      "startedAt": "2026-10-12T13:43:56+08:00",
+      "finishedAt": "2026-10-12T13:44:15+08:00",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "independentVerify": {
+      "operation": "V",
+      "startedAt": "2026-10-12T13:45:28+08:00",
+      "finishedAt": "2026-10-12T13:45:40+08:00",
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "evidenceFile": "evidence/hardware_programming_board_ui_fix_2026-10-12.md",
+    "physicalUiCorrectionObserved": false
+  }
+}

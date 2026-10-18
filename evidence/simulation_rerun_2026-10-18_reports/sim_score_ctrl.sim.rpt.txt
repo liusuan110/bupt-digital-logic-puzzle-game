@@ -1,0 +1,706 @@
+Simulator report for sim_score_ctrl
+Sun Oct 18 23:45:55 2026
+Quartus II 64-Bit Version 9.1 Build 222 10/21/2009 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Simulator Summary
+  3. Simulator Settings
+  4. Simulation Waveforms
+  5. Coverage Summary
+  6. Complete 1/0-Value Coverage
+  7. Missing 1-Value Coverage
+  8. Missing 0-Value Coverage
+  9. Simulator INI Usage
+ 10. Simulator Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------+
+; Simulator Summary                          ;
++-----------------------------+--------------+
+; Type                        ; Value        ;
++-----------------------------+--------------+
+; Simulation Start Time       ; 0 ps         ;
+; Simulation End Time         ; 2.18 us      ;
+; Simulation Netlist Size     ; 416 nodes    ;
+; Simulation Coverage         ;      73.73 % ;
+; Total Number of Transitions ; 27176        ;
+; Simulation Breakpoints      ; 0            ;
+; Family                      ; MAX II       ;
++-----------------------------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Simulator Settings                                                                                                                   ;
++--------------------------------------------------------------------------------------------+-------------------------+---------------+
+; Option                                                                                     ; Setting                 ; Default Value ;
++--------------------------------------------------------------------------------------------+-------------------------+---------------+
+; Simulation mode                                                                            ; Functional              ; Timing        ;
+; Start time                                                                                 ; 0 ns                    ; 0 ns          ;
+; Simulation results format                                                                  ; VCD                     ;               ;
+; Vector input source                                                                        ; stimulus_score_ctrl.vcd ;               ;
+; Add pins automatically to simulation output waveforms                                      ; On                      ; On            ;
+; Check outputs                                                                              ; Off                     ; Off           ;
+; Report simulation coverage                                                                 ; On                      ; On            ;
+; Display complete 1/0 value coverage report                                                 ; On                      ; On            ;
+; Display missing 1-value coverage report                                                    ; On                      ; On            ;
+; Display missing 0-value coverage report                                                    ; On                      ; On            ;
+; Detect setup and hold time violations                                                      ; Off                     ; Off           ;
+; Detect glitches                                                                            ; Off                     ; Off           ;
+; Disable timing delays in Timing Simulation                                                 ; Off                     ; Off           ;
+; Generate Signal Activity File                                                              ; Off                     ; Off           ;
+; Generate VCD File for PowerPlay Power Analyzer                                             ; Off                     ; Off           ;
+; Group bus channels in simulation results                                                   ; Off                     ; Off           ;
+; Preserve fewer signal transitions to reduce memory requirements                            ; On                      ; On            ;
+; Trigger vector comparison with the specified mode                                          ; INPUT_EDGE              ; INPUT_EDGE    ;
+; Disable setup and hold time violations detection in input registers of bi-directional pins ; Off                     ; Off           ;
+; Overwrite waveform inputs                                                                  ; on                      ;               ;
+; Overwrite Waveform Inputs With Simulation Outputs                                          ; On                      ;               ;
+; Perform Glitch Filtering in Timing Simulation                                              ; Auto                    ; Auto          ;
++--------------------------------------------------------------------------------------------+-------------------------+---------------+
+
+
++----------------------+
+; Simulation Waveforms ;
++----------------------+
+Waveform report data cannot be output to ASCII.
+Please use Quartus II 64-Bit to view the waveform report data.
+
+
++--------------------------------------------------------------------+
+; Coverage Summary                                                   ;
++-----------------------------------------------------+--------------+
+; Type                                                ; Value        ;
++-----------------------------------------------------+--------------+
+; Total coverage as a percentage                      ;      73.73 % ;
+; Total nodes checked                                 ; 416          ;
+; Total output ports checked                          ; 434          ;
+; Total output ports with complete 1/0-value coverage ; 320          ;
+; Total output ports with no 1/0-value coverage       ; 95           ;
+; Total output ports with no 1-value coverage         ; 101          ;
+; Total output ports with no 0-value coverage         ; 108          ;
++-----------------------------------------------------+--------------+
+
+
+The following table displays output ports that toggle between 1 and 0 during simulation.
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Complete 1/0-Value Coverage                                                                                                                                                               ;
++---------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+------------------+
+; Node Name                                                                       ; Output Port Name                                                                     ; Output Port Type ;
++---------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+------------------+
+; |score_ctrl|steps_tens~1                                                        ; |score_ctrl|steps_tens~1                                                             ; out              ;
+; |score_ctrl|steps_tens~2                                                        ; |score_ctrl|steps_tens~2                                                             ; out              ;
+; |score_ctrl|steps_tens~3                                                        ; |score_ctrl|steps_tens~3                                                             ; out              ;
+; |score_ctrl|steps_ones~0                                                        ; |score_ctrl|steps_ones~0                                                             ; out              ;
+; |score_ctrl|steps_ones~1                                                        ; |score_ctrl|steps_ones~1                                                             ; out              ;
+; |score_ctrl|steps_ones~2                                                        ; |score_ctrl|steps_ones~2                                                             ; out              ;
+; |score_ctrl|steps_ones~3                                                        ; |score_ctrl|steps_ones~3                                                             ; out              ;
+; |score_ctrl|steps_tens~5                                                        ; |score_ctrl|steps_tens~5                                                             ; out              ;
+; |score_ctrl|steps_tens~6                                                        ; |score_ctrl|steps_tens~6                                                             ; out              ;
+; |score_ctrl|steps_tens~7                                                        ; |score_ctrl|steps_tens~7                                                             ; out              ;
+; |score_ctrl|steps_ones~4                                                        ; |score_ctrl|steps_ones~4                                                             ; out              ;
+; |score_ctrl|steps_ones~5                                                        ; |score_ctrl|steps_ones~5                                                             ; out              ;
+; |score_ctrl|steps_ones~6                                                        ; |score_ctrl|steps_ones~6                                                             ; out              ;
+; |score_ctrl|steps_ones~7                                                        ; |score_ctrl|steps_ones~7                                                             ; out              ;
+; |score_ctrl|tens~0                                                              ; |score_ctrl|tens~0                                                                   ; out              ;
+; |score_ctrl|tens~1                                                              ; |score_ctrl|tens~1                                                                   ; out              ;
+; |score_ctrl|tens~2                                                              ; |score_ctrl|tens~2                                                                   ; out              ;
+; |score_ctrl|tens~3                                                              ; |score_ctrl|tens~3                                                                   ; out              ;
+; |score_ctrl|ones~0                                                              ; |score_ctrl|ones~0                                                                   ; out              ;
+; |score_ctrl|ones~1                                                              ; |score_ctrl|ones~1                                                                   ; out              ;
+; |score_ctrl|ones~2                                                              ; |score_ctrl|ones~2                                                                   ; out              ;
+; |score_ctrl|ones~3                                                              ; |score_ctrl|ones~3                                                                   ; out              ;
+; |score_ctrl|tens~5                                                              ; |score_ctrl|tens~5                                                                   ; out              ;
+; |score_ctrl|tens~6                                                              ; |score_ctrl|tens~6                                                                   ; out              ;
+; |score_ctrl|tens~7                                                              ; |score_ctrl|tens~7                                                                   ; out              ;
+; |score_ctrl|ones~4                                                              ; |score_ctrl|ones~4                                                                   ; out              ;
+; |score_ctrl|ones~5                                                              ; |score_ctrl|ones~5                                                                   ; out              ;
+; |score_ctrl|ones~6                                                              ; |score_ctrl|ones~6                                                                   ; out              ;
+; |score_ctrl|ones~7                                                              ; |score_ctrl|ones~7                                                                   ; out              ;
+; |score_ctrl|steps_tens~8                                                        ; |score_ctrl|steps_tens~8                                                             ; out              ;
+; |score_ctrl|steps_tens~9                                                        ; |score_ctrl|steps_tens~9                                                             ; out              ;
+; |score_ctrl|steps_tens~10                                                       ; |score_ctrl|steps_tens~10                                                            ; out              ;
+; |score_ctrl|steps_tens~11                                                       ; |score_ctrl|steps_tens~11                                                            ; out              ;
+; |score_ctrl|steps_ones~8                                                        ; |score_ctrl|steps_ones~8                                                             ; out              ;
+; |score_ctrl|steps_ones~9                                                        ; |score_ctrl|steps_ones~9                                                             ; out              ;
+; |score_ctrl|steps_ones~10                                                       ; |score_ctrl|steps_ones~10                                                            ; out              ;
+; |score_ctrl|steps_ones~11                                                       ; |score_ctrl|steps_ones~11                                                            ; out              ;
+; |score_ctrl|next_score_tens~0                                                   ; |score_ctrl|next_score_tens~0                                                        ; out              ;
+; |score_ctrl|next_score_tens~1                                                   ; |score_ctrl|next_score_tens~1                                                        ; out              ;
+; |score_ctrl|next_score_tens~2                                                   ; |score_ctrl|next_score_tens~2                                                        ; out              ;
+; |score_ctrl|next_score_tens~3                                                   ; |score_ctrl|next_score_tens~3                                                        ; out              ;
+; |score_ctrl|next_score_ones~0                                                   ; |score_ctrl|next_score_ones~0                                                        ; out              ;
+; |score_ctrl|next_score_ones~1                                                   ; |score_ctrl|next_score_ones~1                                                        ; out              ;
+; |score_ctrl|next_score_ones~2                                                   ; |score_ctrl|next_score_ones~2                                                        ; out              ;
+; |score_ctrl|next_score_ones~3                                                   ; |score_ctrl|next_score_ones~3                                                        ; out              ;
+; |score_ctrl|process_0~1                                                         ; |score_ctrl|process_0~1                                                              ; out0             ;
+; |score_ctrl|decrement_score~1                                                   ; |score_ctrl|decrement_score~1                                                        ; out0             ;
+; |score_ctrl|tens~8                                                              ; |score_ctrl|tens~8                                                                   ; out              ;
+; |score_ctrl|tens~9                                                              ; |score_ctrl|tens~9                                                                   ; out              ;
+; |score_ctrl|tens~10                                                             ; |score_ctrl|tens~10                                                                  ; out              ;
+; |score_ctrl|tens~11                                                             ; |score_ctrl|tens~11                                                                  ; out              ;
+; |score_ctrl|ones~8                                                              ; |score_ctrl|ones~8                                                                   ; out              ;
+; |score_ctrl|ones~9                                                              ; |score_ctrl|ones~9                                                                   ; out              ;
+; |score_ctrl|ones~10                                                             ; |score_ctrl|ones~10                                                                  ; out              ;
+; |score_ctrl|ones~11                                                             ; |score_ctrl|ones~11                                                                  ; out              ;
+; |score_ctrl|tens~12                                                             ; |score_ctrl|tens~12                                                                  ; out              ;
+; |score_ctrl|tens~13                                                             ; |score_ctrl|tens~13                                                                  ; out              ;
+; |score_ctrl|tens~14                                                             ; |score_ctrl|tens~14                                                                  ; out              ;
+; |score_ctrl|tens~15                                                             ; |score_ctrl|tens~15                                                                  ; out              ;
+; |score_ctrl|ones~12                                                             ; |score_ctrl|ones~12                                                                  ; out              ;
+; |score_ctrl|ones~13                                                             ; |score_ctrl|ones~13                                                                  ; out              ;
+; |score_ctrl|ones~14                                                             ; |score_ctrl|ones~14                                                                  ; out              ;
+; |score_ctrl|ones~15                                                             ; |score_ctrl|ones~15                                                                  ; out              ;
+; |score_ctrl|next_score_tens~4                                                   ; |score_ctrl|next_score_tens~4                                                        ; out              ;
+; |score_ctrl|next_score_tens~5                                                   ; |score_ctrl|next_score_tens~5                                                        ; out              ;
+; |score_ctrl|next_score_tens~6                                                   ; |score_ctrl|next_score_tens~6                                                        ; out              ;
+; |score_ctrl|next_score_tens~7                                                   ; |score_ctrl|next_score_tens~7                                                        ; out              ;
+; |score_ctrl|next_score_ones~4                                                   ; |score_ctrl|next_score_ones~4                                                        ; out              ;
+; |score_ctrl|next_score_ones~5                                                   ; |score_ctrl|next_score_ones~5                                                        ; out              ;
+; |score_ctrl|next_score_ones~6                                                   ; |score_ctrl|next_score_ones~6                                                        ; out              ;
+; |score_ctrl|next_score_ones~7                                                   ; |score_ctrl|next_score_ones~7                                                        ; out              ;
+; |score_ctrl|steps_tens~12                                                       ; |score_ctrl|steps_tens~12                                                            ; out              ;
+; |score_ctrl|steps_tens~13                                                       ; |score_ctrl|steps_tens~13                                                            ; out              ;
+; |score_ctrl|steps_tens~14                                                       ; |score_ctrl|steps_tens~14                                                            ; out              ;
+; |score_ctrl|steps_tens~15                                                       ; |score_ctrl|steps_tens~15                                                            ; out              ;
+; |score_ctrl|steps_tens~16                                                       ; |score_ctrl|steps_tens~16                                                            ; out              ;
+; |score_ctrl|steps_tens~17                                                       ; |score_ctrl|steps_tens~17                                                            ; out              ;
+; |score_ctrl|steps_tens~18                                                       ; |score_ctrl|steps_tens~18                                                            ; out              ;
+; |score_ctrl|steps_tens~19                                                       ; |score_ctrl|steps_tens~19                                                            ; out              ;
+; |score_ctrl|steps_ones~12                                                       ; |score_ctrl|steps_ones~12                                                            ; out              ;
+; |score_ctrl|steps_ones~13                                                       ; |score_ctrl|steps_ones~13                                                            ; out              ;
+; |score_ctrl|steps_ones~14                                                       ; |score_ctrl|steps_ones~14                                                            ; out              ;
+; |score_ctrl|steps_ones~15                                                       ; |score_ctrl|steps_ones~15                                                            ; out              ;
+; |score_ctrl|steps_ones~16                                                       ; |score_ctrl|steps_ones~16                                                            ; out              ;
+; |score_ctrl|steps_ones~17                                                       ; |score_ctrl|steps_ones~17                                                            ; out              ;
+; |score_ctrl|steps_ones~18                                                       ; |score_ctrl|steps_ones~18                                                            ; out              ;
+; |score_ctrl|steps_ones~19                                                       ; |score_ctrl|steps_ones~19                                                            ; out              ;
+; |score_ctrl|score_tens~0                                                        ; |score_ctrl|score_tens~0                                                             ; out              ;
+; |score_ctrl|score_tens~1                                                        ; |score_ctrl|score_tens~1                                                             ; out              ;
+; |score_ctrl|score_tens~2                                                        ; |score_ctrl|score_tens~2                                                             ; out              ;
+; |score_ctrl|score_tens~3                                                        ; |score_ctrl|score_tens~3                                                             ; out              ;
+; |score_ctrl|score_tens~4                                                        ; |score_ctrl|score_tens~4                                                             ; out              ;
+; |score_ctrl|score_tens~5                                                        ; |score_ctrl|score_tens~5                                                             ; out              ;
+; |score_ctrl|score_tens~6                                                        ; |score_ctrl|score_tens~6                                                             ; out              ;
+; |score_ctrl|score_tens~7                                                        ; |score_ctrl|score_tens~7                                                             ; out              ;
+; |score_ctrl|score_ones~0                                                        ; |score_ctrl|score_ones~0                                                             ; out              ;
+; |score_ctrl|score_ones~1                                                        ; |score_ctrl|score_ones~1                                                             ; out              ;
+; |score_ctrl|score_ones~2                                                        ; |score_ctrl|score_ones~2                                                             ; out              ;
+; |score_ctrl|score_ones~3                                                        ; |score_ctrl|score_ones~3                                                             ; out              ;
+; |score_ctrl|score_ones~4                                                        ; |score_ctrl|score_ones~4                                                             ; out              ;
+; |score_ctrl|score_ones~5                                                        ; |score_ctrl|score_ones~5                                                             ; out              ;
+; |score_ctrl|score_ones~6                                                        ; |score_ctrl|score_ones~6                                                             ; out              ;
+; |score_ctrl|score_ones~7                                                        ; |score_ctrl|score_ones~7                                                             ; out              ;
+; |score_ctrl|score_ones[0]                                                       ; |score_ctrl|score_ones[0]                                                            ; regout           ;
+; |score_ctrl|steps_tens[2]                                                       ; |score_ctrl|steps_tens[2]                                                            ; regout           ;
+; |score_ctrl|steps_tens[1]                                                       ; |score_ctrl|steps_tens[1]                                                            ; regout           ;
+; |score_ctrl|steps_tens[0]                                                       ; |score_ctrl|steps_tens[0]                                                            ; regout           ;
+; |score_ctrl|steps_ones[3]                                                       ; |score_ctrl|steps_ones[3]                                                            ; regout           ;
+; |score_ctrl|steps_ones[2]                                                       ; |score_ctrl|steps_ones[2]                                                            ; regout           ;
+; |score_ctrl|steps_ones[1]                                                       ; |score_ctrl|steps_ones[1]                                                            ; regout           ;
+; |score_ctrl|steps_ones[0]                                                       ; |score_ctrl|steps_ones[0]                                                            ; regout           ;
+; |score_ctrl|score_tens[2]                                                       ; |score_ctrl|score_tens[2]                                                            ; regout           ;
+; |score_ctrl|score_tens[1]                                                       ; |score_ctrl|score_tens[1]                                                            ; regout           ;
+; |score_ctrl|score_tens[0]                                                       ; |score_ctrl|score_tens[0]                                                            ; regout           ;
+; |score_ctrl|score_ones[3]                                                       ; |score_ctrl|score_ones[3]                                                            ; regout           ;
+; |score_ctrl|score_ones[2]                                                       ; |score_ctrl|score_ones[2]                                                            ; regout           ;
+; |score_ctrl|score_ones[1]                                                       ; |score_ctrl|score_ones[1]                                                            ; regout           ;
+; |score_ctrl|clk_i                                                               ; |score_ctrl|clk_i                                                                    ; out              ;
+; |score_ctrl|restart_i                                                           ; |score_ctrl|restart_i                                                                ; out              ;
+; |score_ctrl|ce_1s_i                                                             ; |score_ctrl|ce_1s_i                                                                  ; out              ;
+; |score_ctrl|level_complete_i                                                    ; |score_ctrl|level_complete_i                                                         ; out              ;
+; |score_ctrl|move_accepted_i                                                     ; |score_ctrl|move_accepted_i                                                          ; out              ;
+; |score_ctrl|steps_tens_o[0]                                                     ; |score_ctrl|steps_tens_o[0]                                                          ; pin_out          ;
+; |score_ctrl|steps_tens_o[1]                                                     ; |score_ctrl|steps_tens_o[1]                                                          ; pin_out          ;
+; |score_ctrl|steps_tens_o[2]                                                     ; |score_ctrl|steps_tens_o[2]                                                          ; pin_out          ;
+; |score_ctrl|steps_ones_o[0]                                                     ; |score_ctrl|steps_ones_o[0]                                                          ; pin_out          ;
+; |score_ctrl|steps_ones_o[1]                                                     ; |score_ctrl|steps_ones_o[1]                                                          ; pin_out          ;
+; |score_ctrl|steps_ones_o[2]                                                     ; |score_ctrl|steps_ones_o[2]                                                          ; pin_out          ;
+; |score_ctrl|steps_ones_o[3]                                                     ; |score_ctrl|steps_ones_o[3]                                                          ; pin_out          ;
+; |score_ctrl|score_tens_o[0]                                                     ; |score_ctrl|score_tens_o[0]                                                          ; pin_out          ;
+; |score_ctrl|score_tens_o[1]                                                     ; |score_ctrl|score_tens_o[1]                                                          ; pin_out          ;
+; |score_ctrl|score_tens_o[2]                                                     ; |score_ctrl|score_tens_o[2]                                                          ; pin_out          ;
+; |score_ctrl|score_ones_o[0]                                                     ; |score_ctrl|score_ones_o[0]                                                          ; pin_out          ;
+; |score_ctrl|score_ones_o[1]                                                     ; |score_ctrl|score_ones_o[1]                                                          ; pin_out          ;
+; |score_ctrl|score_ones_o[2]                                                     ; |score_ctrl|score_ones_o[2]                                                          ; pin_out          ;
+; |score_ctrl|score_ones_o[3]                                                     ; |score_ctrl|score_ones_o[3]                                                          ; pin_out          ;
+; |score_ctrl|Equal2~0                                                            ; |score_ctrl|Equal2~0                                                                 ; out0             ;
+; |score_ctrl|Equal4~0                                                            ; |score_ctrl|Equal4~0                                                                 ; out0             ;
+; |score_ctrl|Equal5~0                                                            ; |score_ctrl|Equal5~0                                                                 ; out0             ;
+; |score_ctrl|Equal6~0                                                            ; |score_ctrl|Equal6~0                                                                 ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|result_node[1]                                     ; |score_ctrl|lpm_add_sub:Add5|result_node[1]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|result_node[2]                                     ; |score_ctrl|lpm_add_sub:Add5|result_node[2]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|result_node[3]                                     ; |score_ctrl|lpm_add_sub:Add5|result_node[3]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|result_node[4]                                     ; |score_ctrl|lpm_add_sub:Add5|result_node[4]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[4]~1                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[4]~1                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[3]~2                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[3]~2                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[2]~3                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[2]~3                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[1]~4                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[1]~4                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[4]                    ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[4]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[3]                    ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[3]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[2]                    ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[2]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[1]                    ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[1]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~4                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~4                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~5                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~5                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~6                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~6                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~11                                 ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~11                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~12                                 ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~12                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~13                                 ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~13                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~14                                 ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~14                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~15                                 ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~15                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~16                                 ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~16                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~17                                 ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~17                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~18                                 ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~18                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~19                                 ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~19                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[4] ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[4]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[3] ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[3]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[3] ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[3]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add4|result_node[1]                                     ; |score_ctrl|lpm_add_sub:Add4|result_node[1]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|result_node[2]                                     ; |score_ctrl|lpm_add_sub:Add4|result_node[2]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|result_node[3]                                     ; |score_ctrl|lpm_add_sub:Add4|result_node[3]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|result_node[4]                                     ; |score_ctrl|lpm_add_sub:Add4|result_node[4]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[4]~1                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[4]~1                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[3]~2                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[3]~2                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[2]~3                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[2]~3                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[1]~4                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[1]~4                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[4]                    ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[4]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[3]                    ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[3]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[2]                    ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[2]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[1]                    ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[1]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~4                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~4                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~5                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~5                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~6                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~6                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~11                                 ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~11                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~12                                 ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~12                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~13                                 ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~13                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~14                                 ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~14                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~15                                 ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~15                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~16                                 ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~16                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~17                                 ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~17                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~18                                 ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~18                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~19                                 ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~19                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[4] ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[4]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[3] ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[3]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[3] ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[3]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add3|result_node[1]                                     ; |score_ctrl|lpm_add_sub:Add3|result_node[1]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|result_node[2]                                     ; |score_ctrl|lpm_add_sub:Add3|result_node[2]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|result_node[3]                                     ; |score_ctrl|lpm_add_sub:Add3|result_node[3]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|result_node[4]                                     ; |score_ctrl|lpm_add_sub:Add3|result_node[4]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[4]~1                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[4]~1                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[3]~2                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[3]~2                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[2]~3                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[2]~3                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[1]~4                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[1]~4                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[4]                    ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[4]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[3]                    ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[3]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[2]                    ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[2]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[1]                    ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[1]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~4                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~4                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~5                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~5                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~6                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~6                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~11                                 ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~11                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~12                                 ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~12                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~13                                 ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~13                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~14                                 ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~14                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~15                                 ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~15                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~16                                 ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~16                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~17                                 ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~17                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~18                                 ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~18                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~19                                 ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~19                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[4] ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[4]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[3] ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[3]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[3] ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[3]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add2|result_node[1]                                     ; |score_ctrl|lpm_add_sub:Add2|result_node[1]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|result_node[2]                                     ; |score_ctrl|lpm_add_sub:Add2|result_node[2]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|result_node[3]                                     ; |score_ctrl|lpm_add_sub:Add2|result_node[3]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|result_node[4]                                     ; |score_ctrl|lpm_add_sub:Add2|result_node[4]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[3]~2                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[3]~2                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[2]~3                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[2]~3                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[1]~4                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[1]~4                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[4]                    ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[4]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[3]                    ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[3]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[2]                    ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[2]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[1]                    ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[1]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~5                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~5                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~6                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~6                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~11                                 ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~11                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~12                                 ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~12                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~13                                 ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~13                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~14                                 ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~14                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~15                                 ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~15                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~16                                 ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~16                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~17                                 ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~17                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~18                                 ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~18                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~19                                 ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~19                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[4] ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[4]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[3] ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[3]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[3] ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[3]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add1|result_node[0]                                     ; |score_ctrl|lpm_add_sub:Add1|result_node[0]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|result_node[1]                                     ; |score_ctrl|lpm_add_sub:Add1|result_node[1]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|result_node[2]                                     ; |score_ctrl|lpm_add_sub:Add1|result_node[2]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|result_node[3]                                     ; |score_ctrl|lpm_add_sub:Add1|result_node[3]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[0]~0                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[0]                    ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~0                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~0                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~3                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~3                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[3]~1                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[3]~1                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[2]~2                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[2]~2                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[1]~3                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[1]~3                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[3]                    ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[3]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[2]                    ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[2]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[1]                    ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|unreg_res_node[1]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~7                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~7                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~8                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~8                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~9                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~9                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~10                                 ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~10                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~11                                 ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~11                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~12                                 ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~12                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~13                                 ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~13                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~14                                 ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~14                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~15                                 ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~15                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[3] ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[3]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add0|result_node[0]                                     ; |score_ctrl|lpm_add_sub:Add0|result_node[0]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|result_node[1]                                     ; |score_ctrl|lpm_add_sub:Add0|result_node[1]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|result_node[2]                                     ; |score_ctrl|lpm_add_sub:Add0|result_node[2]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|result_node[3]                                     ; |score_ctrl|lpm_add_sub:Add0|result_node[3]                                          ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[0]~0                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[0]                    ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~0                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~0                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~3                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~3                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[2]~2                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[2]~2                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[1]~3                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[1]~3                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[3]                    ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[3]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[2]                    ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[2]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[1]                    ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[1]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~8                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~8                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~9                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~9                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~10                                 ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~10                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~11                                 ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~11                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~12                                 ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~12                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~13                                 ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~13                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~14                                 ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~14                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~15                                 ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~15                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[3] ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[3]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[2] ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[2]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[1] ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[1]      ; sout             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]      ; sout             ;
++---------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 1 during simulation.
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Missing 1-Value Coverage                                                                                                                                                                  ;
++---------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+------------------+
+; Node Name                                                                       ; Output Port Name                                                                     ; Output Port Type ;
++---------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+------------------+
+; |score_ctrl|process_0~0                                                         ; |score_ctrl|process_0~0                                                              ; out0             ;
+; |score_ctrl|decrement_score~0                                                   ; |score_ctrl|decrement_score~0                                                        ; out0             ;
+; |score_ctrl|tens~4                                                              ; |score_ctrl|tens~4                                                                   ; out              ;
+; |score_ctrl|score_tens[3]                                                       ; |score_ctrl|score_tens[3]                                                            ; regout           ;
+; |score_ctrl|state_i[2]                                                          ; |score_ctrl|state_i[2]                                                               ; out              ;
+; |score_ctrl|score_tens_o[3]                                                     ; |score_ctrl|score_tens_o[3]                                                          ; pin_out          ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[0]~0                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[0]                    ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~0                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~0                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~3                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~3                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[4]~1                      ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[4]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[4]                        ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[4]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~7                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~7                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~8                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~8                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~9                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~9                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~10                                 ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~10                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[0]~0                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[0]                    ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~0                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~0                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~3                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~3                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[4]~1                      ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[4]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[4]                        ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[4]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~7                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~7                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~8                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~8                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~9                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~9                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~10                                 ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~10                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[0]~0                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[0]                    ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~0                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~0                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~3                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~3                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[4]~1                      ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[4]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[4]                        ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[4]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~7                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~7                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~8                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~8                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~9                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~9                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~10                                 ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~10                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]~0                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]                    ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~0                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~0                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~3                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~3                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[4]~1                      ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[4]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[4]                        ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[4]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~4                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~4                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~7                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~7                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~8                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~8                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~9                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~9                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~10                                 ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~10                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[3]~1                      ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[3]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~4                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~4                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~5                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~5                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~6                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~6                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[3]~1                      ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[3]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~4                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~4                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~5                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~5                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~6                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~6                                       ; out0             ;
++---------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 0 during simulation.
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Missing 0-Value Coverage                                                                                                                                                                  ;
++---------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+------------------+
+; Node Name                                                                       ; Output Port Name                                                                     ; Output Port Type ;
++---------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+------------------+
+; |score_ctrl|steps_tens~0                                                        ; |score_ctrl|steps_tens~0                                                             ; out              ;
+; |score_ctrl|steps_tens~4                                                        ; |score_ctrl|steps_tens~4                                                             ; out              ;
+; |score_ctrl|steps_tens[3]                                                       ; |score_ctrl|steps_tens[3]                                                            ; regout           ;
+; |score_ctrl|reset_n_i                                                           ; |score_ctrl|reset_n_i                                                                ; out              ;
+; |score_ctrl|state_i[0]                                                          ; |score_ctrl|state_i[0]                                                               ; out              ;
+; |score_ctrl|state_i[1]                                                          ; |score_ctrl|state_i[1]                                                               ; out              ;
+; |score_ctrl|state_i[2]                                                          ; |score_ctrl|state_i[2]                                                               ; out              ;
+; |score_ctrl|steps_tens_o[3]                                                     ; |score_ctrl|steps_tens_o[3]                                                          ; pin_out          ;
+; |score_ctrl|Equal0~0                                                            ; |score_ctrl|Equal0~0                                                                 ; out0             ;
+; |score_ctrl|Equal1~0                                                            ; |score_ctrl|Equal1~0                                                                 ; out0             ;
+; |score_ctrl|Equal3~0                                                            ; |score_ctrl|Equal3~0                                                                 ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[0]~0                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[0]                    ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~0                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~0                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~3                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~3                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[4]~1                      ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[4]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[4]                        ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[4]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~7                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~7                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~8                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~8                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~9                                  ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~9                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~10                                 ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|_~10                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add5|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[0]~0                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[0]                    ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~0                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~0                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~3                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~3                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[4]~1                      ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[4]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[4]                        ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[4]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~7                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~7                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~8                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~8                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~9                                  ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~9                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~10                                 ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|_~10                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add4|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[0]~0                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[0]                    ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~0                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~0                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~3                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~3                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[4]~1                      ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[4]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[4]                        ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[4]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~7                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~7                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~8                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~8                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~9                                  ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~9                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~10                                 ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|_~10                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add3|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]~0                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]~0                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]                    ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[0]                         ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~0                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~0                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~3                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~3                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[4]~1                      ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[4]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[4]                        ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[4]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[4]~1                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|unreg_res_node[4]~1                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~7                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~7                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~8                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~8                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~9                                  ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~9                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~10                                 ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|_~10                                      ; out0             ;
+; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[0] ; |score_ctrl|lpm_add_sub:Add2|addcore:adder|a_csnbuffer:result_node|cs_buffer[0]~COUT ; cout             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[3]~1                      ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[3]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~4                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~4                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~5                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~5                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~6                                  ; |score_ctrl|lpm_add_sub:Add1|addcore:adder|_~6                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]~0                      ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]~0                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]                        ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[0]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~1                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~1                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~2                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~2                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[3]~1                      ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[3]~1                           ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[3]                        ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[3]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]                        ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[2]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[1]                        ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|datab_node[1]                             ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[3]~1                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|unreg_res_node[3]~1                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~4                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~4                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~5                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~5                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~6                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~6                                       ; out0             ;
+; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~7                                  ; |score_ctrl|lpm_add_sub:Add0|addcore:adder|_~7                                       ; out0             ;
++---------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+------------------+
+
+
++---------------------+
+; Simulator INI Usage ;
++--------+------------+
+; Option ; Usage      ;
++--------+------------+
+
+
++--------------------+
+; Simulator Messages ;
++--------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Simulator
+    Info: Version 9.1 Build 222 10/21/2009 SJ Full Version
+    Info: Copyright (C) 1991-2009 Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and its AMPP partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, Altera MegaCore Function License 
+    Info: Agreement, or other applicable license agreement, including, 
+    Info: without limitation, that your use is for the sole purpose of 
+    Info: programming logic devices manufactured by Altera and sold by 
+    Info: Altera or its authorized distributors.  Please refer to the 
+    Info: applicable agreement for further details.
+    Info: Processing started: Sun Oct 18 23:45:54 2026
+Info: Command: quartus_sim sim_score_ctrl --mode=functional --vector_source=stimulus_score_ctrl.vcd --simulation_results_format=VCD --overwrite_waveform=on
+Warning: You have instructed the Simulator to generate the simulation results in "VCD" format, which is different from what has been set in the Options page under "Simulation results format"
+Info: Using vector source file "D:/desktop/digtal-test/puzzle_game/tmp/verification_2026-10-18/simulation/score_ctrl/stimulus_score_ctrl.vcd"
+Warning: Ignored Overwrite simulation input file with simulation results option - valid only for Vector Waveform Files or Vector Table Files
+Info: Option to preserve fewer signal transitions to reduce memory requirements is enabled
+    Info: Simulation has been partitioned into sub-simulations according to the maximum transition count determined by the engine. Transitions from memory will be flushed out to disk at the end of each sub-simulation to reduce memory requirements.
+Info: Simulation partitioned into 1 sub-simulations
+Info: Simulation coverage is      73.73 %
+Info: Number of transitions in simulation is 27176
+Info: Quartus II 64-Bit Simulator was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 4311 megabytes
+    Info: Processing ended: Sun Oct 18 23:45:55 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:00
+
+

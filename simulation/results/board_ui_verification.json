@@ -1,0 +1,62 @@
+{
+  "simulator": "Quartus II functional simulator",
+  "result": "PASS",
+  "clockHz": 50000000,
+  "cases": 9,
+  "checkedOutputValues": 332,
+  "checkedPulseWindows": 14,
+  "sourceContracts": {
+    "rawUpCode": 2,
+    "rawDownCode": 8,
+    "leftCode": 4,
+    "rightCode": 6,
+    "originalVictoryFrame": "003C4299A581423C",
+    "correctedVictoryFrame": "3C4281A599423C00",
+    "correctedVictoryRowsByScanIndex": [
+      0,
+      60,
+      66,
+      153,
+      165,
+      129,
+      66,
+      60
+    ],
+    "packageSha256": "A2F4C1B468CAB2F67783019C884CABB0C7933CC57781981E174C369A42CF65AB",
+    "topSha256": "5BB278C0EE6EDC77CD9A0E061A73C547DB55F07D2F65C6CBEE0F5B6E760FA09C",
+    "coreSha256": "357729523D67298F7879E052A65049713D5D59087A3896E442A8B39A83727FAE",
+    "matrixDriverSha256": "57BE9B7AC6D21D093B7EC5A1E2A2769F4D81FCC2ABA19757B6473740A8202D02",
+    "scope": "Actual core movement/lock and matrix-driver simulation; WIN top source constant and branch contract. Whole-top WIN transition not simulated."
+  },
+  "groups": [
+    {
+      "id": "core",
+      "cases": [
+        "raw 8 moves world y +1 then locks",
+        "raw 2 moves world y -1 then locks",
+        "vertical round-trip and unchanged left/right",
+        "raw 2 boundary rejected",
+        "raw 8 boundary rejected",
+        "raw 2 vertical collision rejected",
+        "raw 8 vertical collision rejected"
+      ],
+      "checkedValues": 266,
+      "checkedPulseWindows": 14,
+      "simulatedNs": 35800,
+      "waveform": "board_ui_core.vcd",
+      "sha256": "BAF7E11F9F32A922893AA3151EED35D08F01512032EF745FA2B591A0A9B05CDD"
+    },
+    {
+      "id": "matrix",
+      "cases": [
+        "actual matrix_driver scans source-extracted victory frame, two complete frames",
+        "PLAY row passthrough still bypasses WIN frame"
+      ],
+      "checkedValues": 66,
+      "checkedPulseWindows": 0,
+      "simulatedNs": 440,
+      "waveform": "board_ui_matrix.vcd",
+      "sha256": "2F72F0C119EB8F42C7121300940482684445A205C3A817565094B4CEE1F55708"
+    }
+  ]
+}

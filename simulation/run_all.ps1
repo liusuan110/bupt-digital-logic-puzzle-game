@@ -1,5 +1,7 @@
 param(
-    [string]$QuartusBin = ''
+    [string]$QuartusBin = '',
+    [switch]$CoreOnly,
+    [switch]$SkipPlots
 )
 
 $ErrorActionPreference = 'Stop'
@@ -30,6 +32,8 @@ Push-Location $PSScriptRoot
 try {
     node .\verify_source_contracts.js
     if ($LASTEXITCODE -ne 0) { throw 'Source contract verification failed.' }
+    node ..\verify_goal_solutions.js
+    if ($LASTEXITCODE -ne 0) { throw 'Complete target-solution ROM verification failed.' }
 
     node .\generate_stimuli.js
     if ($LASTEXITCODE -ne 0) { throw 'Stimulus generation failed.' }
@@ -72,8 +76,21 @@ try {
 
     node .\verify_results.js
     if ($LASTEXITCODE -ne 0) { throw 'Simulation assertion verification failed.' }
-    node .\render_waveforms.js
-    if ($LASTEXITCODE -ne 0) { throw 'Waveform rendering failed.' }
+    if (-not $SkipPlots) {
+        node .\render_waveforms.js
+        if ($LASTEXITCODE -ne 0) { throw 'Waveform rendering failed.' }
+    }
+
+    if (-not $CoreOnly) {
+        & .\run_multisolution.ps1 -QuartusBin $quartusBin
+        if (-not $?) { throw 'Exhaustive multi-solution regression failed.' }
+        & .\tick_gen\run_tick_gen.ps1 -QuartusBin $quartusBin
+        if (-not $?) { throw 'Shared-divider regression failed.' }
+        & .\run_board_ui.ps1 -QuartusBin $quartusBin
+        if (-not $?) { throw 'Board direction and victory-bitmap regression failed.' }
+        & .\run_preview_display.ps1 -QuartusBin $quartusBin
+        if (-not $?) { throw 'Exact preview timing and blank-digit regression failed.' }
+    }
 
     Write-Host 'All functional simulations verified.'
 }

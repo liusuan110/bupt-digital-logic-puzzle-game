@@ -1,0 +1,398 @@
+$comment
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions
+and other software and tools, and its AMPP partner logic
+functions, and any output files from any of the foregoing
+(including device programming or simulation files), and any
+associated documentation or information are expressly subject
+to the terms and conditions of the Altera Program License
+Subscription Agreement, Altera MegaCore Function License
+Agreement, or other applicable license agreement, including,
+without limitation, that your use is for the sole purpose of
+programming logic devices manufactured by Altera and sold by
+Altera or its authorized distributors.  Please refer to the
+applicable agreement for further details.
+$end
+
+$date
+  10/12/2026 14:34:38
+$end
+$version
+ QUARTUS_VCD_EXPORT 1.0
+$end
+$timescale
+  1 ps
+$end
+$scope module matrix_driver $end
+$var reg 1 ! scan_row_o[0] $end
+$var reg 1 " scan_row_o[1] $end
+$var reg 1 # scan_row_o[2] $end
+$var reg 1 $ row_o[0] $end
+$var reg 1 % row_o[1] $end
+$var reg 1 & row_o[2] $end
+$var reg 1 ' row_o[3] $end
+$var reg 1 ( row_o[4] $end
+$var reg 1 ) row_o[5] $end
+$var reg 1 * row_o[6] $end
+$var reg 1 + row_o[7] $end
+$var reg 1 , col_r_o[0] $end
+$var reg 1 - col_r_o[1] $end
+$var reg 1 . col_r_o[2] $end
+$var reg 1 / col_r_o[3] $end
+$var reg 1 0 col_r_o[4] $end
+$var reg 1 1 col_r_o[5] $end
+$var reg 1 2 col_r_o[6] $end
+$var reg 1 3 col_r_o[7] $end
+$var reg 1 4 col_g_o[0] $end
+$var reg 1 5 col_g_o[1] $end
+$var reg 1 6 col_g_o[2] $end
+$var reg 1 7 col_g_o[3] $end
+$var reg 1 8 col_g_o[4] $end
+$var reg 1 9 col_g_o[5] $end
+$var reg 1 : col_g_o[6] $end
+$var reg 1 ; col_g_o[7] $end
+$upscope $end
+$var reg 1 < \|matrix_driver|clk_i  $end
+$var reg 1 = \|matrix_driver|reset_n_i  $end
+$var reg 1 > \|matrix_driver|ce_scan_i  $end
+$var reg 1 ? \|matrix_driver|use_row_data_i  $end
+$var reg 64 @ \|matrix_driver|red_frame_i [63:0] $end
+$var reg 64 A \|matrix_driver|green_frame_i [63:0] $end
+$var reg 8 B \|matrix_driver|row_red_i [7:0] $end
+$var reg 8 C \|matrix_driver|row_green_i [7:0] $end
+$enddefinitions $end
+#0
+$dumpvars
+0!
+0"
+0#
+0$
+1%
+1&
+1'
+1(
+1)
+1*
+1+
+0,
+0-
+0.
+0/
+00
+01
+02
+03
+04
+05
+06
+07
+08
+09
+0:
+0;
+0<
+0=
+0>
+0?
+b0 @
+b11110001000010100000011010010110011001010000100011110000000000 A
+b0 B
+b0 C
+$end
+#10000
+1<
+#20000
+0<
+#30000
+1<
+#40000
+0<
+#50000
+1<
+#60000
+0<
+#65000
+1=
+#70000
+1<
+#80000
+0<
+#85000
+1>
+#90000
+1!
+1$
+0%
+16
+17
+18
+19
+1<
+#95000
+0>
+#100000
+0<
+#105000
+1>
+#110000
+0!
+1"
+1%
+0&
+15
+06
+07
+08
+09
+1:
+1<
+#115000
+0>
+#120000
+0<
+#125000
+1>
+#130000
+1!
+1&
+0'
+14
+05
+17
+18
+0:
+1;
+1<
+#135000
+0>
+#140000
+0<
+#145000
+1>
+#150000
+0!
+0"
+1#
+1'
+0(
+16
+07
+08
+19
+1<
+#155000
+0>
+#160000
+0<
+#165000
+1>
+#170000
+1!
+1(
+0)
+06
+09
+1<
+#175000
+0>
+#180000
+0<
+#185000
+1>
+#190000
+0!
+1"
+1)
+0*
+04
+15
+1:
+0;
+1<
+#195000
+0>
+#200000
+0<
+#205000
+1>
+#210000
+1!
+1*
+0+
+05
+16
+17
+18
+19
+0:
+1<
+#215000
+0>
+#220000
+0<
+#225000
+1>
+#230000
+0!
+0"
+0#
+0$
+1+
+06
+07
+08
+09
+1<
+#235000
+0>
+#240000
+0<
+#245000
+1>
+#250000
+1!
+1$
+0%
+16
+17
+18
+19
+1<
+#255000
+0>
+#260000
+0<
+#265000
+1>
+#270000
+0!
+1"
+1%
+0&
+15
+06
+07
+08
+09
+1:
+1<
+#275000
+0>
+#280000
+0<
+#285000
+1>
+#290000
+1!
+1&
+0'
+14
+05
+17
+18
+0:
+1;
+1<
+#295000
+0>
+#300000
+0<
+#305000
+1>
+#310000
+0!
+0"
+1#
+1'
+0(
+16
+07
+08
+19
+1<
+#315000
+0>
+#320000
+0<
+#325000
+1>
+#330000
+1!
+1(
+0)
+06
+09
+1<
+#335000
+0>
+#340000
+0<
+#345000
+1>
+#350000
+0!
+1"
+1)
+0*
+04
+15
+1:
+0;
+1<
+#355000
+0>
+#360000
+0<
+#365000
+1>
+#370000
+1!
+1*
+0+
+05
+16
+17
+18
+19
+0:
+1<
+#375000
+0>
+#380000
+0<
+#385000
+1>
+#390000
+0!
+0"
+0#
+0$
+1+
+06
+07
+08
+09
+1<
+#395000
+0>
+#400000
+0<
+#405000
+1,
+1.
+11
+13
+15
+17
+18
+1:
+1?
+b10100101 B
+b1011010 C
+#410000
+1<
+#420000
+0<
+#430000
+1<
+#440000

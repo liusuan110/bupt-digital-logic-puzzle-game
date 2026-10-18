@@ -1,0 +1,606 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,11pt,fontset=none]{ctexart}
+
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{setspace}
+\usepackage{amsmath}
+
+\geometry{left=2.35cm,right=2.35cm,top=2.45cm,bottom=2.35cm,headheight=15pt}
+\setmainfont{Times New Roman}
+\setCJKmainfont[AutoFakeBold=2.0]{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\setsansfont{Arial}
+\linespread{1.28}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.15em}
+\setlist{nosep,leftmargin=2em}
+\graphicspath{{../assets/}{../../figures/}}
+
+\definecolor{BUPTBlue}{HTML}{000000}
+\definecolor{BUPTLight}{HTML}{F1F1F1}
+\definecolor{SoftGray}{HTML}{F5F5F5}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black,
+  pdfauthor={刘稣安},
+  pdftitle={题目4初步设计方案——简易拼图游戏}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 北京邮电大学·数字逻辑课程设计}
+\fancyhead[R]{\small 题目4：简易拼图游戏}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\titleformat{\section}{\sffamily\bfseries\Large\color{BUPTBlue}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{BUPTBlue}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{BUPTBlue}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.0em}{0.45em}
+
+\captionsetup{font=small,labelfont=bf,labelsep=quad,hypcap=false}
+\renewcommand{\arraystretch}{1.28}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newcommand{\keytag}[1]{\colorbox{BUPTLight}{\strut\textsf{#1}}}
+\newcommand{\sectionnote}[1]{%
+  \begin{center}
+    \fcolorbox{BUPTBlue}{BUPTLight}{%
+      \begin{minipage}{0.91\textwidth}\small #1\end{minipage}}
+  \end{center}}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    \vspace*{1.6cm}
+    {\sffamily\bfseries\fontsize{25pt}{32pt}\selectfont 北京邮电大学\par}
+    \vspace{0.55cm}
+    {\sffamily\fontsize{17pt}{24pt}\selectfont 数字逻辑课程设计\par}
+    \vspace{1.7cm}
+    {\color{BUPTBlue}\rule{0.82\textwidth}{1.2pt}}\\[0.75cm]
+    {\sffamily\bfseries\fontsize{27pt}{36pt}\selectfont 题目4初步设计方案\par}
+    \vspace{0.4cm}
+    {\sffamily\bfseries\fontsize{20pt}{28pt}\selectfont 简易拼图游戏\par}
+    \vspace{0.75cm}
+    {\color{BUPTBlue}\rule{0.82\textwidth}{1.2pt}}
+
+    \vfill
+    \renewcommand{\arraystretch}{1.65}
+    \begin{tabular}{>{\sffamily\bfseries}r l}
+      姓名： & 刘稣安 \\
+      学号： & 2024210879 \\
+      班级： & 2024211204 \\
+      目标器件： & Intel/Altera MAX II EPM1270T144C5 \\
+      开发环境： & Quartus II 9.1 \\
+    \end{tabular}
+    \vfill
+    {\large 2026年9月\par}
+  \end{center}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{Roman}
+\setcounter{page}{1}
+\begingroup
+\small
+\setstretch{0.96}
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+
+\section{课题任务与需求分析}
+
+\subsection{课题背景}
+
+本课题拟在 MAX II 数字实验平台上设计一套可独立运行的简易拼图游戏。系统以
+$8\times8$ 红绿双色点阵为主要游戏画面，以 $4\times4$ 矩阵键盘为操作入口，并使用
+八位数码管和蜂鸣器提供状态、计时、计步、评分与音效反馈。设计将采用 VHDL 描述，
+在 Quartus II 9.1 中完成模块设计、功能仿真、综合适配和板级验证。
+
+\sectionnote{本文按课题启动阶段的规划口径整理。文中使用“拟采用”“计划实现”和
+“预期验证”等表述，不包含后续仿真、综合、下载或验收结果；模块名称、接口和信号关系
+则与拟实现的完整工程保持一致。}
+
+\subsection{基本任务要求}
+
+\begin{table}[H]
+  \centering
+  \caption{基本任务及拟定实现方式}
+  \small
+  \begin{tabularx}{\textwidth}{C{1.0cm}L{4.2cm}Y}
+    \toprule
+    序号 & 任务要求 & 初步实现设想 \\
+    \midrule
+    1 & SW7 控制整机开关与显示消隐 & SW7 关闭时复位内部状态并立即关闭全部物理输出；开启后同步释放复位 \\
+    2 & 上电显示自检 & 点阵全黄并按 2 Hz 闪烁，八位数码管同步显示“8”，持续约 2 s \\
+    3 & 待机与开始 & 自检结束进入待机；按矩阵键盘 \keytag{7} 进入第一关预览 \\
+    4 & 目标预览 & 点阵显示完整目标图案 5 s，数码管显示预览倒计时与关卡信息 \\
+    5 & 拼片操作 & 通过选择、上/下/左/右和确认键完成拼片选择、移动与锁定 \\
+    6 & 边界与重叠限制 & 候选动作必须位于点阵范围内，且不得与其他有效拼片发生像素重叠 \\
+    7 & 两关基本流程 & 第一关限时 30 s、三块拼片；第二关限时 40 s、四块拼片 \\
+    8 & 成败与重开 & 正确完成后进入下一关或胜利状态；错误确认、超时进入失败；按 \keytag{7} 可重开 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{提高功能与自拟目标}
+
+在满足基本要求的基础上，计划加入以下提高功能：
+
+\begin{enumerate}
+  \item 增设第三关，并在第三关提供两种目标图案；
+  \item 为各关准备多组可解初始布局，并采用 LFSR 选择布局和图案；
+  \item 支持拼片顺时针 $90^\circ$ 旋转，初始方向与可解布局表项绑定；
+  \item 以红、绿、黄三种显示效果区分普通拼片、当前拼片和已锁定拼片；
+  \item 记录累计步数，采用 99 分递减评分，并为移动、锁定、过关、胜利和失败设计不同音效。
+\end{enumerate}
+
+\subsection{拟定性能指标}
+
+\begin{table}[H]
+  \centering
+  \caption{主要设计指标}
+  \begin{tabularx}{\textwidth}{L{3.3cm}Y}
+    \toprule
+    指标 & 拟定值或约束 \\
+    \midrule
+    系统时钟 & 50 MHz，所有时序逻辑使用同一上升沿 \\
+    游戏状态 & 自检、待机、预览、游戏、胜利、失败，共六种状态 \\
+    预览与关卡时限 & 预览 5 s；第一、二、三关分别为 30 s、40 s、50 s \\
+    点阵/数码管刷新 & 每 500 $\mu$s 切换一行或一位，完整刷新周期约 4 ms \\
+    键盘扫描与消抖 & 每 1 ms 扫描一列，连续 5 个完整扫描帧稳定后确认按键 \\
+    操作响应 & 合法移动或旋转经多周期碰撞检查后提交；长按只产生一次按键事件 \\
+    计步与评分 & 步数显示上限 99；初始 99 分，游戏中每秒及每次合法动作各扣 1 分，最低 0 分 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{总体方案与方案论证}
+
+\subsection{硬件平台与顶层接口}
+
+\begin{table}[H]
+  \centering
+  \caption{硬件与开发环境}
+  \begin{tabularx}{\textwidth}{L{3.1cm}Y}
+    \toprule
+    项目 & 初步规划 \\
+    \midrule
+    目标器件 & Intel/Altera MAX II EPM1270T144C5 \\
+    开发工具 & Quartus II 9.1，VHDL \\
+    系统输入 & 50 MHz 时钟、SW7、$4\times4$ 矩阵键盘四路行输入 \\
+    系统输出 & 键盘四路列扫描、点阵八路行选与红/绿列数据、数码管段选/位选、蜂鸣器 \\
+    顶层实体 & \texttt{puzzle\_game\_top} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{主要技术方案选择}
+
+\begin{table}[H]
+  \centering
+  \caption{关键设计方案比较}
+  \small
+  \begin{tabularx}{\textwidth}{L{2.7cm}L{3.6cm}L{3.6cm}Y}
+    \toprule
+    设计问题 & 方案一 & 方案二 & 拟采用方案及原因 \\
+    \midrule
+    低速时序产生 & 分频后形成多个低速时钟 & 保持单时钟，产生周期使能 & 采用时钟使能，避免派生时钟与跨时钟域问题 \\
+    点阵数据组织 & 保存完整帧缓存 & 游戏态实时产生当前扫描行 & 采用“完整帧+实时行数据”混合方式，兼顾状态图案与逻辑资源 \\
+    碰撞检测 & 单周期大规模组合比较 & 多周期复用小型比较器 & 采用串行检查，降低组合路径与逻辑单元占用 \\
+    随机布局 & 任意随机坐标后在线判定可解性 & LFSR 选择预先验证的 ROM 布局 & 采用后者，保证不重叠且存在已知解法 \\
+    拼片确认 & 接近目标时自动吸附 & 严格比较目标坐标与方向 & 采用严格提交，保持规则清晰并便于验证 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{总体设计思想}
+
+系统拟采用“输入采集—控制决策—数据处理—显示输出”的模块化结构。所有寄存器均由
+50 MHz 主时钟驱动，\texttt{tick\_gen} 只产生单周期时钟使能，不生成新的时钟域。
+\texttt{keypad\_ctrl} 将机械按键转换为可靠的单次事件；\texttt{game\_ctrl} 管理关卡和
+倒计时；\texttt{layout\_loader} 提供可解的初始布局；\texttt{piece\_core} 完成拼片操作
+与合法性检查；计分、音效和显示模块仅消费经过确认的事件或状态，从而降低模块间耦合。
+
+\section{系统总体结构}
+
+\subsection{模块划分与信号关系}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.99\textwidth]{puzzle_game_module_block_diagram_clean.png}
+  \caption{拟定系统总体模块框图}
+\end{figure}
+
+总体框图按照“输入与时基—状态与布局—拼片处理—显示驱动”自左向右布置。复位和时钟
+使能作为公共控制信号分发；游戏控制器与拼片核心之间形成“状态下发—完成/失败反馈”
+闭环；显示组合逻辑集中组织数码管数据与点阵帧，最终由两个扫描驱动模块输出。
+
+\begin{table}[H]
+  \centering
+  \caption{主要模块及职责}
+  \small
+  \begin{tabularx}{\textwidth}{L{3.0cm}Y}
+    \toprule
+    模块 & 拟承担的功能 \\
+    \midrule
+    \texttt{tick\_gen} & 产生 500 $\mu$s、1 ms、1 s 时钟使能及 2 Hz 闪烁电平 \\
+    \texttt{keypad\_ctrl} & 矩阵键盘逐列扫描、输入同步、按下/释放消抖和单次事件译码 \\
+    \texttt{game\_ctrl} & 管理六状态流程、三级关卡、预览和游戏倒计时 \\
+    \texttt{layout\_loader} & LFSR 运行、预览入口锁存、可解布局/方向 ROM 读取 \\
+    \texttt{piece\_core} & 保存拼片状态，执行选择、平移、旋转、边界/碰撞检查和目标确认 \\
+    \texttt{score\_ctrl} & 统计合法动作步数并完成 99 分制递减评分 \\
+    \texttt{buzzer\_ctrl} & 根据动作、锁定、过关和胜负事件产生差异化节奏 \\
+    顶层显示组合 & 按状态组织八位显示数据、完整点阵帧和游戏态行数据选择 \\
+    \texttt{matrix\_driver} & 对 $8\times8$ 红绿双色点阵进行逐行动态扫描 \\
+    \texttt{seg\_driver} & 对八位数码管进行动态扫描并完成数字/控制码译码 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{主要内部信号}
+
+\begin{table}[H]
+  \centering
+  \caption{模块间主要信号规划}
+  \small
+  \begin{tabularx}{\textwidth}{L{4.2cm}C{1.3cm}Y}
+    \toprule
+    信号 & 位宽 & 用途 \\
+    \midrule
+    \texttt{reset\_n\_sync} & 1 & 同步释放后的低有效内部复位 \\
+    \texttt{ce\_500us}, \texttt{ce\_1ms}, \texttt{ce\_1s} & 各1 & 显示扫描、键盘扫描、秒级计时使能 \\
+    \texttt{key\_valid}, \texttt{key\_code} & 1、4 & 单周期按键事件及键值 \\
+    \texttt{state}, \texttt{level} & 3、2 & 当前游戏状态与关卡 \\
+    \texttt{time\_tens}, \texttt{time\_ones} & 各4 & 两位 BCD 倒计时 \\
+    \texttt{layout}, \texttt{orientation}, \texttt{pattern} & 24、8、1 & 四块拼片坐标、方向及目标图案选择 \\
+    \texttt{move\_accepted}, \texttt{lock\_accepted} & 各1 & 合法动作和正确锁定单周期事件 \\
+    \texttt{level\_complete}, \texttt{wrong\_confirm} & 各1 & 本关完成和错误提交事件 \\
+    \texttt{red\_row}, \texttt{green\_row} & 各8 & 游戏态当前扫描行的红/绿像素 \\
+    \texttt{red/green\_frame}, \texttt{digits} & 64、64、32 & 非游戏态点阵帧与八位数码管数据 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{主要模块初步设计}
+
+\subsection{时基、复位与输出关断}
+
+时基模块拟以 50 MHz 为唯一时钟，利用计数器分别产生 500 $\mu$s、1 ms 和 1 s
+单周期使能。相应计数终值分别为
+\[
+  N_{500\mu s}=50\,000\,000/2000=25\,000,\quad
+  N_{1ms}=50\,000,\quad
+  N_{1s}=50\,000\,000.
+\]
+另设置 250 ms 计数器，每到期翻转一次寄存器，形成 2 Hz 方波。SW7 关闭时拟异步拉低
+内部复位；SW7 开启后，复位信号经过两级触发器同步释放。物理显示与蜂鸣器输出再增加
+SW7 组合门控，以保证开关关闭后无需等待扫描周期即可消隐。
+
+\subsection{矩阵键盘控制模块}
+
+\texttt{keypad\_ctrl} 拟每 1 ms 激活一列，四列构成一个 4 ms 扫描帧。四路行输入先经
+两级同步，再在完整帧结束时译码。候选键值连续 5 帧相同才判定稳定；按下稳定后输出一个
+主时钟周期的 \texttt{key\_valid}，直到检测到稳定释放才允许下一次事件，因此长按不会
+重复触发。若同一帧出现多个按键，初步方案按固定优先级译码，并在板级测试中检查是否需要
+进一步屏蔽多键。
+
+\subsection{游戏控制模块}
+
+\texttt{game\_ctrl} 拟采用 3 位编码的 Moore 型状态机。状态寄存器仅负责流程切换，
+倒计时使用两位 BCD 寄存器，以避免显示前再进行二进制到十进制转换。状态转移规划见
+表~\ref{tab:fsm}。
+
+\begin{table}[H]
+  \centering
+  \caption{游戏状态及转移条件}
+  \label{tab:fsm}
+  \small
+  \begin{tabularx}{\textwidth}{L{2.3cm}Y L{3.6cm}}
+    \toprule
+    状态 & 主要输出/行为 & 离开条件 \\
+    \midrule
+    \texttt{SELF\_TEST} & 点阵黄闪，数码管“8”闪烁，计时约 2 s & 自检计时结束进入待机 \\
+    \texttt{STANDBY} & 点阵关闭，显示待机提示 & 检测到 \keytag{7} 进入第一关预览 \\
+    \texttt{PREVIEW} & 显示目标图案并进行 5 s 倒计时 & 预览结束进入游戏 \\
+    \texttt{PLAY} & 接受拼片操作，执行 30/40/50 s 倒计时 & 完成、错误确认或倒计时归零 \\
+    \texttt{WIN} & 显示胜利图案、得分与步数 & 按 \keytag{7} 重新开始 \\
+    \texttt{LOSE} & 显示失败图案、得分与步数 & 按 \keytag{7} 重新开始 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+在 \texttt{PLAY} 中，本关完成事件优先于同拍秒脉冲；第一、二关完成后关卡号加一并重新
+进入预览，第三关完成进入胜利。错误确认立即进入失败，倒计时由 01 递减至 00 时进入失败。
+除自检外，任意状态检测到开始键均回到第一关预览，并产生重新开始事件。
+
+\subsection{布局装载模块}
+
+\texttt{layout\_loader} 拟使用非零种子的 8 位 LFSR 连续运行，并在“进入预览”的状态
+边沿锁存布局索引和第三关图案选择，保证一局游戏期间布局保持稳定。布局 ROM 每个表项
+包含 24 位坐标和 8 位方向：
+\[
+  \texttt{layout}=\{x_3,y_3,x_2,y_2,x_1,y_1,x_0,y_0\},\qquad
+  \texttt{orientation}=\{o_3,o_2,o_1,o_0\},
+\]
+其中每个坐标分量占 3 位，每块方向占 2 位。第一、二关各拟准备 8 套布局；第三关两种
+目标图案各准备 4 套布局。所有 ROM 表项将先通过离线几何脚本检查边界、重叠与可解性，
+再固化到 VHDL 中。
+
+\subsection{拼片处理核心}
+
+\subsubsection{状态表示}
+
+核心模块最多管理四块拼片。每块保存左上角坐标、方向和锁定标志，并以当前选中编号
+指示操作对象。第一关使用三块，未使用槽位在完成判定中按已锁定处理；第二、三关使用
+四块。点阵扫描到某一行时，模块根据拼片局部形状、坐标、方向和锁定状态实时产生该行
+红、绿像素，无需为游戏态保存完整帧缓存。
+
+\subsubsection{移动与旋转}
+
+按键 \keytag{5} 在未锁定拼片间循环选择；\keytag{8}/\keytag{2}/\keytag{4}/\keytag{6}
+分别形成上、下、左、右候选坐标；\keytag{0} 形成顺时针旋转后的候选方向。旋转以当前
+包围框左上角为参考点，方向按 $0\rightarrow1\rightarrow2\rightarrow3\rightarrow0$
+循环。候选动作不会立即改写正式寄存器，而是进入合法性检查流程。
+
+\subsubsection{边界与碰撞检查}
+
+为控制资源和关键路径，拟采用“请求锁存—串行检查—原子提交”的多周期结构：
+
+\begin{enumerate}
+  \item 锁存当前拼片、候选坐标与候选方向，并利用旋转后包围框完成边界判断；
+  \item 对候选拼片的 $3\times3$ 局部单元逐一检查，与其余有效拼片的占用像素比较；
+  \item 若全过程无冲突，一次性提交新坐标/方向并产生 \texttt{move\_accepted}；
+  \item 若越界或碰撞，丢弃候选状态，不计步、不扣动作分且不触发动作音。
+\end{enumerate}
+
+\subsubsection{确认锁定与完成判定}
+
+按键 \keytag{9} 作为提交操作。若当前拼片的目标槽位、坐标和方向均正确，则置位锁定标志
+并产生 \texttt{lock\_accepted}；全部有效拼片均锁定时产生 \texttt{level\_complete}。
+若位置或方向错误，则产生 \texttt{wrong\_confirm}，由游戏控制器转入失败状态。
+
+\subsection{计步、评分与音效模块}
+
+\texttt{score\_ctrl} 拟以四个 BCD 位直接保存步数和得分。每局重新开始时设置步数 00、
+得分 99；每次 \texttt{move\_accepted} 使步数加一并扣 1 分，\texttt{PLAY} 中每个
+\texttt{ce\_1s} 再扣 1 分。同一周期两类扣分允许叠加，其更新关系可写为
+\[
+  S_{k+1}=\max\!\left(0,\;S_k-I_{\mathrm{move}}-I_{\mathrm{1s}}\right).
+\]
+步数在 99 饱和，得分在 00 饱和；选择、确认锁定和非法动作不计步。
+
+\texttt{buzzer\_ctrl} 拟用音调分频计数器和节奏计数器复用生成五类提示：短移动音、
+锁定双音、过关节奏、胜利三音和失败低音。重新开始优先清除旧音效；其余事件按
+胜负、过关、锁定、移动的优先级启动。
+
+\subsection{显示组合与扫描驱动}
+
+顶层组合逻辑拟根据当前状态生成 32 位 \texttt{digits}、64 位红/绿完整帧，并选择
+游戏态实时行数据。点阵驱动每 500 $\mu$s 扫描一行，数码管驱动每 500 $\mu$s 扫描一位；
+二者完整刷新周期均约 4 ms。位选、行选和列数据的有效极性将以实验板原理图为准，并在
+上板初期通过全亮、单行和单段测试校核。
+
+\section{程序流程与人机交互}
+
+\subsection{拟定程序流程}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{puzzle_game_program_flowchart.png}
+  \caption{简易拼图游戏拟定程序流程图}
+\end{figure}
+
+系统上电后先完成复位与显示自检，再进入待机。开始键触发新游戏初始化，布局装载器在
+预览入口锁存布局和目标图案。预览结束后进入游戏循环：键盘事件按类型分发到选择、动作
+或确认分支；动作分支只有通过边界和碰撞检查才提交；确认分支根据目标位置与方向决定
+锁定或失败。每关完成后判断是否为第三关，未到最终关则进入下一关预览，否则进入胜利。
+游戏中同时监视倒计时，归零后转入失败。
+
+\subsection{键盘映射}
+
+\begin{table}[H]
+  \centering
+  \caption{矩阵键盘功能规划}
+  \begin{tabularx}{\textwidth}{C{2.0cm}L{3.3cm}Y}
+    \toprule
+    按键 & 功能 & 处理规则 \\
+    \midrule
+    \keytag{7} & 开始/重新开始 & 除自检外回到第一关预览，清零步数并恢复 99 分 \\
+    \keytag{5} & 选择拼片 & 在尚未锁定的拼片之间循环选择，不计步 \\
+    \keytag{8}/\keytag{2} & 上移/下移 & 合法时提交并计一步，非法时保持原状态 \\
+    \keytag{4}/\keytag{6} & 左移/右移 & 合法时提交并计一步，非法时保持原状态 \\
+    \keytag{0} & 顺时针旋转 & 新方向不越界、不碰撞时提交并计一步 \\
+    \keytag{9} & 确认 & 正确则锁定，错误则本局失败 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{点阵颜色与数码管字段}
+
+点阵拟采用以下颜色语义：普通未锁定拼片仅点亮红色；当前选中拼片仅点亮绿色；正确锁定
+拼片同时点亮红、绿通道，视觉上呈黄色；胜利图案使用绿色，失败图案使用红色。
+
+\begin{table}[H]
+  \centering
+  \caption{八位数码管字段规划}
+  \small
+  \begin{tabularx}{\textwidth}{L{2.0cm}Y}
+    \toprule
+    状态 & DISP7 至 DISP0 的拟定显示内容 \\
+    \midrule
+    自检 & 八位均显示“8”，并与点阵按 2 Hz 同步闪烁 \\
+    待机 & DISP7 显示“5”，DISP0 显示“1”，其余消隐 \\
+    预览 & DISP7=预览秒数，DISP6=布局号，DISP5=图案号，DISP0=关卡 \\
+    游戏 & DISP7=当前拼片，DISP6=布局号，DISP5=图案号，DISP4--3=剩余时间，
+           DISP2--1=累计步数，DISP0=关卡 \\
+    胜利/失败 & DISP7--6=得分，DISP3--2=累计步数，DISP0=当前关卡 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{硬件接口与引脚规划}
+
+\begin{table}[H]
+  \centering
+  \caption{板级接口及拟用引脚}
+  \small
+  \begin{tabularx}{\textwidth}{L{3.1cm}L{4.2cm}Y}
+    \toprule
+    接口 & 端口/引脚 & 用途 \\
+    \midrule
+    主时钟 & \texttt{clk\_i}=PIN\_18 & 50 MHz 系统时钟 \\
+    使能开关 & \texttt{sw7\_i}=PIN\_125 & 高电平运行，低电平复位并消隐 \\
+    矩阵键盘列 & PIN\_117--120 & 四列扫描输出 \\
+    矩阵键盘行 & PIN\_111--114 & 四行同步采样输入 \\
+    点阵行 & PIN\_1--8 & 八行动态扫描 \\
+    点阵红列 & PIN\_11--16、21、22 & 红色像素数据 \\
+    点阵绿列 & PIN\_38--45 & 绿色像素数据 \\
+    数码管段选 & PIN\_51、52、53、55、57、58、59、62 & 八段输出 \\
+    数码管位选 & PIN\_30、31、63、66--70 & 八位动态扫描 \\
+    蜂鸣器 & \texttt{buzzer\_o}=PIN\_60 & 音效输出 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+引脚定义计划集中维护在 Quartus Settings File 中。综合前将逐项核对器件型号、I/O 标准、
+端口位序与实验板原理图；上板时优先验证极性和位序，再进行完整游戏流程测试，避免把
+接线或极性问题误判为状态机故障。
+
+\section{仿真、综合与上板验证计划}
+
+\subsection{模块级功能仿真}
+
+\begin{table}[H]
+  \centering
+  \caption{拟定模块仿真项目与通过标准}
+  \small
+  \begin{tabularx}{\textwidth}{L{3.0cm}Y Y}
+    \toprule
+    被测模块 & 主要刺激 & 预期判据 \\
+    \midrule
+    \texttt{game\_ctrl} & 自检计时、开始、预览结束、三级完成、错误确认、超时、重启 & 六状态及 30/40/50 s 装载顺序正确，优先级符合设计 \\
+    \texttt{keypad\_ctrl} & 行码变化、抖动、稳定按下、长按、释放和再次按下 & 扫描顺序正确，5 帧消抖，长按仅产生一次事件 \\
+    \texttt{layout\_loader} & 多次预览入口、不同关卡与 LFSR 状态 & 一局内输出稳定，编号、图案和方向与 ROM 表项对应 \\
+    \texttt{piece\_core} & 选择、四向移动、旋转、越界、碰撞、正确/错误确认 & 仅合法动作提交；事件、锁定颜色和完成/失败脉冲正确 \\
+    \texttt{score\_ctrl} & 动作脉冲、秒脉冲、同拍到达、重启、上下限 & 步数与得分按规则变化并正确饱和 \\
+    \texttt{buzzer\_ctrl} & 移动、锁定、过关、胜利、失败与重启事件 & 频率、时长、静音间隔和事件优先级符合规划 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+计划将关键仿真导出为 VCD，并使用断言或脚本核对状态码、BCD 数值、单周期事件和边界
+条件。布局 ROM 另使用软件几何模型逐项回放已知解路径，检查初始不重叠、移动合法性、
+目标帧一致性及 LFSR 选择覆盖。
+
+\subsection{集成、综合与时序检查}
+
+\begin{enumerate}
+  \item 完成顶层集成仿真，重点检查状态机、拼片事件、计分、显示和音效之间的握手关系；
+  \item 在 Quartus II 中完成 Analysis \& Synthesis 和 Fitter，检查锁存器、恒定输出、
+        多驱动及未连接端口等警告；
+  \item 检查逻辑单元、寄存器和引脚占用，若资源紧张则优先复用碰撞比较器和显示逻辑；
+  \item 对 50 MHz 主时钟添加时序约束，检查内部寄存器路径的建立/保持裕量；
+  \item 核对顶层端口与引脚分配，生成下载文件后再进入板级验证。
+\end{enumerate}
+
+\subsection{板级验收顺序}
+
+上板测试计划按照“由基础接口到完整流程”的顺序执行：
+
+\begin{enumerate}
+  \item 检查 SW7 关断、2 s 黄闪自检和待机显示；
+  \item 检查全部键位、单次事件、选中颜色和长按行为；
+  \item 检查边界拒绝、拼片碰撞拒绝及合法平移；
+  \item 检查四方向旋转、正确锁定、锁定后不可再选；
+  \item 依次完成三关，观察布局号、图案号、倒计时和关卡推进；
+  \item 检查计步、评分、移动/锁定/过关/胜利音效；
+  \item 检查错误确认、倒计时归零、失败显示和任意状态重新开始。
+\end{enumerate}
+
+\section{进度安排、风险与预期成果}
+
+\subsection{拟定进度安排}
+
+\begin{table}[H]
+  \centering
+  \caption{课程周期内的工作计划}
+  \begin{tabularx}{\textwidth}{C{1.8cm}L{4.0cm}Y}
+    \toprule
+    周次 & 阶段目标 & 主要工作 \\
+    \midrule
+    第3周 & 需求分析与总体方案 & 明确功能边界，完成模块划分、总体框图和接口规划 \\
+    第4周 & 基础输入输出 & 完成时基、复位、键盘、点阵和数码管扫描模块 \\
+    第5周 & 控制与布局 & 完成六状态控制、倒计时、LFSR 与布局 ROM \\
+    第6周 & 拼片核心 & 完成状态表示、移动/旋转、边界和多周期碰撞检查 \\
+    第7周 & 扩展与联调 & 完成计步评分、蜂鸣器、显示组合与模块联调 \\
+    第8周 & 仿真与优化 & 完成模块/集成仿真、布局脚本检查和资源优化 \\
+    第9周 & 综合与上板 & 完成时序检查、下载、板级调试和实际方案整理 \\
+    第10周 & 验收答辩 & 按验收清单演示功能并准备模块设计问答 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{主要风险与应对措施}
+
+\begin{table}[H]
+  \centering
+  \caption{设计风险及预案}
+  \small
+  \begin{tabularx}{\textwidth}{L{3.0cm}Y Y}
+    \toprule
+    风险 & 可能影响 & 拟采取的措施 \\
+    \midrule
+    器件逻辑资源有限 & 大规模组合碰撞判断或完整帧缓存可能无法适配 & 使用多周期比较器、实时行数据和逻辑复用，优先保证基本功能 \\
+    随机布局不可解 & 玩家无法完成关卡 & 只从离线验证通过的 ROM 表项中选择，不在线生成任意坐标 \\
+    按键抖动与长按 & 一次操作被识别为多次 & 完整帧消抖、按下/释放双阈值与单次事件锁定 \\
+    点阵/数码管极性错误 & 显示颠倒、鬼影或全亮/全灭 & 先做单行、单列、单段测试，再联调复杂图案 \\
+    串行检查响应延迟 & 快速连续按键可能在忙态到来 & 检查期间屏蔽新动作，完成后再接受下一次事件 \\
+    LFSR 为确定性伪随机 & 连续游戏可能出现重复布局 & 将重复视为允许现象，并通过更多可解表项提高多样性 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{预期成果}
+
+预期形成一套可综合、可下载的 VHDL 工程，以及与工程一致的总体框图、程序流程图、模块
+仿真用例、布局可解性检查脚本和板级验收清单。系统应能在 MAX II 实验板上完成从自检、
+待机、目标预览到三级拼图、胜负判定、评分和重新开始的完整闭环，并能够通过模块接口、
+状态转移、关键算法和测试证据说明其设计合理性。
+
+\section{参考资料}
+
+\begin{enumerate}
+  \item 《2026秋季学期数字电路与逻辑设计实验（下）实验题目》，题目4“简易拼图游戏的设计与实现”。
+  \item 《2026秋数字电路与逻辑设计实验（下）课程说明》。
+  \item 《MAXII数字实验板（LCM12864液晶版）使用说明》。
+  \item IEEE Std 1076，VHDL Hardware Description Language。
+\end{enumerate}
+
+\end{document}

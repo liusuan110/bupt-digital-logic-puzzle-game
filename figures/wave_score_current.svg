@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="762" viewBox="0 0 2100 762">
+<rect width="100%" height="100%" fill="white"/>
+<text x="45" y="58.599999999999994" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="36" fill="#26313d">有效操作、时间扣分与重新开始</text>
+<text x="45" y="103.55" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="23" fill="#56616d">步数和分数由两位 BCD 合并显示；全部取自实际结果文件。</text>
+<text x="305" y="172.1" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="26" fill="#26313d">同周期操作与秒脉冲累计扣 2 分</text>
+<polyline points="305.000,193.000 305.000,574.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="305.0" y="602.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">20</text>
+<polyline points="521.250,193.000 521.250,574.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="521.25" y="602.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">36</text>
+<polyline points="737.500,193.000 737.500,574.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="737.5" y="602.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">52</text>
+<polyline points="953.750,193.000 953.750,574.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="953.75" y="602.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">69</text>
+<polyline points="1170.000,193.000 1170.000,574.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1170.0" y="602.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">85</text>
+<polyline points="1386.250,193.000 1386.250,574.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1386.25" y="602.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">101</text>
+<polyline points="1602.500,193.000 1602.500,574.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1602.5" y="602.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">118</text>
+<polyline points="1818.750,193.000 1818.750,574.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="1818.75" y="602.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">134</text>
+<polyline points="2035.000,193.000 2035.000,574.000" fill="none" stroke="#e1e5e9" stroke-width="1"/>
+<text x="2035.0" y="602.0" text-anchor="middle" font-family="Consolas,sans-serif" font-size="20" fill="#56616d">150</text>
+<text x="287" y="232.55" text-anchor="end" font-family="Consolas,sans-serif" font-size="23" fill="#26313d">move_accepted_i</text>
+<polyline points="305.000,247.000 2035.000,247.000" fill="none" stroke="#edf0f3" stroke-width="1"/>
+<polyline points="305.000,233.000 637.692,233.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="637.692,233.000 637.692,202.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="637.692,202.000 770.769,202.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="770.769,202.000 770.769,233.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="770.769,233.000 1170.000,233.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1170.000,233.000 1170.000,202.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1170.000,202.000 1303.077,202.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1303.077,202.000 1303.077,233.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1303.077,233.000 1968.462,233.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1968.462,233.000 1968.462,202.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1968.462,202.000 2035.000,202.000" fill="none" stroke="#356795" stroke-width="3"/>
+<text x="287" y="297.55" text-anchor="end" font-family="Consolas,sans-serif" font-size="23" fill="#26313d">ce_1s_i</text>
+<polyline points="305.000,312.000 2035.000,312.000" fill="none" stroke="#edf0f3" stroke-width="1"/>
+<polyline points="305.000,298.000 903.846,298.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="903.846,298.000 903.846,267.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="903.846,267.000 1036.923,267.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1036.923,267.000 1036.923,298.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1036.923,298.000 1170.000,298.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1170.000,298.000 1170.000,267.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1170.000,267.000 1303.077,267.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1303.077,267.000 1303.077,298.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1303.077,298.000 1436.154,298.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1436.154,298.000 1436.154,267.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1436.154,267.000 1569.231,267.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1569.231,267.000 1569.231,298.000" fill="none" stroke="#356795" stroke-width="3"/>
+<polyline points="1569.231,298.000 2035.000,298.000" fill="none" stroke="#356795" stroke-width="3"/>
+<text x="287" y="362.55" text-anchor="end" font-family="Consolas,sans-serif" font-size="23" fill="#26313d">level_complete_i</text>
+<polyline points="305.000,377.000 2035.000,377.000" fill="none" stroke="#edf0f3" stroke-width="1"/>
+<polyline points="305.000,363.000 1436.154,363.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1436.154,363.000 1436.154,332.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1436.154,332.000 1569.231,332.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1569.231,332.000 1569.231,363.000" fill="none" stroke="#527956" stroke-width="3"/>
+<polyline points="1569.231,363.000 2035.000,363.000" fill="none" stroke="#527956" stroke-width="3"/>
+<text x="287" y="427.55" text-anchor="end" font-family="Consolas,sans-serif" font-size="23" fill="#26313d">restart_i</text>
+<polyline points="305.000,442.000 2035.000,442.000" fill="none" stroke="#edf0f3" stroke-width="1"/>
+<polyline points="305.000,428.000 1702.308,428.000" fill="none" stroke="#a9564a" stroke-width="3"/>
+<polyline points="1702.308,428.000 1702.308,397.000" fill="none" stroke="#a9564a" stroke-width="3"/>
+<polyline points="1702.308,397.000 1835.385,397.000" fill="none" stroke="#a9564a" stroke-width="3"/>
+<polyline points="1835.385,397.000 1835.385,428.000" fill="none" stroke="#a9564a" stroke-width="3"/>
+<polyline points="1835.385,428.000 2035.000,428.000" fill="none" stroke="#a9564a" stroke-width="3"/>
+<text x="287" y="492.55" text-anchor="end" font-family="Consolas,sans-serif" font-size="23" fill="#26313d">steps / count</text>
+<polyline points="305.000,507.000 2035.000,507.000" fill="none" stroke="#edf0f3" stroke-width="1"/>
+<polygon points="305.000,465.000 311.000,477.000 305.000,489.000 698.231,489.000 704.231,477.000 698.231,465.000" fill="#f5f7f9" stroke="#527956" stroke-width="2"/>
+<text x="504.61538461538464" y="486.7" text-anchor="middle" font-family="Consolas,sans-serif" font-size="22" fill="#26313d">0</text>
+<polygon points="704.231,465.000 710.231,477.000 704.231,489.000 1230.538,489.000 1236.538,477.000 1230.538,465.000" fill="#f5f7f9" stroke="#527956" stroke-width="2"/>
+<text x="970.3846153846154" y="486.7" text-anchor="middle" font-family="Consolas,sans-serif" font-size="22" fill="#26313d">1</text>
+<polygon points="1236.538,465.000 1242.538,477.000 1236.538,489.000 1762.846,489.000 1768.846,477.000 1762.846,465.000" fill="#f5f7f9" stroke="#527956" stroke-width="2"/>
+<text x="1502.6923076923076" y="486.7" text-anchor="middle" font-family="Consolas,sans-serif" font-size="22" fill="#26313d">2</text>
+<polygon points="1768.846,465.000 1774.846,477.000 1768.846,489.000 2029.000,489.000 2035.000,477.000 2029.000,465.000" fill="#f5f7f9" stroke="#527956" stroke-width="2"/>
+<text x="1901.923076923077" y="486.7" text-anchor="middle" font-family="Consolas,sans-serif" font-size="22" fill="#26313d">0</text>
+<text x="287" y="557.55" text-anchor="end" font-family="Consolas,sans-serif" font-size="23" fill="#26313d">score / points</text>
+<polyline points="305.000,572.000 2035.000,572.000" fill="none" stroke="#edf0f3" stroke-width="1"/>
+<polygon points="305.000,530.000 311.000,542.000 305.000,554.000 698.231,554.000 704.231,542.000 698.231,530.000" fill="#f5f7f9" stroke="#527956" stroke-width="2"/>
+<text x="504.61538461538464" y="551.7" text-anchor="middle" font-family="Consolas,sans-serif" font-size="22" fill="#26313d">99</text>
+<polygon points="704.231,530.000 710.231,542.000 704.231,554.000 964.385,554.000 970.385,542.000 964.385,530.000" fill="#f5f7f9" stroke="#527956" stroke-width="2"/>
+<text x="837.3076923076924" y="551.7" text-anchor="middle" font-family="Consolas,sans-serif" font-size="22" fill="#26313d">98</text>
+<polygon points="970.385,530.000 976.385,542.000 970.385,554.000 1230.538,554.000 1236.538,542.000 1230.538,530.000" fill="#f5f7f9" stroke="#527956" stroke-width="2"/>
+<text x="1103.4615384615386" y="551.7" text-anchor="middle" font-family="Consolas,sans-serif" font-size="22" fill="#26313d">97</text>
+<polygon points="1236.538,530.000 1242.538,542.000 1236.538,554.000 1762.846,554.000 1768.846,542.000 1762.846,530.000" fill="#f5f7f9" stroke="#527956" stroke-width="2"/>
+<text x="1502.6923076923076" y="551.7" text-anchor="middle" font-family="Consolas,sans-serif" font-size="22" fill="#26313d">95</text>
+<polygon points="1768.846,530.000 1774.846,542.000 1768.846,554.000 2029.000,554.000 2035.000,542.000 2029.000,530.000" fill="#f5f7f9" stroke="#527956" stroke-width="2"/>
+<text x="1901.923076923077" y="551.7" text-anchor="middle" font-family="Consolas,sans-serif" font-size="22" fill="#26313d">99</text>
+<text x="2035" y="629.85" text-anchor="end" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#56616d">实际仿真时间 / ns</text>
+<text x="305" y="629.85" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#56616d">稳定值：60 ns=98；80 ns=97；100 ns=95；140 ns 恢复 00 步/99 分。</text>
+<text x="45" y="711.7" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="22" fill="#56616d">数据来源：simulation/results/score_ctrl.vcd；关卡完成周期抑制计时扣分。</text>
+<text x="45" y="742.85" text-anchor="start" font-family="Microsoft YaHei,sans-serif" font-size="21" fill="#56616d">依据 2026-10-12 Quartus 功能仿真原始 VCD 重绘；不是 Quartus 原始界面截图。总线仅标注可辨认的稳定区间。</text>
+</svg>

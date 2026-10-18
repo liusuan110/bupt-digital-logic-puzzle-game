@@ -1,0 +1,3 @@
+# Preserve the exact bytes covered by the hardware, simulation and PDF manifests.
+# This also makes Windows and macOS checkouts produce the same SHA-256 values.
+* -text whitespace=cr-at-eol

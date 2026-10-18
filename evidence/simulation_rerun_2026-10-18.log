@@ -1,0 +1,72 @@
+**********************
+PowerShell transcript start
+Start time: 20261018234549
+Username: LAPTOP-U7O7T8EU\lenovo
+RunAs User: LAPTOP-U7O7T8EU\lenovo
+Configuration Name: 
+Machine: LAPTOP-U7O7T8EU (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Users\lenovo\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.dll -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+& .\tmp\run_verification_2026-10-18.ps1
+Process ID: 25764
+PSVersion: 7.6.5
+PSEdition: Core
+GitCommitId: 7.6.5
+OS: Microsoft Windows 10.0.26200
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Started sim_multisolution_level1 with 56 cases (PID 27844).
+
+Started sim_multisolution_level2 with 50 cases (PID 30836).
+
+Started sim_multisolution_level3_rectangle with 195 cases (PID 29780).
+
+Started sim_multisolution_level3_cross with 148 cases (PID 10492).
+Completed sim_multisolution_level1.
+Completed sim_multisolution_level2.
+Completed sim_multisolution_level3_rectangle.
+Completed sim_multisolution_level3_cross.
+
+
+
+
+
+tick_gen simulation passed and waveform archived in results/tick_gen.vcd.
+
+
+
+
+
+
+
+
+
+
+
+
+All functional simulations verified.
+**********************
+PowerShell transcript end
+End time: 20261018235233
+**********************

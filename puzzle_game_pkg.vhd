@@ -14,8 +14,9 @@ package puzzle_game_pkg is
     constant C_KEY_NONE    : std_logic_vector(3 downto 0) := x"F";
     constant C_KEY_START   : std_logic_vector(3 downto 0) := x"7";
     constant C_KEY_SELECT  : std_logic_vector(3 downto 0) := x"5";
-    constant C_KEY_UP      : std_logic_vector(3 downto 0) := x"8";
-    constant C_KEY_DOWN    : std_logic_vector(3 downto 0) := x"2";
+    -- Reverse the two vertical controls to match the tested board key labels.
+    constant C_KEY_UP      : std_logic_vector(3 downto 0) := x"2";
+    constant C_KEY_DOWN    : std_logic_vector(3 downto 0) := x"8";
     constant C_KEY_LEFT    : std_logic_vector(3 downto 0) := x"4";
     constant C_KEY_RIGHT   : std_logic_vector(3 downto 0) := x"6";
     constant C_KEY_CONFIRM : std_logic_vector(3 downto 0) := x"9";

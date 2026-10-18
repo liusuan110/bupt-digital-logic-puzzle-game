@@ -1,0 +1,66 @@
+{
+  "simulator": "Quartus II functional simulator",
+  "result": "PASS",
+  "clockHz": 50000000,
+  "cases": 136,
+  "checkedOutputValues": 726570,
+  "scope": "Actual game_ctrl plus actual score_ctrl with G_CLK_HZ=100; actual top display process, segment instance and SW7 gates extracted verbatim plus actual seg_driver. Not a whole-top keypad-to-WIN integration simulation.",
+  "acceleration": "50 MHz simulated input clock, 100 input clocks per logical second in timer DUT; production G_CLK_HZ remains 50000000. Duration assertions count clocks and do not claim a five-second real-time simulation.",
+  "sourceContracts": {
+    "puzzle_game_pkg.vhd": "A2F4C1B468CAB2F67783019C884CABB0C7933CC57781981E174C369A42CF65AB",
+    "puzzle_game_top.vhd": "5BB278C0EE6EDC77CD9A0E061A73C547DB55F07D2F65C6CBEE0F5B6E760FA09C",
+    "game_ctrl.vhd": "B8E63FEA74DB454F00BEE5245D9BE3E0FE75E64A436F4900EA02F90B12E83A7B",
+    "score_ctrl.vhd": "60BE85A07533BCDEA37E5CA393251AA3D074ABF63C7D4B439E572413492DA145",
+    "seg_driver.vhd": "F907F9ECBA1CF79A5E24C8E0F6125A7004BC5098E6BCDDF904C2B1BEA21FE7FA"
+  },
+  "groups": [
+    {
+      "id": "timer",
+      "cases": 112,
+      "checkedValues": 725418,
+      "waveform": "preview_display_timer.vcd",
+      "waveformSha256": "5FCD7FE933DB0C9CE04EE52B27EEB25BF5125A5B66C2D2DD2354B944461DF3C1",
+      "simulatedNs": 1813560,
+      "exactPreviewIntervals": 114,
+      "exactTimeoutIntervals": [
+        {
+          "kind": "play-timeout",
+          "level": 1,
+          "entryCycle": 70604,
+          "endCycle": 73604,
+          "cycles": 3000,
+          "logicalSeconds": 30
+        },
+        {
+          "kind": "play-timeout",
+          "level": 2,
+          "entryCycle": 74647,
+          "endCycle": 78647,
+          "cycles": 4000,
+          "logicalSeconds": 40
+        },
+        {
+          "kind": "play-timeout",
+          "level": 3,
+          "entryCycle": 80228,
+          "endCycle": 85228,
+          "cycles": 5000,
+          "logicalSeconds": 50
+        }
+      ],
+      "generatedWrapperSha256": "CB2797E1CA4E9C6DD1AB31799B4A96F68C436C0F5DA771845B70AD3A10A65262"
+    },
+    {
+      "id": "display",
+      "cases": 24,
+      "checkedValues": 1152,
+      "waveform": "preview_display_display.vcd",
+      "waveformSha256": "06898602F9BDD85C67977AD9698A240F16C5B8B42DA7466C1D13C3EBBB36F01D",
+      "simulatedNs": 9670,
+      "exactPreviewIntervals": 0,
+      "exactTimeoutIntervals": [],
+      "generatedWrapperSha256": "4C3FCE29314DD262A58BDEE8AD18A0405270CD6229F12D2F64B19D85F69526D9",
+      "extractedCodeSha256": "BA02EB7245DBDC53A1E9127F9F487054BBE1A3EA4D53F681B956E0697429D5ED"
+    }
+  ]
+}

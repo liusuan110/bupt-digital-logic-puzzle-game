@@ -1,0 +1,95 @@
+{
+  "simulator": "Quartus II functional simulator",
+  "result": "PASS",
+  "clockHz": 50000000,
+  "cases": 449,
+  "fullSolutionCases": 432,
+  "labeledSolutionCounts": [
+    {
+      "id": "level1",
+      "labeledSolutions": 24
+    },
+    {
+      "id": "level2",
+      "labeledSolutions": 24
+    },
+    {
+      "id": "level3_rectangle",
+      "labeledSolutions": 96
+    },
+    {
+      "id": "level3_cross",
+      "labeledSolutions": 72
+    }
+  ],
+  "lockOrdersInHardware": "ascending and descending for every labeled exact cover",
+  "offlineOrderChecks": [
+    {
+      "id": "level1",
+      "labeledSolutions": 24,
+      "lockOrders": 6,
+      "prefixChecks": 432
+    },
+    {
+      "id": "level2",
+      "labeledSolutions": 24,
+      "lockOrders": 24,
+      "prefixChecks": 2304
+    },
+    {
+      "id": "level3_rectangle",
+      "labeledSolutions": 96,
+      "lockOrders": 24,
+      "prefixChecks": 9216
+    },
+    {
+      "id": "level3_cross",
+      "labeledSolutions": 72,
+      "lockOrders": 24,
+      "prefixChecks": 6912
+    }
+  ],
+  "checkedOutputValues": 75112,
+  "checkedPulseWindows": 3856,
+  "simulatedNs": 2400800,
+  "confirmationLatencyNsFromSampledKey": {
+    "lock_accepted_o": {
+      "minimum": 200,
+      "maximum": 680
+    },
+    "wrong_confirm_o": {
+      "minimum": 200,
+      "maximum": 680
+    }
+  },
+  "eventPulseWidthNs": 20,
+  "resultWaveforms": [
+    {
+      "file": "multisolution_level1.vcd",
+      "sha256": "80E30433195994E920B8B79B5E42F756E18CDFCC97B594CEFEADA7532F5C6F7D"
+    },
+    {
+      "file": "multisolution_level2.vcd",
+      "sha256": "A6189EE2982135F98DD864862C29E2764997CE5385AD28E6711BB9E1E24321FE"
+    },
+    {
+      "file": "multisolution_level3_rectangle.vcd",
+      "sha256": "AE9750A156F79A4870C89034ACEC145BFBCD77C4B37FD8089BE8B697B10DCFE9"
+    },
+    {
+      "file": "multisolution_level3_cross.vcd",
+      "sha256": "A3B97B4F10D72978B52FB9826388726C1826972F4100B538EF444ADE69181EE4"
+    }
+  ],
+  "assertions": [
+    "all exact covers accepted",
+    "locked pixels yellow on all eight rows",
+    "SELECT skips locked pieces",
+    "incompatible prefixes rejected",
+    "invalid/outside/unextendable submissions rejected",
+    "no-selection confirmation ignored",
+    "busy confirmation ignores keys",
+    "reset and state exit cancel pending checks",
+    "legal movement and completion preserved"
+  ]
+}

@@ -1,0 +1,379 @@
+$comment
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions
+and other software and tools, and its AMPP partner logic
+functions, and any output files from any of the foregoing
+(including device programming or simulation files), and any
+associated documentation or information are expressly subject
+to the terms and conditions of the Altera Program License
+Subscription Agreement, Altera MegaCore Function License
+Agreement, or other applicable license agreement, including,
+without limitation, that your use is for the sole purpose of
+programming logic devices manufactured by Altera and sold by
+Altera or its authorized distributors.  Please refer to the
+applicable agreement for further details.
+$end
+
+$date
+  10/18/2026 23:46:12
+$end
+$version
+ QUARTUS_VCD_EXPORT 1.0
+$end
+$timescale
+  1 ps
+$end
+$scope module layout_loader $end
+$var reg 1 ! layout_o[0] $end
+$var reg 1 " layout_o[1] $end
+$var reg 1 # layout_o[2] $end
+$var reg 1 $ layout_o[3] $end
+$var reg 1 % layout_o[4] $end
+$var reg 1 & layout_o[5] $end
+$var reg 1 ' layout_o[6] $end
+$var reg 1 ( layout_o[7] $end
+$var reg 1 ) layout_o[8] $end
+$var reg 1 * layout_o[9] $end
+$var reg 1 + layout_o[10] $end
+$var reg 1 , layout_o[11] $end
+$var reg 1 - layout_o[12] $end
+$var reg 1 . layout_o[13] $end
+$var reg 1 / layout_o[14] $end
+$var reg 1 0 layout_o[15] $end
+$var reg 1 1 layout_o[16] $end
+$var reg 1 2 layout_o[17] $end
+$var reg 1 3 layout_o[18] $end
+$var reg 1 4 layout_o[19] $end
+$var reg 1 5 layout_o[20] $end
+$var reg 1 6 layout_o[21] $end
+$var reg 1 7 layout_o[22] $end
+$var reg 1 8 layout_o[23] $end
+$var reg 1 9 orientation_o[0] $end
+$var reg 1 : orientation_o[1] $end
+$var reg 1 ; orientation_o[2] $end
+$var reg 1 < orientation_o[3] $end
+$var reg 1 = orientation_o[4] $end
+$var reg 1 > orientation_o[5] $end
+$var reg 1 ? orientation_o[6] $end
+$var reg 1 @ orientation_o[7] $end
+$var reg 1 A pattern_o $end
+$var reg 1 B layout_digit_o[0] $end
+$var reg 1 C layout_digit_o[1] $end
+$var reg 1 D layout_digit_o[2] $end
+$var reg 1 E layout_digit_o[3] $end
+$var reg 1 F pattern_digit_o[0] $end
+$var reg 1 G pattern_digit_o[1] $end
+$var reg 1 H pattern_digit_o[2] $end
+$var reg 1 I pattern_digit_o[3] $end
+$upscope $end
+$var reg 1 J \|layout_loader|clk_i  $end
+$var reg 1 K \|layout_loader|reset_n_i  $end
+$var reg 3 L \|layout_loader|state_i [2:0] $end
+$var reg 2 M \|layout_loader|level_i [1:0] $end
+$enddefinitions $end
+#0
+$dumpvars
+0!
+0"
+0#
+0$
+0%
+0&
+0'
+1(
+1)
+0*
+0+
+1,
+1-
+0.
+0/
+00
+11
+02
+03
+04
+15
+16
+07
+08
+09
+0:
+0;
+0<
+1=
+0>
+1?
+1@
+0A
+1B
+0C
+0D
+0E
+1F
+0G
+0H
+0I
+0J
+0K
+b1 L
+b1 M
+$end
+#10000
+1J
+#20000
+0J
+1K
+#30000
+1J
+#40000
+0J
+#50000
+1J
+#60000
+0J
+#65000
+b10 L
+#70000
+0(
+1+
+0,
+1/
+01
+12
+05
+17
+1;
+1<
+0=
+1>
+0@
+0B
+1E
+1J
+#80000
+0J
+#85000
+b1 L
+#90000
+1J
+#100000
+0J
+#110000
+1J
+#120000
+0J
+#130000
+1J
+#140000
+0J
+#145000
+b10 L
+#150000
+1(
+0+
+0-
+1.
+0/
+10
+11
+02
+13
+14
+06
+07
+0;
+0<
+1=
+1C
+0E
+1J
+#160000
+0J
+#165000
+b1 L
+#170000
+1J
+#180000
+0J
+#190000
+1J
+#200000
+0J
+#205000
+1#
+1%
+1&
+1,
+1-
+0.
+01
+12
+03
+19
+1:
+1;
+1<
+0=
+0>
+0?
+1@
+b10 M
+#210000
+1J
+#220000
+0J
+#225000
+b10 L
+#230000
+1$
+0&
+0)
+1*
+1+
+0,
+0-
+11
+02
+13
+16
+0:
+0;
+0<
+1B
+0C
+1D
+1J
+#240000
+0J
+#245000
+b1 L
+#250000
+1J
+#260000
+0J
+#270000
+1J
+#280000
+0J
+#285000
+1!
+0$
+0%
+1'
+1/
+00
+12
+04
+1:
+1;
+1<
+1=
+1>
+0@
+0D
+b11 M
+#290000
+1J
+#300000
+0J
+#305000
+b10 L
+#310000
+0!
+1"
+1&
+0'
+0(
+1)
+0*
+1.
+0/
+01
+03
+18
+0;
+0=
+1A
+0F
+1G
+1J
+#320000
+0J
+#325000
+b1 L
+#330000
+1J
+#340000
+0J
+#350000
+1J
+#360000
+0J
+#370000
+1J
+#380000
+0J
+#390000
+1J
+#400000
+0J
+#405000
+b10 L
+#410000
+1!
+0"
+1$
+0)
+1-
+06
+1;
+1=
+0>
+1@
+0B
+1D
+1J
+#420000
+0J
+#425000
+b1 L
+#430000
+1J
+#440000
+0J
+#445000
+b10 L
+#450000
+0!
+1%
+0&
+1'
+0+
+1,
+0-
+0.
+11
+13
+08
+09
+0;
+1>
+0@
+0A
+1C
+0D
+1F
+0G
+1J
+#460000
+0J
+#465000
+b1 L
+#470000
+1J
+#480000
+0J
+#490000
+1J
+#500000

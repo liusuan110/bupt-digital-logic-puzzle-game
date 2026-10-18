@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "document": "题目4实际设计方案",
+  "releasedAt": "2026-10-19T00:24:46+08:00",
+  "hardwareBuild": "2026-10-12T14:25:18+08:00",
+  "simulationRerunBatch": "2026-10-18",
+  "documentDate": "2026-10-19",
+  "pdf": {
+    "path": "output/pdf/题目4实际设计方案.pdf",
+    "pages": 20,
+    "bytes": 3746882,
+    "sha256": "55E1960C98F8BA2DC8E81042CD9FAB0277F25677E94AD79CBCA5BFD721BA8737"
+  },
+  "pofSha256": "AC82935AFC1C3D957AE3EA0A15F98C064D2A016B12A7FC8BDFAA82DE73933B01",
+  "all14HardwareInputsStillMatchFinalBuild": true,
+  "checks": {
+    "latexCompiled": true,
+    "noOverfullBoxes": true,
+    "requiredValuesPresent": true,
+    "noStaleValuesFound": true,
+    "allPagesVisuallyReviewed": true,
+    "fiveRawWavePanelsAnnotated": true,
+    "diagramsBlackAndWhite": true
+  },
+  "artifactSha256": {
+    "deliverables/latex/actual_design_scheme.tex": "40EB63C843C07C40BE6FE27685EB3797EB425D3BA2F3B8392469C11B2A55CEFB",
+    "deliverables/latex/quartus_wave_figures_final.tex": "0A00F8775C6FECF4FF02A015FE0F0A7523DE4F196E7ABDB45B8F6EE04372ADCC",
+    "evidence/simulation_rerun_2026-10-18.json": "5968067CBD7D37C6AA53FB2E36E0D7D93EDC7A80FD220E9DACE9C0D0EC020870",
+    "figures/system_architecture_current.png": "C7DBC40B7B6F96DCC0DBF32D8F83ED090624C66A0969576CF28B9A8DDC0E759A",
+    "figures/system_architecture_current.svg": "DB9C25C63FE2A297E61794F17CDEDC660329DE1B72C7216069365C89CFF4B176",
+    "figures/system_architecture_current.drawio": "4D0B56E995D6C39FB367362CB1F69F1498DB267B4E67F95D5174C7C5266422F7",
+    "figures/state_machine_current.png": "F8FC5CF1AF0B07702214CB9413B7A2883A8C2E6B709D59B2AC979368AF7D2475",
+    "figures/state_machine_current.svg": "37083E44172543DFA31ADC773702FC97A721AACE893A83E5F04B27F9EAC2D974",
+    "figures/state_machine_current.drawio": "B3056983C4BF2FA50D523A696B8158FF0D81A36FA737D1A6E20D3B34A9EE2A1A",
+    "figures/puzzle_game_program_flowchart.png": "51EA849AF14B95481BB10FD7144AB0AF46A3CFF13E7C075666E1394D6B843E87",
+    "figures/puzzle_game_program_flowchart.svg": "03D3F8F6B8EED7F26E8B0448933305E95550E91418E72AE3CD52A1F1BC55E203",
+    "figures/puzzle_game_program_flowchart.drawio": "5EC5F5A9D7D3B49A4E3C9F9B6BBF37C66D019EDFBE65B530D8803C7AC203F340",
+    "figures/piece_operation_flowchart.png": "03A97F05E643B1C7488804312A8D15BBADEA1829443E2E9F21D2F3C8827ADC9E",
+    "figures/piece_operation_flowchart.svg": "CBA5C937868E2769735752E77EB2DD32557F860BB3E74F8C699CF76424DEB8D0",
+    "figures/piece_operation_flowchart.drawio": "69043BE254E44B944848FFA4B86CE1269B223EA7C44D9308E7BB0C77E22ACE3C",
+    "figures/quartus_2026-10-18/game.png": "0378F418AFDC10D455080E0CB0CD69031EC696E403B89B6C016A623D118540AB",
+    "figures/quartus_2026-10-18/score.png": "D50F684315D84BF7D46429EF1EF399A958D9E86825D5594D5621D23D68759F35",
+    "figures/quartus_2026-10-18/piece.png": "F0CB652BBB64E9CE67ABB1599A6E34491EE74754CFCFF48C7AABE21972C01BBD",
+    "figures/quartus_2026-10-18/multisolution.png": "04536E43017134822F7B49BEDC9BDECD09F1AAB9292C0448FAA14B2D49BADA04",
+    "figures/quartus_2026-10-18/preview.png": "0A5C5F7A4355D877DFF04B387132677B653F71959E98BC3DE6EE044B4B2125E2",
+    "figures/quartus_2026-10-18/waveform_sources.json": "6A2897CD6F4AA817650D2FE1CF77417B82BAFA8E226F96D83915D55EA315A0AA"
+  },
+  "status": "ready_for_submission",
+  "externalSubmissionPerformed": false
+}

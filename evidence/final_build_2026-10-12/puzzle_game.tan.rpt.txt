@@ -1,0 +1,961 @@
+Classic Timing Analyzer report for puzzle_game
+Mon Oct 12 14:25:18 2026
+Quartus II 64-Bit Version 9.1 Build 222 10/21/2009 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Parallel Compilation
+  6. Clock Setup: 'clk_i'
+  7. Clock Hold: 'clk_i'
+  8. tsu
+  9. tco
+ 10. tpd
+ 11. th
+ 12. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2009 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                                                                                       ;
++------------------------------+----------+----------------------------------+----------------------------------+------------------------------------------------+---------------------------------------+------------+----------+--------------+
+; Type                         ; Slack    ; Required Time                    ; Actual Time                      ; From                                           ; To                                    ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+----------+----------------------------------+----------------------------------+------------------------------------------------+---------------------------------------+------------+----------+--------------+
+; Worst-case tsu               ; N/A      ; None                             ; 2.713 ns                         ; kb_row_i[1]                                    ; keypad_ctrl:u_keypad|row_meta[1]      ; --         ; clk_i    ; 0            ;
+; Worst-case tco               ; N/A      ; None                             ; 41.208 ns                        ; matrix_driver:u_matrix|row_index[0]            ; matrix_col_g_o[4]                     ; clk_i      ; --       ; 0            ;
+; Worst-case tpd               ; N/A      ; None                             ; 16.886 ns                        ; sw7_i                                          ; matrix_col_g_o[5]                     ; --         ; --       ; 0            ;
+; Worst-case th                ; N/A      ; None                             ; -1.630 ns                        ; kb_row_i[2]                                    ; keypad_ctrl:u_keypad|row_meta[2]      ; --         ; clk_i    ; 0            ;
+; Clock Setup: 'clk_i'         ; 0.752 ns ; 50.00 MHz ( period = 20.000 ns ) ; 51.95 MHz ( period = 19.248 ns ) ; piece_core:u_piece_core|compare_board_x_reg[0] ; piece_core:u_piece_core|collision_reg ; clk_i      ; clk_i    ; 0            ;
+; Clock Hold: 'clk_i'          ; 1.382 ns ; 50.00 MHz ( period = 20.000 ns ) ; N/A                              ; reset_meta                                     ; reset_n_sync                          ; clk_i      ; clk_i    ; 0            ;
+; Total number of failed paths ;          ;                                  ;                                  ;                                                ;                                       ;            ;          ; 0            ;
++------------------------------+----------+----------------------------------+----------------------------------+------------------------------------------------+---------------------------------------+------------+----------+--------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                                                                               ;
++------------------------------------------------------------------------------------------------------+--------------------+------+-------+-------------+
+; Option                                                                                               ; Setting            ; From ; To    ; Entity Name ;
++------------------------------------------------------------------------------------------------------+--------------------+------+-------+-------------+
+; Device Name                                                                                          ; EPM1270T144C5      ;      ;       ;             ;
+; Timing Models                                                                                        ; Final              ;      ;       ;             ;
+; Default hold multicycle                                                                              ; Same as Multicycle ;      ;       ;             ;
+; Cut paths between unrelated clock domains                                                            ; On                 ;      ;       ;             ;
+; Cut off read during write signal paths                                                               ; On                 ;      ;       ;             ;
+; Cut off feedback from I/O pins                                                                       ; On                 ;      ;       ;             ;
+; Report Combined Fast/Slow Timing                                                                     ; Off                ;      ;       ;             ;
+; Ignore Clock Settings                                                                                ; Off                ;      ;       ;             ;
+; Analyze latches as synchronous elements                                                              ; On                 ;      ;       ;             ;
+; Enable Recovery/Removal analysis                                                                     ; Off                ;      ;       ;             ;
+; Enable Clock Latency                                                                                 ; Off                ;      ;       ;             ;
+; Use TimeQuest Timing Analyzer                                                                        ; Off                ;      ;       ;             ;
+; Number of source nodes to report per destination node                                                ; 10                 ;      ;       ;             ;
+; Number of destination nodes to report                                                                ; 10                 ;      ;       ;             ;
+; Number of paths to report                                                                            ; 200                ;      ;       ;             ;
+; Report Minimum Timing Checks                                                                         ; Off                ;      ;       ;             ;
+; Use Fast Timing Models                                                                               ; Off                ;      ;       ;             ;
+; Report IO Paths Separately                                                                           ; Off                ;      ;       ;             ;
+; Perform Multicorner Analysis                                                                         ; Off                ;      ;       ;             ;
+; Reports the worst-case path for each clock domain and analysis                                       ; Off                ;      ;       ;             ;
+; Reports worst-case timing paths for each clock domain and analysis                                   ; On                 ;      ;       ;             ;
+; Specifies the maximum number of worst-case timing paths to report for each clock domain and analysis ; 100                ;      ;       ;             ;
+; Removes common clock path pessimism (CCPP) during slack computation                                  ; Off                ;      ;       ;             ;
+; Output I/O Timing Endpoint                                                                           ; Near End           ;      ;       ;             ;
+; Clock Settings                                                                                       ; clk_i_clock        ;      ; clk_i ;             ;
++------------------------------------------------------------------------------------------------------+--------------------+------+-------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                                                                             ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Early Latency ; Late Latency ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ; Phase offset ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+; clk_i           ; clk_i_clock        ; User Pin ; 50.0 MHz         ; 0.000 ns      ; 0.000 ns     ; --       ; N/A                   ; N/A                 ; N/A    ;              ;
++-----------------+--------------------+----------+------------------+---------------+--------------+----------+-----------------------+---------------------+--------+--------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 1           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     1 processor            ; 100.0%      ;
+;     2-16 processors        ;   0.0%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'clk_i'                                                                                                                                                                                                                                                                                    ;
++-----------------------------------------+-----------------------------------------------------+------------------------------------------------+--------------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack                                   ; Actual fmax (period)                                ; From                                           ; To                                         ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-----------------------------------------+-----------------------------------------------------+------------------------------------------------+--------------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; 0.752 ns                                ; 51.95 MHz ( period = 19.248 ns )                    ; piece_core:u_piece_core|compare_board_x_reg[0] ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 18.539 ns               ;
+; 0.918 ns                                ; 52.41 MHz ( period = 19.082 ns )                    ; piece_core:u_piece_core|compare_board_x_reg[0] ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 18.373 ns               ;
+; 1.658 ns                                ; 54.52 MHz ( period = 18.342 ns )                    ; game_ctrl:u_game_ctrl|level_reg[1]             ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 17.633 ns               ;
+; 1.824 ns                                ; 55.02 MHz ( period = 18.176 ns )                    ; game_ctrl:u_game_ctrl|level_reg[1]             ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 17.467 ns               ;
+; 1.881 ns                                ; 55.19 MHz ( period = 18.119 ns )                    ; piece_core:u_piece_core|compare_other_reg[0]   ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 17.410 ns               ;
+; 2.047 ns                                ; 55.70 MHz ( period = 17.953 ns )                    ; piece_core:u_piece_core|compare_other_reg[0]   ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 17.244 ns               ;
+; 2.158 ns                                ; 56.05 MHz ( period = 17.842 ns )                    ; piece_core:u_piece_core|compare_other_x_reg[0] ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 17.133 ns               ;
+; 2.324 ns                                ; 56.57 MHz ( period = 17.676 ns )                    ; piece_core:u_piece_core|compare_other_x_reg[0] ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.967 ns               ;
+; 2.379 ns                                ; 56.75 MHz ( period = 17.621 ns )                    ; piece_core:u_piece_core|compare_other_x_reg[1] ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.912 ns               ;
+; 2.400 ns                                ; 56.82 MHz ( period = 17.600 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.891 ns               ;
+; 2.545 ns                                ; 57.29 MHz ( period = 17.455 ns )                    ; piece_core:u_piece_core|compare_other_x_reg[1] ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.746 ns               ;
+; 2.566 ns                                ; 57.36 MHz ( period = 17.434 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.725 ns               ;
+; 2.934 ns                                ; 58.60 MHz ( period = 17.066 ns )                    ; piece_core:u_piece_core|compare_other_reg[1]   ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.357 ns               ;
+; 2.958 ns                                ; 58.68 MHz ( period = 17.042 ns )                    ; piece_core:u_piece_core|selected_reg[0]        ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.333 ns               ;
+; 2.983 ns                                ; 58.76 MHz ( period = 17.017 ns )                    ; piece_core:u_piece_core|compare_board_x_reg[1] ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.308 ns               ;
+; 3.036 ns                                ; 58.95 MHz ( period = 16.964 ns )                    ; piece_core:u_piece_core|selected_reg[0]        ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.255 ns               ;
+; 3.049 ns                                ; 58.99 MHz ( period = 16.951 ns )                    ; piece_core:u_piece_core|selected_reg[0]        ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.242 ns               ;
+; 3.049 ns                                ; 58.99 MHz ( period = 16.951 ns )                    ; piece_core:u_piece_core|selected_reg[0]        ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.242 ns               ;
+; 3.049 ns                                ; 58.99 MHz ( period = 16.951 ns )                    ; piece_core:u_piece_core|selected_reg[0]        ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.242 ns               ;
+; 3.081 ns                                ; 59.11 MHz ( period = 16.919 ns )                    ; piece_core:u_piece_core|p3_o[0]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.210 ns               ;
+; 3.098 ns                                ; 59.16 MHz ( period = 16.902 ns )                    ; piece_core:u_piece_core|p2_x[1]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.193 ns               ;
+; 3.100 ns                                ; 59.17 MHz ( period = 16.900 ns )                    ; piece_core:u_piece_core|compare_other_reg[1]   ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.191 ns               ;
+; 3.149 ns                                ; 59.34 MHz ( period = 16.851 ns )                    ; piece_core:u_piece_core|compare_board_x_reg[1] ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.142 ns               ;
+; 3.159 ns                                ; 59.38 MHz ( period = 16.841 ns )                    ; piece_core:u_piece_core|p3_o[0]                ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.132 ns               ;
+; 3.172 ns                                ; 59.42 MHz ( period = 16.828 ns )                    ; piece_core:u_piece_core|p3_o[0]                ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.119 ns               ;
+; 3.172 ns                                ; 59.42 MHz ( period = 16.828 ns )                    ; piece_core:u_piece_core|p3_o[0]                ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.119 ns               ;
+; 3.172 ns                                ; 59.42 MHz ( period = 16.828 ns )                    ; piece_core:u_piece_core|p3_o[0]                ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.119 ns               ;
+; 3.176 ns                                ; 59.44 MHz ( period = 16.824 ns )                    ; piece_core:u_piece_core|p2_x[1]                ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.115 ns               ;
+; 3.189 ns                                ; 59.48 MHz ( period = 16.811 ns )                    ; piece_core:u_piece_core|p2_x[1]                ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.102 ns               ;
+; 3.189 ns                                ; 59.48 MHz ( period = 16.811 ns )                    ; piece_core:u_piece_core|p2_x[1]                ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.102 ns               ;
+; 3.189 ns                                ; 59.48 MHz ( period = 16.811 ns )                    ; piece_core:u_piece_core|p2_x[1]                ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.102 ns               ;
+; 3.210 ns                                ; 59.56 MHz ( period = 16.790 ns )                    ; piece_core:u_piece_core|selected_reg[0]        ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.081 ns               ;
+; 3.228 ns                                ; 59.62 MHz ( period = 16.772 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|effect_reg.E_LEVEL    ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.063 ns               ;
+; 3.228 ns                                ; 59.62 MHz ( period = 16.772 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|effect_reg.E_LOCK     ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 16.063 ns               ;
+; 3.300 ns                                ; 59.88 MHz ( period = 16.700 ns )                    ; piece_core:u_piece_core|selected_reg[1]        ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.991 ns               ;
+; 3.304 ns                                ; 59.89 MHz ( period = 16.696 ns )                    ; piece_core:u_piece_core|p0_o[0]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.987 ns               ;
+; 3.333 ns                                ; 60.00 MHz ( period = 16.667 ns )                    ; piece_core:u_piece_core|p3_o[0]                ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.958 ns               ;
+; 3.334 ns                                ; 60.00 MHz ( period = 16.666 ns )                    ; piece_core:u_piece_core|selected_reg[0]        ; piece_core:u_piece_core|move_y_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.957 ns               ;
+; 3.334 ns                                ; 60.00 MHz ( period = 16.666 ns )                    ; piece_core:u_piece_core|selected_reg[0]        ; piece_core:u_piece_core|move_y_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.957 ns               ;
+; 3.334 ns                                ; 60.00 MHz ( period = 16.666 ns )                    ; piece_core:u_piece_core|selected_reg[0]        ; piece_core:u_piece_core|move_y_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.957 ns               ;
+; 3.350 ns                                ; 60.06 MHz ( period = 16.650 ns )                    ; piece_core:u_piece_core|p2_x[1]                ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.941 ns               ;
+; 3.378 ns                                ; 60.16 MHz ( period = 16.622 ns )                    ; piece_core:u_piece_core|selected_reg[1]        ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.913 ns               ;
+; 3.382 ns                                ; 60.18 MHz ( period = 16.618 ns )                    ; piece_core:u_piece_core|p0_o[0]                ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.909 ns               ;
+; 3.391 ns                                ; 60.21 MHz ( period = 16.609 ns )                    ; piece_core:u_piece_core|selected_reg[1]        ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.900 ns               ;
+; 3.391 ns                                ; 60.21 MHz ( period = 16.609 ns )                    ; piece_core:u_piece_core|selected_reg[1]        ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.900 ns               ;
+; 3.391 ns                                ; 60.21 MHz ( period = 16.609 ns )                    ; piece_core:u_piece_core|selected_reg[1]        ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.900 ns               ;
+; 3.394 ns                                ; 60.22 MHz ( period = 16.606 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.897 ns               ;
+; 3.395 ns                                ; 60.22 MHz ( period = 16.605 ns )                    ; piece_core:u_piece_core|p0_o[0]                ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.896 ns               ;
+; 3.395 ns                                ; 60.22 MHz ( period = 16.605 ns )                    ; piece_core:u_piece_core|p0_o[0]                ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.896 ns               ;
+; 3.395 ns                                ; 60.22 MHz ( period = 16.605 ns )                    ; piece_core:u_piece_core|p0_o[0]                ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.896 ns               ;
+; 3.418 ns                                ; 60.31 MHz ( period = 16.582 ns )                    ; piece_core:u_piece_core|compare_other_y_reg[1] ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.873 ns               ;
+; 3.443 ns                                ; 60.40 MHz ( period = 16.557 ns )                    ; piece_core:u_piece_core|p1_o[0]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.848 ns               ;
+; 3.457 ns                                ; 60.45 MHz ( period = 16.543 ns )                    ; piece_core:u_piece_core|p3_o[0]                ; piece_core:u_piece_core|move_y_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.834 ns               ;
+; 3.457 ns                                ; 60.45 MHz ( period = 16.543 ns )                    ; piece_core:u_piece_core|p3_o[0]                ; piece_core:u_piece_core|move_y_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.834 ns               ;
+; 3.457 ns                                ; 60.45 MHz ( period = 16.543 ns )                    ; piece_core:u_piece_core|p3_o[0]                ; piece_core:u_piece_core|move_y_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.834 ns               ;
+; 3.472 ns                                ; 60.50 MHz ( period = 16.528 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.819 ns               ;
+; 3.474 ns                                ; 60.51 MHz ( period = 16.526 ns )                    ; piece_core:u_piece_core|p2_x[1]                ; piece_core:u_piece_core|move_y_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.817 ns               ;
+; 3.474 ns                                ; 60.51 MHz ( period = 16.526 ns )                    ; piece_core:u_piece_core|p2_x[1]                ; piece_core:u_piece_core|move_y_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.817 ns               ;
+; 3.474 ns                                ; 60.51 MHz ( period = 16.526 ns )                    ; piece_core:u_piece_core|p2_x[1]                ; piece_core:u_piece_core|move_y_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.817 ns               ;
+; 3.485 ns                                ; 60.55 MHz ( period = 16.515 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.806 ns               ;
+; 3.485 ns                                ; 60.55 MHz ( period = 16.515 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.806 ns               ;
+; 3.485 ns                                ; 60.55 MHz ( period = 16.515 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.806 ns               ;
+; 3.486 ns                                ; 60.55 MHz ( period = 16.514 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_MOVE         ; buzzer_ctrl:u_buzzer|half_count[6]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.805 ns               ;
+; 3.486 ns                                ; 60.55 MHz ( period = 16.514 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_MOVE         ; buzzer_ctrl:u_buzzer|half_count[0]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.805 ns               ;
+; 3.486 ns                                ; 60.55 MHz ( period = 16.514 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_MOVE         ; buzzer_ctrl:u_buzzer|half_count[1]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.805 ns               ;
+; 3.486 ns                                ; 60.55 MHz ( period = 16.514 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_MOVE         ; buzzer_ctrl:u_buzzer|half_count[3]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.805 ns               ;
+; 3.486 ns                                ; 60.55 MHz ( period = 16.514 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_MOVE         ; buzzer_ctrl:u_buzzer|half_count[4]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.805 ns               ;
+; 3.486 ns                                ; 60.55 MHz ( period = 16.514 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_MOVE         ; buzzer_ctrl:u_buzzer|half_count[2]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.805 ns               ;
+; 3.486 ns                                ; 60.55 MHz ( period = 16.514 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_MOVE         ; buzzer_ctrl:u_buzzer|half_count[5]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.805 ns               ;
+; 3.486 ns                                ; 60.55 MHz ( period = 16.514 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_MOVE         ; buzzer_ctrl:u_buzzer|half_count[7]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.805 ns               ;
+; 3.505 ns                                ; 60.62 MHz ( period = 16.495 ns )                    ; piece_core:u_piece_core|selected_reg[0]        ; piece_core:u_piece_core|move_x_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.786 ns               ;
+; 3.505 ns                                ; 60.62 MHz ( period = 16.495 ns )                    ; piece_core:u_piece_core|selected_reg[0]        ; piece_core:u_piece_core|move_x_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.786 ns               ;
+; 3.511 ns                                ; 60.65 MHz ( period = 16.489 ns )                    ; piece_core:u_piece_core|p3_y[1]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.780 ns               ;
+; 3.521 ns                                ; 60.68 MHz ( period = 16.479 ns )                    ; piece_core:u_piece_core|p1_o[0]                ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.770 ns               ;
+; 3.534 ns                                ; 60.73 MHz ( period = 16.466 ns )                    ; piece_core:u_piece_core|p1_o[0]                ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.757 ns               ;
+; 3.534 ns                                ; 60.73 MHz ( period = 16.466 ns )                    ; piece_core:u_piece_core|p1_o[0]                ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.757 ns               ;
+; 3.534 ns                                ; 60.73 MHz ( period = 16.466 ns )                    ; piece_core:u_piece_core|p1_o[0]                ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.757 ns               ;
+; 3.552 ns                                ; 60.80 MHz ( period = 16.448 ns )                    ; piece_core:u_piece_core|selected_reg[1]        ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.739 ns               ;
+; 3.556 ns                                ; 60.81 MHz ( period = 16.444 ns )                    ; piece_core:u_piece_core|p0_o[0]                ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.735 ns               ;
+; 3.575 ns                                ; 60.88 MHz ( period = 16.425 ns )                    ; piece_core:u_piece_core|p1_x[1]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.716 ns               ;
+; 3.584 ns                                ; 60.92 MHz ( period = 16.416 ns )                    ; piece_core:u_piece_core|compare_other_y_reg[1] ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.707 ns               ;
+; 3.589 ns                                ; 60.93 MHz ( period = 16.411 ns )                    ; piece_core:u_piece_core|p3_y[1]                ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.702 ns               ;
+; 3.602 ns                                ; 60.98 MHz ( period = 16.398 ns )                    ; piece_core:u_piece_core|p3_y[1]                ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.689 ns               ;
+; 3.602 ns                                ; 60.98 MHz ( period = 16.398 ns )                    ; piece_core:u_piece_core|p3_y[1]                ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.689 ns               ;
+; 3.602 ns                                ; 60.98 MHz ( period = 16.398 ns )                    ; piece_core:u_piece_core|p3_y[1]                ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.689 ns               ;
+; 3.614 ns                                ; 61.03 MHz ( period = 16.386 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[2]             ; buzzer_ctrl:u_buzzer|half_count[6]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.677 ns               ;
+; 3.614 ns                                ; 61.03 MHz ( period = 16.386 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[2]             ; buzzer_ctrl:u_buzzer|half_count[0]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.677 ns               ;
+; 3.614 ns                                ; 61.03 MHz ( period = 16.386 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[2]             ; buzzer_ctrl:u_buzzer|half_count[1]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.677 ns               ;
+; 3.614 ns                                ; 61.03 MHz ( period = 16.386 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[2]             ; buzzer_ctrl:u_buzzer|half_count[3]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.677 ns               ;
+; 3.614 ns                                ; 61.03 MHz ( period = 16.386 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[2]             ; buzzer_ctrl:u_buzzer|half_count[4]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.677 ns               ;
+; 3.614 ns                                ; 61.03 MHz ( period = 16.386 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[2]             ; buzzer_ctrl:u_buzzer|half_count[2]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.677 ns               ;
+; 3.614 ns                                ; 61.03 MHz ( period = 16.386 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[2]             ; buzzer_ctrl:u_buzzer|half_count[5]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.677 ns               ;
+; 3.614 ns                                ; 61.03 MHz ( period = 16.386 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[2]             ; buzzer_ctrl:u_buzzer|half_count[7]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.677 ns               ;
+; 3.628 ns                                ; 61.08 MHz ( period = 16.372 ns )                    ; piece_core:u_piece_core|p3_o[0]                ; piece_core:u_piece_core|move_x_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.663 ns               ;
+; 3.628 ns                                ; 61.08 MHz ( period = 16.372 ns )                    ; piece_core:u_piece_core|p3_o[0]                ; piece_core:u_piece_core|move_x_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.663 ns               ;
+; 3.645 ns                                ; 61.14 MHz ( period = 16.355 ns )                    ; piece_core:u_piece_core|p2_x[1]                ; piece_core:u_piece_core|move_x_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.646 ns               ;
+; 3.645 ns                                ; 61.14 MHz ( period = 16.355 ns )                    ; piece_core:u_piece_core|p2_x[1]                ; piece_core:u_piece_core|move_x_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.646 ns               ;
+; 3.646 ns                                ; 61.15 MHz ( period = 16.354 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.645 ns               ;
+; 3.653 ns                                ; 61.17 MHz ( period = 16.347 ns )                    ; piece_core:u_piece_core|p1_x[1]                ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.638 ns               ;
+; 3.657 ns                                ; 61.19 MHz ( period = 16.343 ns )                    ; piece_core:u_piece_core|p2_o[0]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.634 ns               ;
+; 3.666 ns                                ; 61.22 MHz ( period = 16.334 ns )                    ; piece_core:u_piece_core|p1_x[1]                ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.625 ns               ;
+; 3.666 ns                                ; 61.22 MHz ( period = 16.334 ns )                    ; piece_core:u_piece_core|p1_x[1]                ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.625 ns               ;
+; 3.666 ns                                ; 61.22 MHz ( period = 16.334 ns )                    ; piece_core:u_piece_core|p1_x[1]                ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.625 ns               ;
+; 3.676 ns                                ; 61.26 MHz ( period = 16.324 ns )                    ; piece_core:u_piece_core|selected_reg[1]        ; piece_core:u_piece_core|move_y_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.615 ns               ;
+; 3.676 ns                                ; 61.26 MHz ( period = 16.324 ns )                    ; piece_core:u_piece_core|selected_reg[1]        ; piece_core:u_piece_core|move_y_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.615 ns               ;
+; 3.676 ns                                ; 61.26 MHz ( period = 16.324 ns )                    ; piece_core:u_piece_core|selected_reg[1]        ; piece_core:u_piece_core|move_y_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.615 ns               ;
+; 3.680 ns                                ; 61.27 MHz ( period = 16.320 ns )                    ; piece_core:u_piece_core|p0_o[0]                ; piece_core:u_piece_core|move_y_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.611 ns               ;
+; 3.680 ns                                ; 61.27 MHz ( period = 16.320 ns )                    ; piece_core:u_piece_core|p0_o[0]                ; piece_core:u_piece_core|move_y_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.611 ns               ;
+; 3.680 ns                                ; 61.27 MHz ( period = 16.320 ns )                    ; piece_core:u_piece_core|p0_o[0]                ; piece_core:u_piece_core|move_y_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.611 ns               ;
+; 3.686 ns                                ; 61.30 MHz ( period = 16.314 ns )                    ; piece_core:u_piece_core|compare_other_y_reg[0] ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.605 ns               ;
+; 3.692 ns                                ; 61.32 MHz ( period = 16.308 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|effect_reg.E_LOSE     ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.599 ns               ;
+; 3.695 ns                                ; 61.33 MHz ( period = 16.305 ns )                    ; piece_core:u_piece_core|p1_o[0]                ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.596 ns               ;
+; 3.729 ns                                ; 61.46 MHz ( period = 16.271 ns )                    ; piece_core:u_piece_core|p2_y[1]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.562 ns               ;
+; 3.735 ns                                ; 61.48 MHz ( period = 16.265 ns )                    ; piece_core:u_piece_core|p2_o[0]                ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.556 ns               ;
+; 3.747 ns                                ; 61.53 MHz ( period = 16.253 ns )                    ; piece_core:u_piece_core|p1_y[1]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.544 ns               ;
+; 3.748 ns                                ; 61.53 MHz ( period = 16.252 ns )                    ; piece_core:u_piece_core|p2_o[0]                ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.543 ns               ;
+; 3.748 ns                                ; 61.53 MHz ( period = 16.252 ns )                    ; piece_core:u_piece_core|p2_o[0]                ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.543 ns               ;
+; 3.748 ns                                ; 61.53 MHz ( period = 16.252 ns )                    ; piece_core:u_piece_core|p2_o[0]                ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.543 ns               ;
+; 3.759 ns                                ; 61.57 MHz ( period = 16.241 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|elapsed_ms[0]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.532 ns               ;
+; 3.759 ns                                ; 61.57 MHz ( period = 16.241 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|elapsed_ms[1]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.532 ns               ;
+; 3.759 ns                                ; 61.57 MHz ( period = 16.241 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|elapsed_ms[2]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.532 ns               ;
+; 3.759 ns                                ; 61.57 MHz ( period = 16.241 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|elapsed_ms[3]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.532 ns               ;
+; 3.759 ns                                ; 61.57 MHz ( period = 16.241 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|elapsed_ms[5]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.532 ns               ;
+; 3.759 ns                                ; 61.57 MHz ( period = 16.241 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|elapsed_ms[6]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.532 ns               ;
+; 3.759 ns                                ; 61.57 MHz ( period = 16.241 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|elapsed_ms[7]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.532 ns               ;
+; 3.759 ns                                ; 61.57 MHz ( period = 16.241 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|elapsed_ms[4]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.532 ns               ;
+; 3.759 ns                                ; 61.57 MHz ( period = 16.241 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|elapsed_ms[8]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.532 ns               ;
+; 3.759 ns                                ; 61.57 MHz ( period = 16.241 ns )                    ; game_ctrl:u_game_ctrl|state_reg[0]             ; buzzer_ctrl:u_buzzer|elapsed_ms[9]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.532 ns               ;
+; 3.763 ns                                ; 61.59 MHz ( period = 16.237 ns )                    ; piece_core:u_piece_core|p3_y[1]                ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.528 ns               ;
+; 3.770 ns                                ; 61.61 MHz ( period = 16.230 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|move_y_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.521 ns               ;
+; 3.770 ns                                ; 61.61 MHz ( period = 16.230 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|move_y_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.521 ns               ;
+; 3.770 ns                                ; 61.61 MHz ( period = 16.230 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|move_y_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.521 ns               ;
+; 3.777 ns                                ; 61.64 MHz ( period = 16.223 ns )                    ; piece_core:u_piece_core|p0_x[1]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.514 ns               ;
+; 3.807 ns                                ; 61.76 MHz ( period = 16.193 ns )                    ; piece_core:u_piece_core|p2_y[1]                ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.484 ns               ;
+; 3.819 ns                                ; 61.80 MHz ( period = 16.181 ns )                    ; piece_core:u_piece_core|p1_o[0]                ; piece_core:u_piece_core|move_y_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.472 ns               ;
+; 3.819 ns                                ; 61.80 MHz ( period = 16.181 ns )                    ; piece_core:u_piece_core|p1_o[0]                ; piece_core:u_piece_core|move_y_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.472 ns               ;
+; 3.819 ns                                ; 61.80 MHz ( period = 16.181 ns )                    ; piece_core:u_piece_core|p1_o[0]                ; piece_core:u_piece_core|move_y_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.472 ns               ;
+; 3.820 ns                                ; 61.80 MHz ( period = 16.180 ns )                    ; piece_core:u_piece_core|p2_y[1]                ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.471 ns               ;
+; 3.820 ns                                ; 61.80 MHz ( period = 16.180 ns )                    ; piece_core:u_piece_core|p2_y[1]                ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.471 ns               ;
+; 3.820 ns                                ; 61.80 MHz ( period = 16.180 ns )                    ; piece_core:u_piece_core|p2_y[1]                ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.471 ns               ;
+; 3.825 ns                                ; 61.82 MHz ( period = 16.175 ns )                    ; piece_core:u_piece_core|p1_y[1]                ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.466 ns               ;
+; 3.827 ns                                ; 61.83 MHz ( period = 16.173 ns )                    ; piece_core:u_piece_core|p1_x[1]                ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.464 ns               ;
+; 3.827 ns                                ; 61.83 MHz ( period = 16.173 ns )                    ; piece_core:u_piece_core|p2_y[2]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.464 ns               ;
+; 3.838 ns                                ; 61.87 MHz ( period = 16.162 ns )                    ; piece_core:u_piece_core|p1_y[1]                ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.453 ns               ;
+; 3.838 ns                                ; 61.87 MHz ( period = 16.162 ns )                    ; piece_core:u_piece_core|p1_y[1]                ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.453 ns               ;
+; 3.838 ns                                ; 61.87 MHz ( period = 16.162 ns )                    ; piece_core:u_piece_core|p1_y[1]                ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.453 ns               ;
+; 3.840 ns                                ; 61.88 MHz ( period = 16.160 ns )                    ; piece_core:u_piece_core|compare_board_y_reg[0] ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.451 ns               ;
+; 3.847 ns                                ; 61.91 MHz ( period = 16.153 ns )                    ; piece_core:u_piece_core|selected_reg[1]        ; piece_core:u_piece_core|move_x_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.444 ns               ;
+; 3.847 ns                                ; 61.91 MHz ( period = 16.153 ns )                    ; piece_core:u_piece_core|selected_reg[1]        ; piece_core:u_piece_core|move_x_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.444 ns               ;
+; 3.848 ns                                ; 61.91 MHz ( period = 16.152 ns )                    ; piece_core:u_piece_core|compare_other_y_reg[2] ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.443 ns               ;
+; 3.851 ns                                ; 61.92 MHz ( period = 16.149 ns )                    ; piece_core:u_piece_core|p0_o[0]                ; piece_core:u_piece_core|move_x_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.440 ns               ;
+; 3.851 ns                                ; 61.92 MHz ( period = 16.149 ns )                    ; piece_core:u_piece_core|p0_o[0]                ; piece_core:u_piece_core|move_x_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.440 ns               ;
+; 3.852 ns                                ; 61.93 MHz ( period = 16.148 ns )                    ; piece_core:u_piece_core|compare_other_y_reg[0] ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.439 ns               ;
+; 3.853 ns                                ; 61.93 MHz ( period = 16.147 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_WIN          ; buzzer_ctrl:u_buzzer|half_count[6]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.438 ns               ;
+; 3.853 ns                                ; 61.93 MHz ( period = 16.147 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_WIN          ; buzzer_ctrl:u_buzzer|half_count[0]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.438 ns               ;
+; 3.853 ns                                ; 61.93 MHz ( period = 16.147 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_WIN          ; buzzer_ctrl:u_buzzer|half_count[1]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.438 ns               ;
+; 3.853 ns                                ; 61.93 MHz ( period = 16.147 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_WIN          ; buzzer_ctrl:u_buzzer|half_count[3]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.438 ns               ;
+; 3.853 ns                                ; 61.93 MHz ( period = 16.147 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_WIN          ; buzzer_ctrl:u_buzzer|half_count[4]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.438 ns               ;
+; 3.853 ns                                ; 61.93 MHz ( period = 16.147 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_WIN          ; buzzer_ctrl:u_buzzer|half_count[2]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.438 ns               ;
+; 3.853 ns                                ; 61.93 MHz ( period = 16.147 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_WIN          ; buzzer_ctrl:u_buzzer|half_count[5]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.438 ns               ;
+; 3.853 ns                                ; 61.93 MHz ( period = 16.147 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_WIN          ; buzzer_ctrl:u_buzzer|half_count[7]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.438 ns               ;
+; 3.855 ns                                ; 61.94 MHz ( period = 16.145 ns )                    ; piece_core:u_piece_core|p0_x[1]                ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.436 ns               ;
+; 3.868 ns                                ; 61.99 MHz ( period = 16.132 ns )                    ; piece_core:u_piece_core|p0_x[1]                ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.423 ns               ;
+; 3.868 ns                                ; 61.99 MHz ( period = 16.132 ns )                    ; piece_core:u_piece_core|p0_x[1]                ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.423 ns               ;
+; 3.868 ns                                ; 61.99 MHz ( period = 16.132 ns )                    ; piece_core:u_piece_core|p0_x[1]                ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.423 ns               ;
+; 3.881 ns                                ; 62.04 MHz ( period = 16.119 ns )                    ; piece_core:u_piece_core|compare_board_x_reg[2] ; piece_core:u_piece_core|collision_reg      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.410 ns               ;
+; 3.887 ns                                ; 62.06 MHz ( period = 16.113 ns )                    ; piece_core:u_piece_core|p3_y[1]                ; piece_core:u_piece_core|move_y_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.404 ns               ;
+; 3.887 ns                                ; 62.06 MHz ( period = 16.113 ns )                    ; piece_core:u_piece_core|p3_y[1]                ; piece_core:u_piece_core|move_y_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.404 ns               ;
+; 3.887 ns                                ; 62.06 MHz ( period = 16.113 ns )                    ; piece_core:u_piece_core|p3_y[1]                ; piece_core:u_piece_core|move_y_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.404 ns               ;
+; 3.905 ns                                ; 62.13 MHz ( period = 16.095 ns )                    ; piece_core:u_piece_core|p2_y[2]                ; piece_core:u_piece_core|move_o_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.386 ns               ;
+; 3.909 ns                                ; 62.15 MHz ( period = 16.091 ns )                    ; piece_core:u_piece_core|p2_o[0]                ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.382 ns               ;
+; 3.918 ns                                ; 62.18 MHz ( period = 16.082 ns )                    ; piece_core:u_piece_core|p2_y[2]                ; piece_core:u_piece_core|move_x_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.373 ns               ;
+; 3.918 ns                                ; 62.18 MHz ( period = 16.082 ns )                    ; piece_core:u_piece_core|p2_y[2]                ; piece_core:u_piece_core|move_piece_reg[0]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.373 ns               ;
+; 3.918 ns                                ; 62.18 MHz ( period = 16.082 ns )                    ; piece_core:u_piece_core|p2_y[2]                ; piece_core:u_piece_core|move_piece_reg[1]  ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.373 ns               ;
+; 3.941 ns                                ; 62.27 MHz ( period = 16.059 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|move_x_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.350 ns               ;
+; 3.941 ns                                ; 62.27 MHz ( period = 16.059 ns )                    ; game_ctrl:u_game_ctrl|level_reg[0]             ; piece_core:u_piece_core|move_x_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.350 ns               ;
+; 3.951 ns                                ; 62.31 MHz ( period = 16.049 ns )                    ; piece_core:u_piece_core|p1_x[1]                ; piece_core:u_piece_core|move_y_reg[2]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.340 ns               ;
+; 3.951 ns                                ; 62.31 MHz ( period = 16.049 ns )                    ; piece_core:u_piece_core|p1_x[1]                ; piece_core:u_piece_core|move_y_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.340 ns               ;
+; 3.951 ns                                ; 62.31 MHz ( period = 16.049 ns )                    ; piece_core:u_piece_core|p1_x[1]                ; piece_core:u_piece_core|move_y_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.340 ns               ;
+; 3.956 ns                                ; 62.33 MHz ( period = 16.044 ns )                    ; game_ctrl:u_game_ctrl|level_reg[1]             ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.335 ns               ;
+; 3.966 ns                                ; 62.37 MHz ( period = 16.034 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[1]             ; buzzer_ctrl:u_buzzer|half_count[6]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.325 ns               ;
+; 3.966 ns                                ; 62.37 MHz ( period = 16.034 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[1]             ; buzzer_ctrl:u_buzzer|half_count[0]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.325 ns               ;
+; 3.966 ns                                ; 62.37 MHz ( period = 16.034 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[1]             ; buzzer_ctrl:u_buzzer|half_count[1]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.325 ns               ;
+; 3.966 ns                                ; 62.37 MHz ( period = 16.034 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[1]             ; buzzer_ctrl:u_buzzer|half_count[3]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.325 ns               ;
+; 3.966 ns                                ; 62.37 MHz ( period = 16.034 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[1]             ; buzzer_ctrl:u_buzzer|half_count[4]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.325 ns               ;
+; 3.966 ns                                ; 62.37 MHz ( period = 16.034 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[1]             ; buzzer_ctrl:u_buzzer|half_count[2]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.325 ns               ;
+; 3.966 ns                                ; 62.37 MHz ( period = 16.034 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[1]             ; buzzer_ctrl:u_buzzer|half_count[5]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.325 ns               ;
+; 3.966 ns                                ; 62.37 MHz ( period = 16.034 ns )                    ; buzzer_ctrl:u_buzzer|elapsed_ms[1]             ; buzzer_ctrl:u_buzzer|half_count[7]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.325 ns               ;
+; 3.971 ns                                ; 62.39 MHz ( period = 16.029 ns )                    ; piece_core:u_piece_core|p2_y[0]                ; piece_core:u_piece_core|move_o_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.320 ns               ;
+; 3.981 ns                                ; 62.43 MHz ( period = 16.019 ns )                    ; piece_core:u_piece_core|p2_y[1]                ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.310 ns               ;
+; 3.990 ns                                ; 62.46 MHz ( period = 16.010 ns )                    ; piece_core:u_piece_core|p1_o[0]                ; piece_core:u_piece_core|move_x_reg[1]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.301 ns               ;
+; 3.990 ns                                ; 62.46 MHz ( period = 16.010 ns )                    ; piece_core:u_piece_core|p1_o[0]                ; piece_core:u_piece_core|move_x_reg[0]      ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.301 ns               ;
+; 3.999 ns                                ; 62.50 MHz ( period = 16.001 ns )                    ; piece_core:u_piece_core|p1_y[1]                ; piece_core:u_piece_core|confirm_mode_reg   ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.292 ns               ;
+; 4.006 ns                                ; 62.52 MHz ( period = 15.994 ns )                    ; piece_core:u_piece_core|compare_board_y_reg[0] ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.285 ns               ;
+; 4.014 ns                                ; 62.55 MHz ( period = 15.986 ns )                    ; piece_core:u_piece_core|compare_other_y_reg[2] ; piece_core:u_piece_core|commit_allowed_reg ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.277 ns               ;
+; 4.019 ns                                ; 62.57 MHz ( period = 15.981 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_NONE         ; buzzer_ctrl:u_buzzer|half_count[6]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.272 ns               ;
+; 4.019 ns                                ; 62.57 MHz ( period = 15.981 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_NONE         ; buzzer_ctrl:u_buzzer|half_count[0]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.272 ns               ;
+; 4.019 ns                                ; 62.57 MHz ( period = 15.981 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_NONE         ; buzzer_ctrl:u_buzzer|half_count[1]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.272 ns               ;
+; 4.019 ns                                ; 62.57 MHz ( period = 15.981 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_NONE         ; buzzer_ctrl:u_buzzer|half_count[3]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.272 ns               ;
+; 4.019 ns                                ; 62.57 MHz ( period = 15.981 ns )                    ; buzzer_ctrl:u_buzzer|effect_reg.E_NONE         ; buzzer_ctrl:u_buzzer|half_count[4]         ; clk_i      ; clk_i    ; 20.000 ns                   ; 19.291 ns                 ; 15.272 ns               ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;                                                ;                                            ;            ;          ;                             ;                           ;                         ;
++-----------------------------------------+-----------------------------------------------------+------------------------------------------------+--------------------------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Hold: 'clk_i'                                                                                                                                                                                                                                                    ;
++-----------------------------------------+--------------------------------------------------------+--------------------------------------------------------+------------+----------+----------------------------+----------------------------+--------------------------+
+; Minimum Slack                           ; From                                                   ; To                                                     ; From Clock ; To Clock ; Required Hold Relationship ; Required Shortest P2P Time ; Actual Shortest P2P Time ;
++-----------------------------------------+--------------------------------------------------------+--------------------------------------------------------+------------+----------+----------------------------+----------------------------+--------------------------+
+; 1.382 ns                                ; reset_meta                                             ; reset_n_sync                                           ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.227 ns                 ;
+; 1.416 ns                                ; layout_loader:u_layout_loader|lfsr_reg[3]              ; layout_loader:u_layout_loader|lfsr_reg[4]              ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.261 ns                 ;
+; 1.650 ns                                ; piece_core:u_piece_core|trial_solutions_reg[2]         ; piece_core:u_piece_core|trial_solutions_reg[2]         ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.495 ns                 ;
+; 1.658 ns                                ; game_ctrl:u_game_ctrl|time_ones[0]                     ; game_ctrl:u_game_ctrl|time_ones[0]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.503 ns                 ;
+; 1.659 ns                                ; buzzer_ctrl:u_buzzer|elapsed_ms[9]                     ; buzzer_ctrl:u_buzzer|elapsed_ms[9]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.504 ns                 ;
+; 1.660 ns                                ; piece_core:u_piece_core|trial_solutions_reg[11]        ; piece_core:u_piece_core|trial_solutions_reg[11]        ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.505 ns                 ;
+; 1.666 ns                                ; layout_loader:u_layout_loader|lfsr_reg[5]              ; layout_loader:u_layout_loader|layout_index_reg[2]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.511 ns                 ;
+; 1.669 ns                                ; score_ctrl:u_score|steps_tens[3]                       ; score_ctrl:u_score|steps_tens[3]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.514 ns                 ;
+; 1.676 ns                                ; buzzer_ctrl:u_buzzer|effect_reg.E_LEVEL                ; buzzer_ctrl:u_buzzer|effect_reg.E_LEVEL                ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.521 ns                 ;
+; 1.679 ns                                ; piece_core:u_piece_core|check_x_reg[1]                 ; piece_core:u_piece_core|check_x_reg[1]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.524 ns                 ;
+; 1.679 ns                                ; tick_gen:u_tick_gen|blink_2hz_o                        ; tick_gen:u_tick_gen|blink_2hz_o                        ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.524 ns                 ;
+; 1.679 ns                                ; piece_core:u_piece_core|commit_piece_reg[0]            ; piece_core:u_piece_core|locked_reg[1]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.524 ns                 ;
+; 1.683 ns                                ; piece_core:u_piece_core|trial_solutions_reg[4]         ; piece_core:u_piece_core|trial_solutions_reg[4]         ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.528 ns                 ;
+; 1.684 ns                                ; piece_core:u_piece_core|check_x_reg[1]                 ; piece_core:u_piece_core|check_x_reg[0]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.529 ns                 ;
+; 1.684 ns                                ; tick_gen:u_tick_gen|blink_2hz_o                        ; tick_gen:u_tick_gen|\g_shared_divider:count_quarter[1] ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.529 ns                 ;
+; 1.686 ns                                ; piece_core:u_piece_core|check_other_reg[1]             ; piece_core:u_piece_core|check_other_reg[1]             ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.531 ns                 ;
+; 1.686 ns                                ; tick_gen:u_tick_gen|blink_2hz_o                        ; tick_gen:u_tick_gen|ce_1s_o                            ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.531 ns                 ;
+; 1.686 ns                                ; layout_loader:u_layout_loader|lfsr_reg[0]              ; layout_loader:u_layout_loader|layout_index_reg[0]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.531 ns                 ;
+; 1.686 ns                                ; piece_core:u_piece_core|commit_piece_reg[0]            ; piece_core:u_piece_core|locked_reg[0]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.531 ns                 ;
+; 1.690 ns                                ; layout_loader:u_layout_loader|lfsr_reg[0]              ; layout_loader:u_layout_loader|lfsr_reg[1]              ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.535 ns                 ;
+; 1.696 ns                                ; score_ctrl:u_score|steps_ones[2]                       ; score_ctrl:u_score|steps_ones[2]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.541 ns                 ;
+; 1.697 ns                                ; piece_core:u_piece_core|check_y_reg[1]                 ; piece_core:u_piece_core|check_y_reg[1]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.542 ns                 ;
+; 1.698 ns                                ; layout_loader:u_layout_loader|lfsr_reg[4]              ; layout_loader:u_layout_loader|lfsr_reg[5]              ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.543 ns                 ;
+; 1.699 ns                                ; piece_core:u_piece_core|check_y_reg[1]                 ; piece_core:u_piece_core|check_y_reg[0]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.544 ns                 ;
+; 1.715 ns                                ; game_ctrl:u_game_ctrl|level_reg[1]                     ; game_ctrl:u_game_ctrl|level_reg[1]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.560 ns                 ;
+; 1.722 ns                                ; game_ctrl:u_game_ctrl|selftest_seconds                 ; game_ctrl:u_game_ctrl|selftest_seconds                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.567 ns                 ;
+; 1.729 ns                                ; game_ctrl:u_game_ctrl|level_reg[1]                     ; game_ctrl:u_game_ctrl|level_reg[0]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.574 ns                 ;
+; 1.739 ns                                ; keypad_ctrl:u_keypad|release_count[0]                  ; keypad_ctrl:u_keypad|release_count[0]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.584 ns                 ;
+; 1.742 ns                                ; score_ctrl:u_score|steps_ones[0]                       ; score_ctrl:u_score|steps_ones[1]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.587 ns                 ;
+; 1.742 ns                                ; piece_core:u_piece_core|compare_pending_reg            ; piece_core:u_piece_core|compare_pending_reg            ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.587 ns                 ;
+; 1.745 ns                                ; keypad_ctrl:u_keypad|scan_col[1]                       ; keypad_ctrl:u_keypad|scan_col[1]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.590 ns                 ;
+; 1.749 ns                                ; keypad_ctrl:u_keypad|release_count[0]                  ; keypad_ctrl:u_keypad|release_count[2]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.594 ns                 ;
+; 1.752 ns                                ; keypad_ctrl:u_keypad|release_count[0]                  ; keypad_ctrl:u_keypad|release_count[1]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.597 ns                 ;
+; 1.755 ns                                ; keypad_ctrl:u_keypad|scan_col[1]                       ; keypad_ctrl:u_keypad|frame_code[3]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.600 ns                 ;
+; 1.786 ns                                ; matrix_driver:u_matrix|row_index[1]                    ; matrix_driver:u_matrix|row_index[1]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.631 ns                 ;
+; 1.788 ns                                ; matrix_driver:u_matrix|row_index[2]                    ; matrix_driver:u_matrix|row_index[2]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.633 ns                 ;
+; 1.898 ns                                ; piece_core:u_piece_core|trial_solutions_reg[1]         ; piece_core:u_piece_core|trial_solutions_reg[1]         ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.743 ns                 ;
+; 1.904 ns                                ; layout_loader:u_layout_loader|lfsr_reg[6]              ; layout_loader:u_layout_loader|lfsr_reg[7]              ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.749 ns                 ;
+; 1.909 ns                                ; piece_core:u_piece_core|complete_reg                   ; piece_core:u_piece_core|complete_reg                   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.754 ns                 ;
+; 1.917 ns                                ; buzzer_ctrl:u_buzzer|effect_reg.E_LOCK                 ; buzzer_ctrl:u_buzzer|effect_reg.E_LOCK                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.762 ns                 ;
+; 1.919 ns                                ; piece_core:u_piece_core|locked_reg[3]                  ; piece_core:u_piece_core|locked_reg[3]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.764 ns                 ;
+; 1.920 ns                                ; piece_core:u_piece_core|trial_solutions_reg[7]         ; piece_core:u_piece_core|trial_solutions_reg[7]         ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.765 ns                 ;
+; 1.934 ns                                ; keypad_ctrl:u_keypad|held                              ; keypad_ctrl:u_keypad|held                              ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.779 ns                 ;
+; 1.942 ns                                ; buzzer_ctrl:u_buzzer|effect_reg.E_WIN                  ; buzzer_ctrl:u_buzzer|effect_reg.E_WIN                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.787 ns                 ;
+; 1.945 ns                                ; layout_loader:u_layout_loader|lfsr_reg[1]              ; layout_loader:u_layout_loader|layout_index_reg[1]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.790 ns                 ;
+; 1.947 ns                                ; layout_loader:u_layout_loader|lfsr_reg[3]              ; layout_loader:u_layout_loader|lfsr_reg[0]              ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.792 ns                 ;
+; 1.948 ns                                ; layout_loader:u_layout_loader|lfsr_reg[3]              ; layout_loader:u_layout_loader|layout_index_reg[0]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.793 ns                 ;
+; 1.952 ns                                ; layout_loader:u_layout_loader|lfsr_reg[1]              ; layout_loader:u_layout_loader|lfsr_reg[2]              ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.797 ns                 ;
+; 1.954 ns                                ; piece_core:u_piece_core|trial_solutions_reg[10]        ; piece_core:u_piece_core|trial_solutions_reg[10]        ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.799 ns                 ;
+; 1.955 ns                                ; layout_loader:u_layout_loader|lfsr_reg[2]              ; layout_loader:u_layout_loader|layout_index_reg[2]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.800 ns                 ;
+; 1.957 ns                                ; layout_loader:u_layout_loader|lfsr_reg[2]              ; layout_loader:u_layout_loader|lfsr_reg[3]              ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.802 ns                 ;
+; 1.959 ns                                ; layout_loader:u_layout_loader|lfsr_reg[2]              ; layout_loader:u_layout_loader|pattern_reg              ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.804 ns                 ;
+; 1.962 ns                                ; score_ctrl:u_score|score_tens[2]                       ; score_ctrl:u_score|score_tens[2]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.807 ns                 ;
+; 1.973 ns                                ; keypad_ctrl:u_keypad|press_count[0]                    ; keypad_ctrl:u_keypad|press_count[1]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.818 ns                 ;
+; 1.974 ns                                ; keypad_ctrl:u_keypad|press_count[0]                    ; keypad_ctrl:u_keypad|press_count[2]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.819 ns                 ;
+; 1.977 ns                                ; game_ctrl:u_game_ctrl|time_ones[1]                     ; game_ctrl:u_game_ctrl|time_ones[1]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.822 ns                 ;
+; 1.980 ns                                ; score_ctrl:u_score|steps_ones[1]                       ; score_ctrl:u_score|steps_ones[1]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.825 ns                 ;
+; 2.037 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[0]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[5]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.882 ns                 ;
+; 2.047 ns                                ; piece_core:u_piece_core|trial_solutions_reg[11]        ; piece_core:u_piece_core|possible_solutions_reg[11]     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.892 ns                 ;
+; 2.049 ns                                ; piece_core:u_piece_core|trial_solutions_reg[0]         ; piece_core:u_piece_core|possible_solutions_reg[0]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.894 ns                 ;
+; 2.056 ns                                ; matrix_driver:u_matrix|row_index[0]                    ; matrix_driver:u_matrix|row_index[0]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.901 ns                 ;
+; 2.076 ns                                ; piece_core:u_piece_core|trial_solutions_reg[3]         ; piece_core:u_piece_core|possible_solutions_reg[3]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.921 ns                 ;
+; 2.082 ns                                ; piece_core:u_piece_core|trial_solutions_reg[9]         ; piece_core:u_piece_core|possible_solutions_reg[9]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.927 ns                 ;
+; 2.085 ns                                ; piece_core:u_piece_core|trial_solutions_reg[1]         ; piece_core:u_piece_core|possible_solutions_reg[1]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.930 ns                 ;
+; 2.096 ns                                ; piece_core:u_piece_core|commit_o_reg[1]                ; piece_core:u_piece_core|p2_o[1]                        ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.941 ns                 ;
+; 2.108 ns                                ; buzzer_ctrl:u_buzzer|half_count[5]                     ; buzzer_ctrl:u_buzzer|half_count[5]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.953 ns                 ;
+; 2.109 ns                                ; piece_core:u_piece_core|commit_x_reg[0]                ; piece_core:u_piece_core|p3_x[0]                        ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.954 ns                 ;
+; 2.116 ns                                ; buzzer_ctrl:u_buzzer|half_count[8]                     ; buzzer_ctrl:u_buzzer|half_count[8]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.961 ns                 ;
+; 2.116 ns                                ; game_ctrl:u_game_ctrl|second_phase[8]                  ; game_ctrl:u_game_ctrl|second_phase[8]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.961 ns                 ;
+; 2.116 ns                                ; buzzer_ctrl:u_buzzer|elapsed_ms[0]                     ; buzzer_ctrl:u_buzzer|elapsed_ms[0]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.961 ns                 ;
+; 2.117 ns                                ; piece_core:u_piece_core|trial_solutions_reg[3]         ; piece_core:u_piece_core|trial_solutions_reg[3]         ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.962 ns                 ;
+; 2.117 ns                                ; buzzer_ctrl:u_buzzer|half_count[0]                     ; buzzer_ctrl:u_buzzer|half_count[0]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.962 ns                 ;
+; 2.117 ns                                ; buzzer_ctrl:u_buzzer|half_count[7]                     ; buzzer_ctrl:u_buzzer|half_count[7]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.962 ns                 ;
+; 2.117 ns                                ; buzzer_ctrl:u_buzzer|half_count[15]                    ; buzzer_ctrl:u_buzzer|half_count[15]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.962 ns                 ;
+; 2.117 ns                                ; game_ctrl:u_game_ctrl|second_phase[15]                 ; game_ctrl:u_game_ctrl|second_phase[15]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.962 ns                 ;
+; 2.117 ns                                ; buzzer_ctrl:u_buzzer|elapsed_ms[7]                     ; buzzer_ctrl:u_buzzer|elapsed_ms[7]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.962 ns                 ;
+; 2.126 ns                                ; buzzer_ctrl:u_buzzer|half_count[9]                     ; buzzer_ctrl:u_buzzer|half_count[9]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.971 ns                 ;
+; 2.126 ns                                ; game_ctrl:u_game_ctrl|second_phase[17]                 ; game_ctrl:u_game_ctrl|second_phase[17]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.971 ns                 ;
+; 2.126 ns                                ; game_ctrl:u_game_ctrl|second_phase[10]                 ; game_ctrl:u_game_ctrl|second_phase[10]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.971 ns                 ;
+; 2.126 ns                                ; game_ctrl:u_game_ctrl|second_phase[9]                  ; game_ctrl:u_game_ctrl|second_phase[9]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.971 ns                 ;
+; 2.126 ns                                ; game_ctrl:u_game_ctrl|second_phase[5]                  ; game_ctrl:u_game_ctrl|second_phase[5]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.971 ns                 ;
+; 2.126 ns                                ; buzzer_ctrl:u_buzzer|elapsed_ms[1]                     ; buzzer_ctrl:u_buzzer|elapsed_ms[1]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.971 ns                 ;
+; 2.126 ns                                ; buzzer_ctrl:u_buzzer|elapsed_ms[2]                     ; buzzer_ctrl:u_buzzer|elapsed_ms[2]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.971 ns                 ;
+; 2.135 ns                                ; buzzer_ctrl:u_buzzer|half_count[10]                    ; buzzer_ctrl:u_buzzer|half_count[10]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.980 ns                 ;
+; 2.136 ns                                ; piece_core:u_piece_core|move_o_reg[1]                  ; piece_core:u_piece_core|move_o_reg[1]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.981 ns                 ;
+; 2.143 ns                                ; piece_core:u_piece_core|selected_valid_reg             ; piece_core:u_piece_core|selected_valid_reg             ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.988 ns                 ;
+; 2.144 ns                                ; game_ctrl:u_game_ctrl|second_phase[25]                 ; game_ctrl:u_game_ctrl|second_phase[25]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.989 ns                 ;
+; 2.144 ns                                ; game_ctrl:u_game_ctrl|second_phase[20]                 ; game_ctrl:u_game_ctrl|second_phase[20]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.989 ns                 ;
+; 2.144 ns                                ; game_ctrl:u_game_ctrl|second_phase[19]                 ; game_ctrl:u_game_ctrl|second_phase[19]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.989 ns                 ;
+; 2.144 ns                                ; score_ctrl:u_score|steps_tens[1]                       ; score_ctrl:u_score|steps_tens[1]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.989 ns                 ;
+; 2.145 ns                                ; game_ctrl:u_game_ctrl|second_phase[7]                  ; game_ctrl:u_game_ctrl|second_phase[7]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.990 ns                 ;
+; 2.146 ns                                ; game_ctrl:u_game_ctrl|second_phase[0]                  ; game_ctrl:u_game_ctrl|second_phase[0]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.991 ns                 ;
+; 2.148 ns                                ; piece_core:u_piece_core|commit_piece_reg[1]            ; piece_core:u_piece_core|locked_reg[1]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.993 ns                 ;
+; 2.150 ns                                ; game_ctrl:u_game_ctrl|second_phase[18]                 ; game_ctrl:u_game_ctrl|second_phase[18]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.995 ns                 ;
+; 2.151 ns                                ; piece_core:u_piece_core|solution_index_reg[0]          ; piece_core:u_piece_core|solution_index_reg[0]          ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.996 ns                 ;
+; 2.151 ns                                ; piece_core:u_piece_core|solution_index_reg[1]          ; piece_core:u_piece_core|solution_index_reg[1]          ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 1.996 ns                 ;
+; 2.155 ns                                ; piece_core:u_piece_core|trial_solutions_reg[6]         ; piece_core:u_piece_core|trial_solutions_reg[6]         ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.000 ns                 ;
+; 2.155 ns                                ; piece_core:u_piece_core|commit_piece_reg[1]            ; piece_core:u_piece_core|locked_reg[0]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.000 ns                 ;
+; 2.158 ns                                ; score_ctrl:u_score|steps_ones[3]                       ; score_ctrl:u_score|steps_ones[3]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.003 ns                 ;
+; 2.162 ns                                ; piece_core:u_piece_core|check_y_reg[0]                 ; piece_core:u_piece_core|check_y_reg[0]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.007 ns                 ;
+; 2.163 ns                                ; piece_core:u_piece_core|check_y_reg[0]                 ; piece_core:u_piece_core|check_y_reg[1]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.008 ns                 ;
+; 2.170 ns                                ; keypad_ctrl:u_keypad|press_count[2]                    ; keypad_ctrl:u_keypad|press_count[2]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.015 ns                 ;
+; 2.170 ns                                ; layout_loader:u_layout_loader|lfsr_reg[4]              ; layout_loader:u_layout_loader|layout_index_reg[1]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.015 ns                 ;
+; 2.170 ns                                ; layout_loader:u_layout_loader|lfsr_reg[4]              ; layout_loader:u_layout_loader|lfsr_reg[0]              ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.015 ns                 ;
+; 2.172 ns                                ; keypad_ctrl:u_keypad|press_count[2]                    ; keypad_ctrl:u_keypad|press_count[1]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.017 ns                 ;
+; 2.182 ns                                ; game_ctrl:u_game_ctrl|state_reg[0]                     ; game_ctrl:u_game_ctrl|state_reg[0]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.027 ns                 ;
+; 2.186 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[1]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[8]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.031 ns                 ;
+; 2.191 ns                                ; piece_core:u_piece_core|selected_reg[0]                ; piece_core:u_piece_core|selected_reg[0]                ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.036 ns                 ;
+; 2.192 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[1]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[6]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.037 ns                 ;
+; 2.194 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[1]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[5]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.039 ns                 ;
+; 2.199 ns                                ; keypad_ctrl:u_keypad|release_count[2]                  ; keypad_ctrl:u_keypad|release_count[2]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.044 ns                 ;
+; 2.201 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[1]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[7]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.046 ns                 ;
+; 2.202 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[1]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[2]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.047 ns                 ;
+; 2.202 ns                                ; game_ctrl:u_game_ctrl|time_ones[2]                     ; game_ctrl:u_game_ctrl|time_ones[2]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.047 ns                 ;
+; 2.203 ns                                ; keypad_ctrl:u_keypad|release_count[2]                  ; keypad_ctrl:u_keypad|release_count[1]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.048 ns                 ;
+; 2.203 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[1]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[4]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.048 ns                 ;
+; 2.210 ns                                ; keypad_ctrl:u_keypad|release_count[2]                  ; keypad_ctrl:u_keypad|release_count[0]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.055 ns                 ;
+; 2.221 ns                                ; buzzer_ctrl:u_buzzer|half_count[6]                     ; buzzer_ctrl:u_buzzer|half_count[6]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.066 ns                 ;
+; 2.221 ns                                ; buzzer_ctrl:u_buzzer|half_count[1]                     ; buzzer_ctrl:u_buzzer|half_count[1]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.066 ns                 ;
+; 2.221 ns                                ; game_ctrl:u_game_ctrl|second_phase[16]                 ; game_ctrl:u_game_ctrl|second_phase[16]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.066 ns                 ;
+; 2.221 ns                                ; game_ctrl:u_game_ctrl|second_phase[11]                 ; game_ctrl:u_game_ctrl|second_phase[11]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.066 ns                 ;
+; 2.221 ns                                ; buzzer_ctrl:u_buzzer|elapsed_ms[3]                     ; buzzer_ctrl:u_buzzer|elapsed_ms[3]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.066 ns                 ;
+; 2.221 ns                                ; buzzer_ctrl:u_buzzer|elapsed_ms[8]                     ; buzzer_ctrl:u_buzzer|elapsed_ms[8]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.066 ns                 ;
+; 2.222 ns                                ; piece_core:u_piece_core|trial_solutions_reg[0]         ; piece_core:u_piece_core|trial_solutions_reg[0]         ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.067 ns                 ;
+; 2.222 ns                                ; piece_core:u_piece_core|move_o_reg[0]                  ; piece_core:u_piece_core|move_o_reg[0]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.067 ns                 ;
+; 2.230 ns                                ; buzzer_ctrl:u_buzzer|half_count[3]                     ; buzzer_ctrl:u_buzzer|half_count[3]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.075 ns                 ;
+; 2.230 ns                                ; buzzer_ctrl:u_buzzer|half_count[13]                    ; buzzer_ctrl:u_buzzer|half_count[13]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.075 ns                 ;
+; 2.230 ns                                ; game_ctrl:u_game_ctrl|second_phase[13]                 ; game_ctrl:u_game_ctrl|second_phase[13]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.075 ns                 ;
+; 2.230 ns                                ; buzzer_ctrl:u_buzzer|elapsed_ms[5]                     ; buzzer_ctrl:u_buzzer|elapsed_ms[5]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.075 ns                 ;
+; 2.230 ns                                ; piece_core:u_piece_core|commit_allowed_reg             ; piece_core:u_piece_core|commit_allowed_reg             ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.075 ns                 ;
+; 2.231 ns                                ; buzzer_ctrl:u_buzzer|half_count[4]                     ; buzzer_ctrl:u_buzzer|half_count[4]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.076 ns                 ;
+; 2.231 ns                                ; buzzer_ctrl:u_buzzer|half_count[2]                     ; buzzer_ctrl:u_buzzer|half_count[2]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.076 ns                 ;
+; 2.231 ns                                ; buzzer_ctrl:u_buzzer|half_count[12]                    ; buzzer_ctrl:u_buzzer|half_count[12]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.076 ns                 ;
+; 2.231 ns                                ; buzzer_ctrl:u_buzzer|half_count[14]                    ; buzzer_ctrl:u_buzzer|half_count[14]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.076 ns                 ;
+; 2.231 ns                                ; game_ctrl:u_game_ctrl|second_phase[14]                 ; game_ctrl:u_game_ctrl|second_phase[14]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.076 ns                 ;
+; 2.231 ns                                ; game_ctrl:u_game_ctrl|second_phase[12]                 ; game_ctrl:u_game_ctrl|second_phase[12]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.076 ns                 ;
+; 2.231 ns                                ; buzzer_ctrl:u_buzzer|tone_reg                          ; buzzer_ctrl:u_buzzer|tone_reg                          ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.076 ns                 ;
+; 2.231 ns                                ; buzzer_ctrl:u_buzzer|elapsed_ms[6]                     ; buzzer_ctrl:u_buzzer|elapsed_ms[6]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.076 ns                 ;
+; 2.231 ns                                ; buzzer_ctrl:u_buzzer|effect_reg.E_NONE                 ; buzzer_ctrl:u_buzzer|effect_reg.E_NONE                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.076 ns                 ;
+; 2.231 ns                                ; buzzer_ctrl:u_buzzer|elapsed_ms[4]                     ; buzzer_ctrl:u_buzzer|elapsed_ms[4]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.076 ns                 ;
+; 2.231 ns                                ; piece_core:u_piece_core|check_active_reg               ; piece_core:u_piece_core|check_active_reg               ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.076 ns                 ;
+; 2.232 ns                                ; game_ctrl:u_game_ctrl|second_phase[21]                 ; game_ctrl:u_game_ctrl|second_phase[21]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.077 ns                 ;
+; 2.233 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_quarter[1] ; tick_gen:u_tick_gen|\g_shared_divider:count_quarter[1] ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.078 ns                 ;
+; 2.233 ns                                ; layout_loader:u_layout_loader|lfsr_reg[5]              ; layout_loader:u_layout_loader|lfsr_reg[0]              ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.078 ns                 ;
+; 2.235 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_quarter[1] ; tick_gen:u_tick_gen|ce_1s_o                            ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.080 ns                 ;
+; 2.239 ns                                ; game_ctrl:u_game_ctrl|second_phase[3]                  ; game_ctrl:u_game_ctrl|second_phase[3]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.084 ns                 ;
+; 2.240 ns                                ; game_ctrl:u_game_ctrl|second_phase[2]                  ; game_ctrl:u_game_ctrl|second_phase[2]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.085 ns                 ;
+; 2.242 ns                                ; buzzer_ctrl:u_buzzer|half_count[11]                    ; buzzer_ctrl:u_buzzer|half_count[11]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.087 ns                 ;
+; 2.247 ns                                ; keypad_ctrl:u_keypad|scan_col[0]                       ; keypad_ctrl:u_keypad|scan_col[0]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.092 ns                 ;
+; 2.249 ns                                ; game_ctrl:u_game_ctrl|second_phase[24]                 ; game_ctrl:u_game_ctrl|second_phase[24]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.094 ns                 ;
+; 2.249 ns                                ; game_ctrl:u_game_ctrl|second_phase[4]                  ; game_ctrl:u_game_ctrl|second_phase[4]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.094 ns                 ;
+; 2.251 ns                                ; game_ctrl:u_game_ctrl|second_phase[6]                  ; game_ctrl:u_game_ctrl|second_phase[6]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.096 ns                 ;
+; 2.251 ns                                ; game_ctrl:u_game_ctrl|second_phase[1]                  ; game_ctrl:u_game_ctrl|second_phase[1]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.096 ns                 ;
+; 2.251 ns                                ; score_ctrl:u_score|steps_tens[2]                       ; score_ctrl:u_score|steps_tens[2]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.096 ns                 ;
+; 2.251 ns                                ; matrix_driver:u_matrix|row_index[1]                    ; matrix_driver:u_matrix|row_index[2]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.096 ns                 ;
+; 2.252 ns                                ; score_ctrl:u_score|score_ones[0]                       ; score_ctrl:u_score|score_ones[0]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.097 ns                 ;
+; 2.259 ns                                ; score_ctrl:u_score|steps_tens[0]                       ; score_ctrl:u_score|steps_tens[0]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.104 ns                 ;
+; 2.261 ns                                ; game_ctrl:u_game_ctrl|second_phase[23]                 ; game_ctrl:u_game_ctrl|second_phase[23]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.106 ns                 ;
+; 2.261 ns                                ; game_ctrl:u_game_ctrl|second_phase[22]                 ; game_ctrl:u_game_ctrl|second_phase[22]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.106 ns                 ;
+; 2.262 ns                                ; piece_core:u_piece_core|check_x_reg[0]                 ; piece_core:u_piece_core|check_x_reg[0]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.107 ns                 ;
+; 2.263 ns                                ; keypad_ctrl:u_keypad|press_count[1]                    ; keypad_ctrl:u_keypad|press_count[1]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.108 ns                 ;
+; 2.264 ns                                ; keypad_ctrl:u_keypad|press_count[1]                    ; keypad_ctrl:u_keypad|press_count[2]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.109 ns                 ;
+; 2.266 ns                                ; piece_core:u_piece_core|check_x_reg[0]                 ; piece_core:u_piece_core|check_x_reg[1]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.111 ns                 ;
+; 2.269 ns                                ; piece_core:u_piece_core|trial_solutions_reg[8]         ; piece_core:u_piece_core|trial_solutions_reg[8]         ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.114 ns                 ;
+; 2.270 ns                                ; piece_core:u_piece_core|trial_solutions_reg[6]         ; piece_core:u_piece_core|possible_solutions_reg[6]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.115 ns                 ;
+; 2.272 ns                                ; piece_core:u_piece_core|trial_solutions_reg[5]         ; piece_core:u_piece_core|trial_solutions_reg[5]         ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.117 ns                 ;
+; 2.273 ns                                ; piece_core:u_piece_core|solution_index_reg[3]          ; piece_core:u_piece_core|solution_index_reg[3]          ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.118 ns                 ;
+; 2.274 ns                                ; piece_core:u_piece_core|locked_reg[0]                  ; piece_core:u_piece_core|locked_reg[0]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.119 ns                 ;
+; 2.277 ns                                ; piece_core:u_piece_core|locked_reg[1]                  ; piece_core:u_piece_core|locked_reg[1]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.122 ns                 ;
+; 2.283 ns                                ; piece_core:u_piece_core|solution_index_reg[2]          ; piece_core:u_piece_core|solution_index_reg[2]          ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.128 ns                 ;
+; 2.284 ns                                ; keypad_ctrl:u_keypad|release_count[1]                  ; keypad_ctrl:u_keypad|release_count[1]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.129 ns                 ;
+; 2.292 ns                                ; keypad_ctrl:u_keypad|release_count[1]                  ; keypad_ctrl:u_keypad|release_count[2]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.137 ns                 ;
+; 2.293 ns                                ; buzzer_ctrl:u_buzzer|effect_reg.E_LOSE                 ; buzzer_ctrl:u_buzzer|effect_reg.E_LOSE                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.138 ns                 ;
+; 2.297 ns                                ; buzzer_ctrl:u_buzzer|effect_reg.E_MOVE                 ; buzzer_ctrl:u_buzzer|effect_reg.E_MOVE                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.142 ns                 ;
+; 2.301 ns                                ; keypad_ctrl:u_keypad|release_count[1]                  ; keypad_ctrl:u_keypad|release_count[0]                  ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.146 ns                 ;
+; 2.311 ns                                ; keypad_ctrl:u_keypad|held                              ; keypad_ctrl:u_keypad|key_valid_o                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.156 ns                 ;
+; 2.318 ns                                ; score_ctrl:u_score|steps_ones[0]                       ; score_ctrl:u_score|steps_ones[0]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.163 ns                 ;
+; 2.327 ns                                ; piece_core:u_piece_core|commit_y_reg[0]                ; piece_core:u_piece_core|p2_y[0]                        ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.172 ns                 ;
+; 2.328 ns                                ; score_ctrl:u_score|score_tens[0]                       ; score_ctrl:u_score|score_tens[0]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.173 ns                 ;
+; 2.330 ns                                ; keypad_ctrl:u_keypad|scan_col[1]                       ; keypad_ctrl:u_keypad|frame_pressed                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.175 ns                 ;
+; 2.351 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[0]   ; tick_gen:u_tick_gen|ce_1ms_o                           ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.196 ns                 ;
+; 2.357 ns                                ; game_ctrl:u_game_ctrl|state_reg[1]                     ; game_ctrl:u_game_ctrl|state_reg[0]                     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.202 ns                 ;
+; 2.366 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[0]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[8]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.211 ns                 ;
+; 2.372 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[0]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[6]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.217 ns                 ;
+; 2.375 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[0]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[7]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.220 ns                 ;
+; 2.376 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[0]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[2]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.221 ns                 ;
+; 2.377 ns                                ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[0]   ; tick_gen:u_tick_gen|\g_shared_divider:count_250ms[4]   ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.222 ns                 ;
+; 2.392 ns                                ; piece_core:u_piece_core|trial_solutions_reg[4]         ; piece_core:u_piece_core|possible_solutions_reg[4]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.237 ns                 ;
+; 2.401 ns                                ; piece_core:u_piece_core|trial_solutions_reg[2]         ; piece_core:u_piece_core|possible_solutions_reg[2]      ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.246 ns                 ;
+; 2.418 ns                                ; matrix_driver:u_matrix|row_index[0]                    ; matrix_driver:u_matrix|row_index[2]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.263 ns                 ;
+; 2.421 ns                                ; matrix_driver:u_matrix|row_index[0]                    ; matrix_driver:u_matrix|row_index[1]                    ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.266 ns                 ;
+; 2.439 ns                                ; keypad_ctrl:u_keypad|row_meta[2]                       ; keypad_ctrl:u_keypad|row_sync[2]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.284 ns                 ;
+; 2.466 ns                                ; piece_core:u_piece_core|commit_o_reg[1]                ; piece_core:u_piece_core|p1_o[1]                        ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.311 ns                 ;
+; 2.504 ns                                ; piece_core:u_piece_core|check_active_reg               ; piece_core:u_piece_core|check_x_reg[1]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.349 ns                 ;
+; 2.513 ns                                ; piece_core:u_piece_core|check_active_reg               ; piece_core:u_piece_core|check_x_reg[0]                 ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.358 ns                 ;
+; 2.518 ns                                ; piece_core:u_piece_core|trial_solutions_reg[10]        ; piece_core:u_piece_core|possible_solutions_reg[10]     ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.363 ns                 ;
+; 2.518 ns                                ; piece_core:u_piece_core|move_piece_reg[0]              ; piece_core:u_piece_core|commit_piece_reg[0]            ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.363 ns                 ;
+; 2.525 ns                                ; piece_core:u_piece_core|collision_reg                  ; piece_core:u_piece_core|commit_allowed_reg             ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.370 ns                 ;
+; 2.530 ns                                ; piece_core:u_piece_core|commit_o_reg[1]                ; piece_core:u_piece_core|p3_o[1]                        ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.375 ns                 ;
+; 2.537 ns                                ; keypad_ctrl:u_keypad|row_meta[0]                       ; keypad_ctrl:u_keypad|row_sync[0]                       ; clk_i      ; clk_i    ; 0.000 ns                   ; -0.155 ns                  ; 2.382 ns                 ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu)    ;                                                        ;            ;          ;                            ;                            ;                          ;
++-----------------------------------------+--------------------------------------------------------+--------------------------------------------------------+------------+----------+----------------------------+----------------------------+--------------------------+
+
+
++-----------------------------------------------------------------------------------------------+
+; tsu                                                                                           ;
++-------+--------------+------------+-------------+----------------------------------+----------+
+; Slack ; Required tsu ; Actual tsu ; From        ; To                               ; To Clock ;
++-------+--------------+------------+-------------+----------------------------------+----------+
+; N/A   ; None         ; 2.713 ns   ; kb_row_i[1] ; keypad_ctrl:u_keypad|row_meta[1] ; clk_i    ;
+; N/A   ; None         ; 2.261 ns   ; kb_row_i[3] ; keypad_ctrl:u_keypad|row_meta[3] ; clk_i    ;
+; N/A   ; None         ; 2.199 ns   ; kb_row_i[0] ; keypad_ctrl:u_keypad|row_meta[0] ; clk_i    ;
+; N/A   ; None         ; 2.184 ns   ; kb_row_i[2] ; keypad_ctrl:u_keypad|row_meta[2] ; clk_i    ;
++-------+--------------+------------+-------------+----------------------------------+----------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; tco                                                                                                                                                                               ;
++-----------------------------------------+-----------------------------------------------------+------------+-------------------------------------+-------------------+------------+
+; Slack                                   ; Required tco                                        ; Actual tco ; From                                ; To                ; From Clock ;
++-----------------------------------------+-----------------------------------------------------+------------+-------------------------------------+-------------------+------------+
+; N/A                                     ; None                                                ; 41.208 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 41.144 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 41.121 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.924 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.860 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.711 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.707 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.643 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.490 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.473 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.466 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.457 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.426 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.198 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.189 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.182 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 40.047 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.989 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.972 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.965 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.801 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.775 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.755 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.748 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.705 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.570 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.534 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.517 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.514 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.488 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.435 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.300 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.271 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.230 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.230 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.227 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.160 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.111 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.083 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.025 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.013 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 39.009 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.972 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.820 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.817 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.801 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.796 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.763 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_g_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.725 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.663 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.654 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.563 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.562 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.517 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.508 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.479 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_g_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.383 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.379 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.364 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.319 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.303 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.300 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.300 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.291 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.279 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.262 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_g_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.244 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.162 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.113 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_g_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.083 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.062 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 38.045 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_g_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.945 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.941 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.901 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.880 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.877 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.845 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.829 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_g_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.800 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.792 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.779 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_g_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.648 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.641 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.612 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_g_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.583 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.495 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_g_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.478 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.436 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.426 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_g_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.395 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_g_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.382 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.377 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.373 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.347 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_r_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.278 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_g_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.164 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.160 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.090 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.061 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_g_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.050 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.026 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.026 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 37.016 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_g_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.937 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_r_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.854 ns  ; piece_core:u_piece_core|p2_y[2]     ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.846 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_g_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.693 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.689 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.640 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.436 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_g_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.355 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_g_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.355 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.348 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.270 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.203 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.190 ns  ; piece_core:u_piece_core|p2_y[2]     ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.184 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 36.142 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.938 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_g_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.932 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_g_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.871 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.838 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.683 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.662 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_r_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.558 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_g_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.396 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.376 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_r_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.347 ns  ; game_ctrl:u_game_ctrl|level_reg[1]  ; matrix_col_g_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.288 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_g_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.156 ns  ; matrix_driver:u_matrix|row_index[0] ; matrix_col_g_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.148 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_g_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.078 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_r_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 35.020 ns  ; piece_core:u_piece_core|p2_y[2]     ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.959 ns  ; piece_core:u_piece_core|p2_y[2]     ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.956 ns  ; piece_core:u_piece_core|p2_y[2]     ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.954 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_g_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.953 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_r_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.944 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_r_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.937 ns  ; game_ctrl:u_game_ctrl|level_reg[0]  ; matrix_col_g_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.891 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.875 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_g_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.817 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_r_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.683 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.645 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_g_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.598 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.577 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.577 ns  ; matrix_driver:u_matrix|row_index[1] ; matrix_col_g_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.557 ns  ; piece_core:u_piece_core|p2_y[2]     ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.545 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.456 ns  ; piece_core:u_piece_core|p2_y[2]     ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.452 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_g_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.445 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.438 ns  ; piece_core:u_piece_core|p0_y[0]     ; matrix_col_g_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.311 ns  ; piece_core:u_piece_core|p0_y[1]     ; matrix_col_g_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.310 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_g_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.294 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.239 ns  ; piece_core:u_piece_core|p2_y[2]     ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.232 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.154 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.078 ns  ; piece_core:u_piece_core|p0_o[1]     ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 34.014 ns  ; piece_core:u_piece_core|p0_o[1]     ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.995 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.995 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_g_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.887 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_g_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.871 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.868 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.788 ns  ; piece_core:u_piece_core|p2_y[0]     ; matrix_col_g_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.722 ns  ; piece_core:u_piece_core|p3_y[1]     ; matrix_col_r_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.661 ns  ; piece_core:u_piece_core|p0_y[2]     ; matrix_col_g_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.444 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.392 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.365 ns  ; piece_core:u_piece_core|p2_y[1]     ; matrix_col_g_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.356 ns  ; piece_core:u_piece_core|p3_y[1]     ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.349 ns  ; piece_core:u_piece_core|p2_y[2]     ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.343 ns  ; piece_core:u_piece_core|p0_o[1]     ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.336 ns  ; piece_core:u_piece_core|p0_o[1]     ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.238 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.215 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_r_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.143 ns  ; piece_core:u_piece_core|p2_o[1]     ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.119 ns  ; piece_core:u_piece_core|p3_y[1]     ; matrix_col_g_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.062 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.048 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 33.011 ns  ; piece_core:u_piece_core|p2_y[2]     ; matrix_col_g_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.992 ns  ; piece_core:u_piece_core|p3_y[1]     ; matrix_col_g_o[1] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.859 ns  ; piece_core:u_piece_core|p0_o[1]     ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.714 ns  ; matrix_driver:u_matrix|row_index[2] ; matrix_col_g_o[0] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.671 ns  ; piece_core:u_piece_core|p0_o[1]     ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.568 ns  ; piece_core:u_piece_core|p3_y[1]     ; matrix_col_r_o[5] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.516 ns  ; piece_core:u_piece_core|p3_y[1]     ; matrix_col_r_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.479 ns  ; piece_core:u_piece_core|p2_o[1]     ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.408 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_g_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.404 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.384 ns  ; piece_core:u_piece_core|p0_o[1]     ; matrix_col_r_o[7] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.362 ns  ; piece_core:u_piece_core|p3_y[1]     ; matrix_col_r_o[4] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.215 ns  ; piece_core:u_piece_core|p3_y[0]     ; matrix_col_g_o[6] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.208 ns  ; piece_core:u_piece_core|p2_o[0]     ; matrix_col_g_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.186 ns  ; piece_core:u_piece_core|p3_y[1]     ; matrix_col_r_o[3] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.172 ns  ; piece_core:u_piece_core|p3_y[1]     ; matrix_col_r_o[2] ; clk_i      ;
+; N/A                                     ; None                                                ; 32.032 ns  ; piece_core:u_piece_core|p2_y[2]     ; matrix_col_r_o[0] ; clk_i      ;
+; Timing analysis restricted to 200 rows. ; To change the limit use Settings (Assignments menu) ;            ;                                     ;                   ;            ;
++-----------------------------------------+-----------------------------------------------------+------------+-------------------------------------+-------------------+------------+
+
+
++-------------------------------------------------------------------------+
+; tpd                                                                     ;
++-------+-------------------+-----------------+-------+-------------------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From  ; To                ;
++-------+-------------------+-----------------+-------+-------------------+
+; N/A   ; None              ; 16.886 ns       ; sw7_i ; matrix_col_g_o[5] ;
+; N/A   ; None              ; 15.218 ns       ; sw7_i ; matrix_col_g_o[2] ;
+; N/A   ; None              ; 14.631 ns       ; sw7_i ; cat_o[5]          ;
+; N/A   ; None              ; 14.335 ns       ; sw7_i ; cat_o[2]          ;
+; N/A   ; None              ; 14.082 ns       ; sw7_i ; cat_o[4]          ;
+; N/A   ; None              ; 13.988 ns       ; sw7_i ; matrix_row_o[5]   ;
+; N/A   ; None              ; 13.802 ns       ; sw7_i ; matrix_col_r_o[0] ;
+; N/A   ; None              ; 13.786 ns       ; sw7_i ; cat_o[1]          ;
+; N/A   ; None              ; 13.709 ns       ; sw7_i ; matrix_col_r_o[7] ;
+; N/A   ; None              ; 13.591 ns       ; sw7_i ; cat_o[3]          ;
+; N/A   ; None              ; 13.483 ns       ; sw7_i ; matrix_row_o[0]   ;
+; N/A   ; None              ; 13.406 ns       ; sw7_i ; matrix_col_g_o[3] ;
+; N/A   ; None              ; 13.382 ns       ; sw7_i ; matrix_col_r_o[4] ;
+; N/A   ; None              ; 13.340 ns       ; sw7_i ; matrix_col_r_o[3] ;
+; N/A   ; None              ; 13.170 ns       ; sw7_i ; matrix_col_r_o[1] ;
+; N/A   ; None              ; 13.159 ns       ; sw7_i ; matrix_col_r_o[6] ;
+; N/A   ; None              ; 13.103 ns       ; sw7_i ; matrix_row_o[4]   ;
+; N/A   ; None              ; 13.056 ns       ; sw7_i ; matrix_col_g_o[4] ;
+; N/A   ; None              ; 12.996 ns       ; sw7_i ; matrix_row_o[6]   ;
+; N/A   ; None              ; 12.803 ns       ; sw7_i ; matrix_col_g_o[1] ;
+; N/A   ; None              ; 12.758 ns       ; sw7_i ; matrix_col_g_o[0] ;
+; N/A   ; None              ; 12.678 ns       ; sw7_i ; matrix_row_o[2]   ;
+; N/A   ; None              ; 12.495 ns       ; sw7_i ; matrix_row_o[7]   ;
+; N/A   ; None              ; 12.465 ns       ; sw7_i ; matrix_row_o[3]   ;
+; N/A   ; None              ; 12.375 ns       ; sw7_i ; cat_o[0]          ;
+; N/A   ; None              ; 12.297 ns       ; sw7_i ; matrix_col_r_o[2] ;
+; N/A   ; None              ; 12.226 ns       ; sw7_i ; matrix_col_r_o[5] ;
+; N/A   ; None              ; 12.224 ns       ; sw7_i ; matrix_col_g_o[7] ;
+; N/A   ; None              ; 11.949 ns       ; sw7_i ; matrix_row_o[1]   ;
+; N/A   ; None              ; 11.856 ns       ; sw7_i ; cat_o[6]          ;
+; N/A   ; None              ; 11.172 ns       ; sw7_i ; matrix_col_g_o[6] ;
+; N/A   ; None              ; 10.533 ns       ; sw7_i ; cat_o[7]          ;
+; N/A   ; None              ; 10.509 ns       ; sw7_i ; buzzer_o          ;
+; N/A   ; None              ; 10.359 ns       ; sw7_i ; kb_col_o[3]       ;
+; N/A   ; None              ; 10.324 ns       ; sw7_i ; seg_o[0]          ;
+; N/A   ; None              ; 9.288 ns        ; sw7_i ; kb_col_o[0]       ;
+; N/A   ; None              ; 9.284 ns        ; sw7_i ; kb_col_o[2]       ;
+; N/A   ; None              ; 9.283 ns        ; sw7_i ; kb_col_o[1]       ;
+; N/A   ; None              ; 9.211 ns        ; sw7_i ; seg_o[4]          ;
+; N/A   ; None              ; 9.208 ns        ; sw7_i ; seg_o[3]          ;
+; N/A   ; None              ; 9.206 ns        ; sw7_i ; seg_o[1]          ;
+; N/A   ; None              ; 9.203 ns        ; sw7_i ; seg_o[2]          ;
+; N/A   ; None              ; 9.181 ns        ; sw7_i ; seg_o[6]          ;
+; N/A   ; None              ; 9.179 ns        ; sw7_i ; seg_o[5]          ;
++-------+-------------------+-----------------+-------+-------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; th                                                                                                  ;
++---------------+-------------+-----------+-------------+----------------------------------+----------+
+; Minimum Slack ; Required th ; Actual th ; From        ; To                               ; To Clock ;
++---------------+-------------+-----------+-------------+----------------------------------+----------+
+; N/A           ; None        ; -1.630 ns ; kb_row_i[2] ; keypad_ctrl:u_keypad|row_meta[2] ; clk_i    ;
+; N/A           ; None        ; -1.645 ns ; kb_row_i[0] ; keypad_ctrl:u_keypad|row_meta[0] ; clk_i    ;
+; N/A           ; None        ; -1.707 ns ; kb_row_i[3] ; keypad_ctrl:u_keypad|row_meta[3] ; clk_i    ;
+; N/A           ; None        ; -2.159 ns ; kb_row_i[1] ; keypad_ctrl:u_keypad|row_meta[1] ; clk_i    ;
++---------------+-------------+-----------+-------------+----------------------------------+----------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Classic Timing Analyzer
+    Info: Version 9.1 Build 222 10/21/2009 SJ Full Version
+    Info: Processing started: Mon Oct 12 14:25:17 2026
+Info: Command: quartus_tan --read_settings_files=off --write_settings_files=off puzzle_game -c puzzle_game
+Info: Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info: Started post-fitting delay annotation
+Info: Delay annotation completed successfully
+Info: Slack time is 752 ps for clock "clk_i" between source register "piece_core:u_piece_core|compare_board_x_reg[0]" and destination register "piece_core:u_piece_core|collision_reg"
+    Info: Fmax is 51.95 MHz (period= 19.248 ns)
+    Info: + Largest register to register requirement is 19.291 ns
+        Info: + Setup relationship between source and destination is 20.000 ns
+            Info: + Latch edge is 20.000 ns
+                Info: Clock period of Destination clock "clk_i" is 20.000 ns with  offset of 0.000 ns and duty cycle of 50
+                Info: Multicycle Setup factor for Destination register is 1
+            Info: - Launch edge is 0.000 ns
+                Info: Clock period of Source clock "clk_i" is 20.000 ns with  offset of 0.000 ns and duty cycle of 50
+                Info: Multicycle Setup factor for Source register is 1
+        Info: + Largest clock skew is 0.000 ns
+            Info: + Shortest clock path from clock "clk_i" to destination register is 3.819 ns
+                Info: 1: + IC(0.000 ns) + CELL(1.163 ns) = 1.163 ns; Loc. = PIN_18; Fanout = 292; CLK Node = 'clk_i'
+                Info: 2: + IC(1.738 ns) + CELL(0.918 ns) = 3.819 ns; Loc. = LC_X15_Y7_N4; Fanout = 2; REG Node = 'piece_core:u_piece_core|collision_reg'
+                Info: Total cell delay = 2.081 ns ( 54.49 % )
+                Info: Total interconnect delay = 1.738 ns ( 45.51 % )
+            Info: - Longest clock path from clock "clk_i" to source register is 3.819 ns
+                Info: 1: + IC(0.000 ns) + CELL(1.163 ns) = 1.163 ns; Loc. = PIN_18; Fanout = 292; CLK Node = 'clk_i'
+                Info: 2: + IC(1.738 ns) + CELL(0.918 ns) = 3.819 ns; Loc. = LC_X11_Y6_N1; Fanout = 3; REG Node = 'piece_core:u_piece_core|compare_board_x_reg[0]'
+                Info: Total cell delay = 2.081 ns ( 54.49 % )
+                Info: Total interconnect delay = 1.738 ns ( 45.51 % )
+        Info: - Micro clock to output delay of source is 0.376 ns
+        Info: - Micro setup delay of destination is 0.333 ns
+    Info: - Longest register to register delay is 18.539 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X11_Y6_N1; Fanout = 3; REG Node = 'piece_core:u_piece_core|compare_board_x_reg[0]'
+        Info: 2: + IC(2.074 ns) + CELL(0.978 ns) = 3.052 ns; Loc. = LC_X11_Y6_N5; Fanout = 2; COMB Node = 'piece_core:u_piece_core|Add11~2'
+        Info: 3: + IC(0.000 ns) + CELL(0.815 ns) = 3.867 ns; Loc. = LC_X11_Y6_N6; Fanout = 9; COMB Node = 'piece_core:u_piece_core|Add11~5'
+        Info: 4: + IC(1.933 ns) + CELL(0.740 ns) = 6.540 ns; Loc. = LC_X10_Y6_N3; Fanout = 2; COMB Node = 'piece_core:u_piece_core|Add14~5'
+        Info: 5: + IC(1.689 ns) + CELL(0.914 ns) = 9.143 ns; Loc. = LC_X14_Y6_N8; Fanout = 1; COMB Node = 'piece_core:u_piece_core|LessThan18~0'
+        Info: 6: + IC(1.911 ns) + CELL(0.511 ns) = 11.565 ns; Loc. = LC_X14_Y7_N9; Fanout = 2; COMB Node = 'piece_core:u_piece_core|LessThan18~3'
+        Info: 7: + IC(1.159 ns) + CELL(0.914 ns) = 13.638 ns; Loc. = LC_X15_Y7_N0; Fanout = 1; COMB Node = 'piece_core:u_piece_core|Mux63~2'
+        Info: 8: + IC(0.773 ns) + CELL(0.511 ns) = 14.922 ns; Loc. = LC_X15_Y7_N6; Fanout = 1; COMB Node = 'piece_core:u_piece_core|Mux63~6'
+        Info: 9: + IC(0.716 ns) + CELL(0.914 ns) = 16.552 ns; Loc. = LC_X15_Y7_N1; Fanout = 2; COMB Node = 'piece_core:u_piece_core|collision_now~9'
+        Info: 10: + IC(1.183 ns) + CELL(0.804 ns) = 18.539 ns; Loc. = LC_X15_Y7_N4; Fanout = 2; REG Node = 'piece_core:u_piece_core|collision_reg'
+        Info: Total cell delay = 7.101 ns ( 38.30 % )
+        Info: Total interconnect delay = 11.438 ns ( 61.70 % )
+Info: Minimum slack time is 1.382 ns for clock "clk_i" between source register "reset_meta" and destination register "reset_n_sync"
+    Info: + Shortest register to register delay is 1.227 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X12_Y2_N5; Fanout = 1; REG Node = 'reset_meta'
+        Info: 2: + IC(0.947 ns) + CELL(0.280 ns) = 1.227 ns; Loc. = LC_X12_Y2_N1; Fanout = 290; REG Node = 'reset_n_sync'
+        Info: Total cell delay = 0.280 ns ( 22.82 % )
+        Info: Total interconnect delay = 0.947 ns ( 77.18 % )
+    Info: - Smallest register to register requirement is -0.155 ns
+        Info: + Hold relationship between source and destination is 0.000 ns
+            Info: + Latch edge is 0.000 ns
+                Info: Clock period of Destination clock "clk_i" is 20.000 ns with  offset of 0.000 ns and duty cycle of 50
+                Info: Multicycle Setup factor for Destination register is 1
+                Info: Multicycle Hold factor for Destination register is 1
+            Info: - Launch edge is 0.000 ns
+                Info: Clock period of Source clock "clk_i" is 20.000 ns with  offset of 0.000 ns and duty cycle of 50
+                Info: Multicycle Setup factor for Source register is 1
+                Info: Multicycle Hold factor for Source register is 1
+        Info: + Smallest clock skew is 0.000 ns
+            Info: + Longest clock path from clock "clk_i" to destination register is 3.819 ns
+                Info: 1: + IC(0.000 ns) + CELL(1.163 ns) = 1.163 ns; Loc. = PIN_18; Fanout = 292; CLK Node = 'clk_i'
+                Info: 2: + IC(1.738 ns) + CELL(0.918 ns) = 3.819 ns; Loc. = LC_X12_Y2_N1; Fanout = 290; REG Node = 'reset_n_sync'
+                Info: Total cell delay = 2.081 ns ( 54.49 % )
+                Info: Total interconnect delay = 1.738 ns ( 45.51 % )
+            Info: - Shortest clock path from clock "clk_i" to source register is 3.819 ns
+                Info: 1: + IC(0.000 ns) + CELL(1.163 ns) = 1.163 ns; Loc. = PIN_18; Fanout = 292; CLK Node = 'clk_i'
+                Info: 2: + IC(1.738 ns) + CELL(0.918 ns) = 3.819 ns; Loc. = LC_X12_Y2_N5; Fanout = 1; REG Node = 'reset_meta'
+                Info: Total cell delay = 2.081 ns ( 54.49 % )
+                Info: Total interconnect delay = 1.738 ns ( 45.51 % )
+        Info: - Micro clock to output delay of source is 0.376 ns
+        Info: + Micro hold delay of destination is 0.221 ns
+Info: tsu for register "keypad_ctrl:u_keypad|row_meta[1]" (data pin = "kb_row_i[1]", clock pin = "clk_i") is 2.713 ns
+    Info: + Longest pin to register delay is 6.199 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.132 ns) = 1.132 ns; Loc. = PIN_112; Fanout = 1; PIN Node = 'kb_row_i[1]'
+        Info: 2: + IC(4.476 ns) + CELL(0.591 ns) = 6.199 ns; Loc. = LC_X12_Y10_N1; Fanout = 1; REG Node = 'keypad_ctrl:u_keypad|row_meta[1]'
+        Info: Total cell delay = 1.723 ns ( 27.79 % )
+        Info: Total interconnect delay = 4.476 ns ( 72.21 % )
+    Info: + Micro setup delay of destination is 0.333 ns
+    Info: - Shortest clock path from clock "clk_i" to destination register is 3.819 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.163 ns) = 1.163 ns; Loc. = PIN_18; Fanout = 292; CLK Node = 'clk_i'
+        Info: 2: + IC(1.738 ns) + CELL(0.918 ns) = 3.819 ns; Loc. = LC_X12_Y10_N1; Fanout = 1; REG Node = 'keypad_ctrl:u_keypad|row_meta[1]'
+        Info: Total cell delay = 2.081 ns ( 54.49 % )
+        Info: Total interconnect delay = 1.738 ns ( 45.51 % )
+Info: tco from clock "clk_i" to destination pin "matrix_col_g_o[4]" through register "matrix_driver:u_matrix|row_index[0]" is 41.208 ns
+    Info: + Longest clock path from clock "clk_i" to source register is 3.819 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.163 ns) = 1.163 ns; Loc. = PIN_18; Fanout = 292; CLK Node = 'clk_i'
+        Info: 2: + IC(1.738 ns) + CELL(0.918 ns) = 3.819 ns; Loc. = LC_X1_Y4_N5; Fanout = 42; REG Node = 'matrix_driver:u_matrix|row_index[0]'
+        Info: Total cell delay = 2.081 ns ( 54.49 % )
+        Info: Total interconnect delay = 1.738 ns ( 45.51 % )
+    Info: + Micro clock to output delay of source is 0.376 ns
+    Info: + Longest register to pin delay is 37.013 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC_X1_Y4_N5; Fanout = 42; REG Node = 'matrix_driver:u_matrix|row_index[0]'
+        Info: 2: + IC(3.000 ns) + CELL(0.914 ns) = 3.914 ns; Loc. = LC_X4_Y7_N2; Fanout = 4; COMB Node = 'piece_core:u_piece_core|Add32~1'
+        Info: 3: + IC(2.447 ns) + CELL(0.740 ns) = 7.101 ns; Loc. = LC_X2_Y6_N0; Fanout = 3; COMB Node = 'piece_core:u_piece_core|Add32~5'
+        Info: 4: + IC(2.476 ns) + CELL(0.978 ns) = 10.555 ns; Loc. = LC_X7_Y7_N2; Fanout = 2; COMB Node = 'piece_core:u_piece_core|Add34~17'
+        Info: 5: + IC(0.000 ns) + CELL(0.815 ns) = 11.370 ns; Loc. = LC_X7_Y7_N3; Fanout = 2; COMB Node = 'piece_core:u_piece_core|Add34~10'
+        Info: 6: + IC(0.744 ns) + CELL(0.200 ns) = 12.314 ns; Loc. = LC_X7_Y7_N7; Fanout = 2; COMB Node = 'piece_core:u_piece_core|source_x~5'
+        Info: 7: + IC(2.067 ns) + CELL(0.740 ns) = 15.121 ns; Loc. = LC_X7_Y6_N0; Fanout = 1; COMB Node = 'piece_core:u_piece_core|render_row~8'
+        Info: 8: + IC(1.925 ns) + CELL(0.511 ns) = 17.557 ns; Loc. = LC_X7_Y7_N9; Fanout = 2; COMB Node = 'piece_core:u_piece_core|render_row~9'
+        Info: 9: + IC(1.926 ns) + CELL(0.200 ns) = 19.683 ns; Loc. = LC_X6_Y5_N2; Fanout = 1; COMB Node = 'piece_core:u_piece_core|render_row~10'
+        Info: 10: + IC(0.710 ns) + CELL(0.740 ns) = 21.133 ns; Loc. = LC_X6_Y5_N8; Fanout = 4; COMB Node = 'piece_core:u_piece_core|render_row~12'
+        Info: 11: + IC(1.920 ns) + CELL(0.740 ns) = 23.793 ns; Loc. = LC_X6_Y4_N2; Fanout = 1; COMB Node = 'piece_core:u_piece_core|row0[4]~6'
+        Info: 12: + IC(1.742 ns) + CELL(0.740 ns) = 26.275 ns; Loc. = LC_X4_Y4_N6; Fanout = 2; COMB Node = 'piece_core:u_piece_core|row0[4]~7'
+        Info: 13: + IC(1.232 ns) + CELL(0.511 ns) = 28.018 ns; Loc. = LC_X5_Y4_N7; Fanout = 1; COMB Node = 'matrix_col_g_o~28'
+        Info: 14: + IC(2.538 ns) + CELL(0.914 ns) = 31.470 ns; Loc. = LC_X2_Y5_N1; Fanout = 1; COMB Node = 'matrix_col_g_o~29'
+        Info: 15: + IC(0.706 ns) + CELL(0.740 ns) = 32.916 ns; Loc. = LC_X2_Y5_N0; Fanout = 1; COMB Node = 'matrix_col_g_o~30'
+        Info: 16: + IC(1.775 ns) + CELL(2.322 ns) = 37.013 ns; Loc. = PIN_41; Fanout = 0; PIN Node = 'matrix_col_g_o[4]'
+        Info: Total cell delay = 11.805 ns ( 31.89 % )
+        Info: Total interconnect delay = 25.208 ns ( 68.11 % )
+Info: Longest tpd from source pin "sw7_i" to destination pin "matrix_col_g_o[5]" is 16.886 ns
+    Info: 1: + IC(0.000 ns) + CELL(1.132 ns) = 1.132 ns; Loc. = PIN_125; Fanout = 38; PIN Node = 'sw7_i'
+    Info: 2: + IC(6.169 ns) + CELL(0.740 ns) = 8.041 ns; Loc. = LC_X8_Y6_N7; Fanout = 1; COMB Node = 'matrix_col_g_o~16'
+    Info: 3: + IC(0.752 ns) + CELL(0.740 ns) = 9.533 ns; Loc. = LC_X8_Y6_N1; Fanout = 2; COMB Node = 'matrix_col_g_o~17'
+    Info: 4: + IC(2.554 ns) + CELL(0.200 ns) = 12.287 ns; Loc. = LC_X5_Y4_N3; Fanout = 1; COMB Node = 'matrix_col_g_o~33'
+    Info: 5: + IC(2.277 ns) + CELL(2.322 ns) = 16.886 ns; Loc. = PIN_40; Fanout = 0; PIN Node = 'matrix_col_g_o[5]'
+    Info: Total cell delay = 5.134 ns ( 30.40 % )
+    Info: Total interconnect delay = 11.752 ns ( 69.60 % )
+Info: th for register "keypad_ctrl:u_keypad|row_meta[2]" (data pin = "kb_row_i[2]", clock pin = "clk_i") is -1.630 ns
+    Info: + Longest clock path from clock "clk_i" to destination register is 3.819 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.163 ns) = 1.163 ns; Loc. = PIN_18; Fanout = 292; CLK Node = 'clk_i'
+        Info: 2: + IC(1.738 ns) + CELL(0.918 ns) = 3.819 ns; Loc. = LC_X13_Y9_N6; Fanout = 1; REG Node = 'keypad_ctrl:u_keypad|row_meta[2]'
+        Info: Total cell delay = 2.081 ns ( 54.49 % )
+        Info: Total interconnect delay = 1.738 ns ( 45.51 % )
+    Info: + Micro hold delay of destination is 0.221 ns
+    Info: - Shortest pin to register delay is 5.670 ns
+        Info: 1: + IC(0.000 ns) + CELL(1.132 ns) = 1.132 ns; Loc. = PIN_113; Fanout = 1; PIN Node = 'kb_row_i[2]'
+        Info: 2: + IC(3.947 ns) + CELL(0.591 ns) = 5.670 ns; Loc. = LC_X13_Y9_N6; Fanout = 1; REG Node = 'keypad_ctrl:u_keypad|row_meta[2]'
+        Info: Total cell delay = 1.723 ns ( 30.39 % )
+        Info: Total interconnect delay = 3.947 ns ( 69.61 % )
+Info: All timing requirements were met for slow timing model timing analysis. See Report window for more details.
+Info: Quartus II 64-Bit Classic Timing Analyzer was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4357 megabytes
+    Info: Processing ended: Mon Oct 12 14:25:18 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

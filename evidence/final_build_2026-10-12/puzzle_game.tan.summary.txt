@@ -1,0 +1,76 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 2.713 ns
+From           : kb_row_i[1]
+To             : keypad_ctrl:u_keypad|row_meta[1]
+From Clock     : --
+To Clock       : clk_i
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 41.208 ns
+From           : matrix_driver:u_matrix|row_index[0]
+To             : matrix_col_g_o[4]
+From Clock     : clk_i
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 16.886 ns
+From           : sw7_i
+To             : matrix_col_g_o[5]
+From Clock     : --
+To Clock       : --
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : -1.630 ns
+From           : kb_row_i[2]
+To             : keypad_ctrl:u_keypad|row_meta[2]
+From Clock     : --
+To Clock       : clk_i
+Failed Paths   : 0
+
+Type           : Clock Setup: 'clk_i'
+Slack          : 0.752 ns
+Required Time  : 50.00 MHz ( period = 20.000 ns )
+Actual Time    : 51.95 MHz ( period = 19.248 ns )
+From           : piece_core:u_piece_core|compare_board_x_reg[0]
+To             : piece_core:u_piece_core|collision_reg
+From Clock     : clk_i
+To Clock       : clk_i
+Failed Paths   : 0
+
+Type           : Clock Hold: 'clk_i'
+Slack          : 1.382 ns
+Required Time  : 50.00 MHz ( period = 20.000 ns )
+Actual Time    : N/A
+From           : reset_meta
+To             : reset_n_sync
+From Clock     : clk_i
+To Clock       : clk_i
+Failed Paths   : 0
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+--------------------------------------------------------------------------------------
+

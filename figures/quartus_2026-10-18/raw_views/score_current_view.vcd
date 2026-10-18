@@ -1,0 +1,116 @@
+$comment
+Exact selected-port view for Quartus Waveform Editor.
+Source: D:\desktop\digtal-test\puzzle_game\simulation\results\2026-10-18\score_ctrl.vcd
+Source SHA-256: FCC4C3E5EB157E3D472D295797F1F12769947D562AB3C51E005FCC4B7E66EF7E
+Port filtering and split-bit bus merging only; no waveform redraw.
+Original signal values and absolute event times are retained.
+Displayed continuous window: 0 .. 160 ns; source is not modified.
+The endpoint timestamp marks the requested crop boundary, not a new event.
+$end
+$date
+10/18/2026 23:45:55
+$end
+$version
+Exact port projection of QUARTUS_VCD_EXPORT 1.0
+$end
+$timescale 1 ps $end
+$scope module score $end
+$var reg 1 a clk_i $end
+$var reg 1 b reset_n_i $end
+$var reg 3 c state_i [2:0] $end
+$var reg 1 d move_accepted_i $end
+$var reg 1 e ce_1s_i $end
+$var reg 1 f level_complete_i $end
+$var reg 1 g restart_i $end
+$var reg 4 h steps_tens_o [3:0] $end
+$var reg 4 i steps_ones_o [3:0] $end
+$var reg 4 j score_tens_o [3:0] $end
+$var reg 4 k score_ones_o [3:0] $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+0a
+0b
+b000 c
+0d
+0e
+0f
+0g
+b0000 h
+b0000 i
+b1001 j
+b1001 k
+$end
+#10000
+1a
+#20000
+0a
+1b
+#25000
+b011 c
+#30000
+1a
+#40000
+0a
+#45000
+1d
+#50000
+1a
+b0001 i
+b1000 k
+#55000
+0d
+#60000
+0a
+#65000
+1e
+#70000
+1a
+b0111 k
+#75000
+0e
+#80000
+0a
+#85000
+1d
+1e
+#90000
+1a
+b0010 i
+b0101 k
+#95000
+0d
+0e
+#100000
+0a
+#105000
+1e
+1f
+#110000
+1a
+#115000
+0e
+0f
+#120000
+0a
+#125000
+1g
+#130000
+1a
+b0000 i
+b1001 k
+#135000
+0g
+#140000
+0a
+#145000
+1d
+#150000
+1a
+b0001 i
+b1000 k
+#155000
+0d
+#160000
+0a

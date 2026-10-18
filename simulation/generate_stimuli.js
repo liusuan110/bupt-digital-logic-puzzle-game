@@ -67,7 +67,7 @@ const gameChanges = [
   ...bitChanges("'", [[585, 1], [595, 0]]),
 ];
 writeVcd(path.join(root, 'game_ctrl', 'stimulus_game_ctrl.vcd'),
-  'game_ctrl', gameDecls, gameChanges, 1350);
+  'game_ctrl_sim_top', gameDecls, gameChanges, 1350);
 
 const scoreDecls = [
   { decl: '$var wire 1 ! clk_i $end', initial: '0!' },
@@ -169,7 +169,17 @@ const pieceChanges = [
   // before lock only green is set; after lock the same pixels are red + green.
   ...busChanges('*', [[2000, '000'], [3900, '001'], [6000, '010']]),
 ];
-writeVcd(path.join(root, 'piece_core', 'stimulus_piece_core.vcd'), 'piece_core', pieceDecls, pieceChanges, 6660);
+// CONFIRM now reuses the collision pipeline to scan compatible exact covers.
+// Keep the established movement/collision vectors, but leave 3 us after each
+// confirmation before another action or PLAY-entry reload can occur.
+function pieceRegressionTime(ns) {
+  if (ns >= 6480) return ns + 9000;
+  if (ns >= 6320) return ns + 6000;
+  if (ns >= 2000) return ns + 3000;
+  return ns;
+}
+writeVcd(path.join(root, 'piece_core', 'stimulus_piece_core.vcd'), 'piece_core', pieceDecls,
+  pieceChanges.map(([time, value]) => [pieceRegressionTime(time), value]), 18660);
 
 const layoutDecls = [
   { decl: '$var wire 1 ! clk_i $end', initial: '0!' },
