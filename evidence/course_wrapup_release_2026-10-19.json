@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "releasedAt": "2026-10-19T10:18:38+08:00",
+  "hardwareBuild": "2026-10-12T14:25:18+08:00",
+  "simulationRerunBatch": "2026-10-18",
+  "report": {
+    "path": "output/pdf/题目4课程实验报告.pdf",
+    "bytes": 3808601,
+    "sha256": "BDA983980E02687BF5DF4C1444627101104C345C7CD4242C6AF6F0920920B7E7",
+    "pages": 24
+  },
+  "presentation": {
+    "path": "output/pptx/题目4答辩.pptx",
+    "bytes": 1507355,
+    "sha256": "52ACE542E0F9895300D7752D2AB79269C2CE5DFE2738321B2DF37B9A84746958",
+    "slides": 14,
+    "mainSlides": 12,
+    "backupSlides": 2
+  },
+  "engineeringZip": {
+    "path": "output/engineering/题目4完整工程.zip",
+    "bytes": 79215,
+    "sha256": "169EFB1D3901441FACEE75B3264464CA60E5B30FD42C46821ACF90566BFB5B9A",
+    "files": 25
+  },
+  "previousDesignScheme": {
+    "path": "output/pdf/题目4实际设计方案.pdf",
+    "bytes": 3746882,
+    "sha256": "55E1960C98F8BA2DC8E81042CD9FAB0277F25677E94AD79CBCA5BFD721BA8737",
+    "pages": 20
+  },
+  "pofSha256": "AC82935AFC1C3D957AE3EA0A15F98C064D2A016B12A7FC8BDFAA82DE73933B01",
+  "checks": {
+    "all14HardwareInputsUnchanged": true,
+    "reportEightCourseItemsCovered": true,
+    "fullAnnotatedTopLevelIncluded": true,
+    "aiToolsAndAuthenticPromptsDisclosed": true,
+    "reportLatexCompiledWithoutWarnings": true,
+    "reportAllPagesVisuallyReviewed": true,
+    "fiveCleanAnnotatedWaveformsIncluded": true,
+    "diagramsBlackAndWhite": true,
+    "slidesAllIndividuallyReviewed": true,
+    "slidePackageLayoutAndReimportPassed": true,
+    "requiredTablesAndCoreDiagramsEditable": true,
+    "engineeringZipReadbackPassed": true,
+    "noFreshHardwareCompilationOrProgramming": true
+  },
+  "artifactSha256": {
+    "output/pdf/题目4课程实验报告.pdf": "BDA983980E02687BF5DF4C1444627101104C345C7CD4242C6AF6F0920920B7E7",
+    "output/pptx/题目4答辩.pptx": "52ACE542E0F9895300D7752D2AB79269C2CE5DFE2738321B2DF37B9A84746958",
+    "output/engineering/题目4完整工程.zip": "169EFB1D3901441FACEE75B3264464CA60E5B30FD42C46821ACF90566BFB5B9A",
+    "deliverables/latex/final_lab_report.tex": "60BD18B93C4FBB69423B8F880021FDE57FBDC410476E3DB33E7BF6E564A98093",
+    "deliverables/slides/build_defense_deck.mjs": "4896F37E932DB8E5C3B3D7075618701C3081CFC52B48B0CDBBABED215897AFDD",
+    "tools/package_engineering.py": "CA2AD49B66291FC1D5C611A33DC8F30BAAD720A7DE844A769062BBCF1DAA15A9",
+    "deliverables/latex/quartus_wave_figures_final.tex": "0A00F8775C6FECF4FF02A015FE0F0A7523DE4F196E7ABDB45B8F6EE04372ADCC",
+    "deliverables/slides/assets/multisolution_annotated.png": "AEA5BBFB065F953E37619C61A3D511B3F68C48343D6918900F2FD5F11BE671EF",
+    "deliverables/slides/assets/piece_annotated.png": "7E30D27404B32B48CAF973736E7FAFF35D0D0DBE6E1FED532A4781F88811D20D",
+    "deliverables/slides/assets/preview_annotated.png": "24725A590B2A7E66980A584310384B6506F95E646BAE3290DCFFD3C49FA0D8FB"
+  },
+  "status": "ready_for_submission",
+  "externalSubmissionPerformed": false
+}

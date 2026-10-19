@@ -23,6 +23,7 @@ BUILD = "evidence/preview_display_fix_build_2026-10-12.json"
 RELEASE = "evidence/design_scheme_release_2026-10-19.json"
 RERUN = "evidence/simulation_rerun_2026-10-18.json"
 WAVES = "figures/quartus_2026-10-18/waveform_sources.json"
+COURSE_RELEASE = "evidence/course_wrapup_release_2026-10-19.json"
 REPORT_ARCHIVE = "evidence/final_build_2026-10-12/"
 RERUN_RESULTS = "simulation/results/2026-10-18/"
 RAW_VIEWS = "figures/quartus_2026-10-18/raw_views/"
@@ -156,6 +157,12 @@ class Verification:
 
         # GeneratedFixtureSha256 is provenance for reproducible simulator
         # caches, some intentionally ignored.  It is not a handoff dependency.
+        if (self.root / COURSE_RELEASE).is_file():
+            course = self.read_json(COURSE_RELEASE)
+            self.hash_map("course closing artifacts", course["artifactSha256"])
+            for key in ("report", "presentation", "engineeringZip"):
+                item = course[key]
+                self.check_size(item["path"], item["bytes"])
         self.check_tracking()
 
     def check_tracking(self) -> None:

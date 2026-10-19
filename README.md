@@ -2,7 +2,7 @@
 
 本仓库是北京邮电大学“数字电路与逻辑设计实验（下）”题目 4 的 Quartus II 工程，面向 MAX II EPM1270T144C5 实验板。玩家使用 4×4 矩阵键盘，在 8×8 红绿双色点阵上选择、移动、旋转和锁定拼图片。数码管在预览和游戏阶段显示倒计时、关卡，在胜负阶段显示累计步数和得分。
 
-截至 2026-10-19，当前镜像已经完成下载和独立校验，用户已手工检查三关正常、符合要求，并已线下向老师完成实验演示。正式设计方案已对齐最终工程，完成20页PDF及逐页检查；本轮必要仿真全部通过，五张新波形已裁切标注，框图和流程图采用黑白简版。课程报告和答辩 PPT 继续整理，外部提交另按实际情况记录。
+截至 2026-10-19，当前镜像已经完成下载和独立校验，用户已手工检查三关正常、符合要求，并已线下向老师完成实验演示。20页正式设计方案、24页课程报告、14页答辩PPT和独立完整工程包均已完成。必要仿真全部通过，真实波形已裁切标注，框图和流程图采用黑白简版。材料制作与核对在本机完成，外部提交另按实际情况记录。
 
 ## 最终版本与功能
 
@@ -150,8 +150,10 @@ simulation/results 保存实际 Quartus Functional Simulator 导出的波形，�
 ## 课程材料与图稿
 
 - **正式设计方案**：[LaTeX 源文件](deliverables/latex/actual_design_scheme.tex)、[提交 PDF](output/pdf/题目4实际设计方案.pdf)，本轮按最终 14:25 版定稿。
-- **课程实验报告**：[现有 LaTeX 稿](deliverables/latex/final_lab_report.tex)，尚待后续同步最终显示、独立游戏秒时基、1252 LE／51.95 MHz、最终镜像和演示状态；现有稿件不作为最终报告提交。
-- **答辩 PPT**：后续依据定稿方案和最终报告制作、核对并提交；历史 [上板验收答辩速查表](output/pdf/题目4上板验收答辩速查表.pdf) 是旧基线材料，不能代替 PPT。
+- **课程实验报告**：[LaTeX源码](deliverables/latex/final_lab_report.tex)、[提交PDF](output/pdf/题目4课程实验报告.pdf)，24页，覆盖原始八项要求，附AI工具与真实提示词、完整带注释顶层代码。
+- **答辩 PPT**：[可编辑答辩稿](output/pptx/题目4答辩.pptx)、[源码及素材](deliverables/slides/)，14页，前12页主讲、末2页备查；历史速查表不作为本次PPT。
+- **完整工程单独提交包**：[工程ZIP](output/engineering/题目4完整工程.zip)，包含全部12份VHDL、QPF/QSF、规范POF及最终编译下载证据；所有输入与已实测版本一致。
+- **提交核对**：[材料清单](deliverables/SUBMISSION_CHECKLIST.md)、[本轮发布清单](evidence/course_wrapup_release_2026-10-19.json)。尚未代为向课程平台提交。
 - **历史材料**：[初步设计方案](output/pdf/题目4初步设计方案.pdf) 和旧 Word 工作稿保留作过程记录，不视为本轮正式交付件。
 
 正式方案的主要图稿为 [系统结构图](figures/system_architecture_current.png)、[状态机图](figures/state_machine_current.png)、[程序流程图](figures/puzzle_game_program_flowchart.png)。对应 SVG／drawio 与位图按各图实际文件保留，图示用于说明设计，不作为仿真通过证据。
@@ -170,7 +172,7 @@ figures/raw_views 下的代表性 VCD 展示窗口保留原信号变化和绝对
 
 旧版 9 月 28 日和 10 月 12 日较早下载记录保持原样，仅证明各自镜像。若未来确需重新下载，应核对 AC82935A…73933B01，使用板载 50 MHz 时钟、正确连接和 BEEP 开关；SW7 关闭复位，开启后自检。当前演示已完成，收尾不以重新演示或补拍照片为前提。
 
-Windows 端的工程、仿真、截图及正式方案已整理为本次归档提交；后续文字工作在 Mac 继续。先阅读 [Mac 接手说明](deliverables/MAC_HANDOFF.md)，再按 [课程收尾清单](deliverables/TODAY_CHECKLIST.md) 完成课程报告、答辩 PPT 和实际提交记录。原始课程要求与板卡资料保存在 [requirements](requirements/)。文件存在和 Git 推送均不代表已向课程平台提交。
+Windows 端的工程、仿真、截图及全部收尾材料已完成。先阅读 [材料清单](deliverables/SUBMISSION_CHECKLIST.md)，再按 [课程收尾清单](deliverables/TODAY_CHECKLIST.md) 核对实际提交要求。若后续换到Mac，[接手说明](deliverables/MAC_HANDOFF.md) 保留字体和编译指引。原始课程要求与板卡资料保存在 [requirements](requirements/)。文件存在和 Git 推送均不代表已向课程平台提交。
 
 ## 已知限制
 
