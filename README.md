@@ -6,12 +6,12 @@
 
 ## 最新报告与可编辑材料
 
-2026-10-22已拉取Mac修订成果并在Windows本机继续优化，当前报告为 **35页**，答辩PPT为 **14页**。最新源码和成品继续保存在 `mac_work/`，沿用原文件名。
+2026-10-22已拉取Mac修订成果并在Windows本机继续优化，2026-10-23完成报告语言润色。当前报告为 **35页**，答辩PPT为 **14页**。最新源码和成品继续保存在 `mac_work/`，沿用原文件名。
 
-- [课程实验报告 PDF](mac_work/output/题目4课程实验报告_Mac修订.pdf)：保留四组完整过程、48个关键帧及全部按键表；五组真实波形配十个放大窗；精简重复说明，明确预览重启规则和离线模型边界。
+- [课程实验报告 PDF](mac_work/output/题目4课程实验报告_Mac修订.pdf)：参考 [academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) 精简重复表述、拆分长句并核对结论依据；全部数字、公式、引用、表格和原始提示词保持一致。保留四组完整过程、48个关键帧及全部按键表，五组真实波形和十个放大窗。
 - [答辩 PPTX](mac_work/output/题目4答辩_Mac修订.pptx)：优化核心连线和退出分支，三页波形突出原始脉冲与必要标记，修复页码裁切。
 - [报告源码](mac_work/latex/final_lab_report.tex)、[跨平台报告构建](mac_work/tools/rebuild_report.py)、[Windows两项构建入口](mac_work/重新生成报告和PPT.ps1)及[Mac构建入口](mac_work/tools/rebuild_report.sh)。
-- [波形证据](mac_work/data/wave_annotation_evidence.json)、[裁切坐标](mac_work/data/wave_panel_layout.json)、[最新发布清单](mac_work/local_release_2026-10-22.json)及[接手说明](本机接手说明.txt)。
+- [波形证据](mac_work/data/wave_annotation_evidence.json)、[裁切坐标](mac_work/data/wave_panel_layout.json)、[最新发布清单](mac_work/local_release_2026-10-23.json)及[接手说明](本机接手说明.txt)。
 
 原始工程、POF、VCD 和 Quartus 截图保持不变。原始课程成品仍保留在 `output/`；历次本机报告备份位于 `mac_work/history/`。
 
