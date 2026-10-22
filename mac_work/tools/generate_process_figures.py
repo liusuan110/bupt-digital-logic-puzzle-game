@@ -270,7 +270,7 @@ def main() -> None:
         lines.append(render_demo(data))
     lines.append(r"\clearpage")
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text("\n\n".join(lines) + "\n", encoding="utf-8")
+    args.output.write_text("\n\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(args.output.resolve())
     for data in datasets:
         print(f"{data['id']}: 12 keyframes, {data['totalKeys']} keys, {data['totalAcceptedOperations']} accepted operations")

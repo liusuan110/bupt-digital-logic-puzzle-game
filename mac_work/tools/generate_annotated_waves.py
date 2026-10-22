@@ -140,7 +140,7 @@ def escape(s):
 
 def main():
     evidence_path = ROOT/'mac_work/data/wave_annotation_evidence.json'
-    evidence = json.loads(evidence_path.read_text())
+    evidence = json.loads(evidence_path.read_text(encoding='utf-8'))
     source_root = Path(evidence['sourceRoot'])
     parts = [PREAMBLE]
     layout = {}
@@ -179,11 +179,11 @@ def main():
         out += [r'\PaperWaveGuide{'+spec['guide']+'}', '}']
         parts.append('\n'.join(out))
         layout[name] = {'image':g['image'],'overviewCropPx':crop,'detailPanels':zmeta,'annotationEvents':spec['marks']}
-    (ROOT/'mac_work/latex/annotated_wave_figures.tex').write_text('\n\n'.join(parts)+'\n')
+    (ROOT/'mac_work/latex/annotated_wave_figures.tex').write_text('\n\n'.join(parts)+'\n', encoding='utf-8', newline='\n')
     (ROOT/'mac_work/data/wave_panel_layout.json').write_text(json.dumps({
         'sourceEvidenceSha256':hashlib.sha256(evidence_path.read_bytes()).hexdigest(),
         'rawImagesModified':False,'signalsRedrawn':False,'detailStripReassemblyDisclosed':True,
-        'groups':layout},ensure_ascii=False,indent=2)+'\n')
+        'groups':layout},ensure_ascii=False,indent=2)+'\n', encoding='utf-8', newline='\n')
     print('PASS: 5 original screenshots; 10 local-detail panels; all source image/VCD/projection hashes match.')
 
 

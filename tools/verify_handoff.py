@@ -24,6 +24,7 @@ RELEASE = "evidence/design_scheme_release_2026-10-19.json"
 RERUN = "evidence/simulation_rerun_2026-10-18.json"
 WAVES = "figures/quartus_2026-10-18/waveform_sources.json"
 COURSE_RELEASE = "evidence/course_wrapup_release_2026-10-19.json"
+CURRENT_WORK_RELEASE = "mac_work/latest_release.json"
 REPORT_ARCHIVE = "evidence/final_build_2026-10-12/"
 RERUN_RESULTS = "simulation/results/2026-10-18/"
 RAW_VIEWS = "figures/quartus_2026-10-18/raw_views/"
@@ -162,6 +163,13 @@ class Verification:
             self.hash_map("course closing artifacts", course["artifactSha256"])
             for key in ("report", "presentation", "engineeringZip"):
                 item = course[key]
+                self.check_size(item["path"], item["bytes"])
+        if (self.root / CURRENT_WORK_RELEASE).is_file():
+            pointer = self.read_json(CURRENT_WORK_RELEASE)
+            current = self.read_json(pointer["release"])
+            self.hash_map("current report and slides", current["artifactSha256"])
+            for key in ("report", "presentation"):
+                item = current[key]
                 self.check_size(item["path"], item["bytes"])
         self.check_tracking()
 

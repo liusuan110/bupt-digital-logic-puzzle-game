@@ -6,12 +6,12 @@
 
 ## 最新报告与可编辑材料
 
-2026-10-21 的 Mac 修订版已整理至 `mac_work/`，当前报告为 **36 页**，答辩 PPT 为 **14 页**。
+2026-10-22已拉取Mac修订成果并在Windows本机继续优化，当前报告为 **35页**，答辩PPT为 **14页**。最新源码和成品继续保存在 `mac_work/`，沿用原文件名。
 
-- [课程实验报告 PDF](mac_work/output/题目4课程实验报告_Mac修订.pdf)：完善封面与字体，优化四幅流程图；五组原始仿真波形配有十个局部放大窗、事件标注和图例。
-- [答辩 PPTX](mac_work/output/题目4答辩_Mac修订.pptx)。
-- [报告可编辑源码](mac_work/latex/final_lab_report.tex)、[波形标注源码](mac_work/latex/annotated_wave_figures.tex)及[报告生成入口](mac_work/tools/rebuild_report.sh)。
-- [波形证据核验](mac_work/data/wave_annotation_evidence.json)、[裁切与组合记录](mac_work/data/wave_panel_layout.json)、[本机发布清单](mac_work/local_release_2026-10-19.json)及[接手说明](本机接手说明.txt)。
+- [课程实验报告 PDF](mac_work/output/题目4课程实验报告_Mac修订.pdf)：保留四组完整过程、48个关键帧及全部按键表；五组真实波形配十个放大窗；精简重复说明，明确预览重启规则和离线模型边界。
+- [答辩 PPTX](mac_work/output/题目4答辩_Mac修订.pptx)：优化核心连线和退出分支，三页波形突出原始脉冲与必要标记，修复页码裁切。
+- [报告源码](mac_work/latex/final_lab_report.tex)、[跨平台报告构建](mac_work/tools/rebuild_report.py)、[Windows两项构建入口](mac_work/重新生成报告和PPT.ps1)及[Mac构建入口](mac_work/tools/rebuild_report.sh)。
+- [波形证据](mac_work/data/wave_annotation_evidence.json)、[裁切坐标](mac_work/data/wave_panel_layout.json)、[最新发布清单](mac_work/local_release_2026-10-22.json)及[接手说明](本机接手说明.txt)。
 
 原始工程、POF、VCD 和 Quartus 截图保持不变。原始课程成品仍保留在 `output/`；历次本机报告备份位于 `mac_work/history/`。
 

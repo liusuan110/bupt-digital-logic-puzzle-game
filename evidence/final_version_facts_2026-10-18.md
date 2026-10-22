@@ -81,6 +81,8 @@
 
 ## 材料与历史边界
 
+2026-10-22已继承Mac修订，在Windows优化为35页报告和14页PPT，最新路径与哈希见[本机续修清单](../mac_work/local_release_2026-10-22.json)。下列10月19日材料保留为已发布基线；本次续修未修改硬件、原始VCD或截图。
+
 正式设计方案对齐上述最终版本定稿，路径为 [actual_design_scheme.tex](../deliverables/latex/actual_design_scheme.tex) 和 [题目4实际设计方案.pdf](../output/pdf/题目4实际设计方案.pdf)。2026-10-19在本机完成[24页课程报告](../output/pdf/题目4课程实验报告.pdf)、[14页答辩PPT](../output/pptx/题目4答辩.pptx)和[独立完整工程包](../output/engineering/题目4完整工程.zip)，核对记录见[本轮发布清单](course_wrapup_release_2026-10-19.json)。旧Word、初步方案和上板答辩速查表均保留为历史稿；尚未代为向课程平台提交。
 
 首次多解与 13:36 UI 修版的 JSON／日志不覆盖最终 14:25 镜像。早期 compile_report_2026-10-12.png、quartus_raw_current_* 截图以及 raw_views 展示窗口保持来源和版本标签，不用来冒充最终编译／专项截图。正式提交完成后再记录提交日期和回执；本地文件存在不等于外部已提交。

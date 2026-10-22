@@ -1,10 +1,10 @@
 北京邮电大学数字逻辑拼图游戏 本机工作区
-最近更新：2026年10月21日
+最近更新：2026年10月22日
 
 一、文件入口
 
 本次从 https://github.com/liusuan110/bupt-digital-logic-puzzle-game.git 的 main 分支获取。
-接手提交：3e7065622e4f9733c47dcddd9a79c9e6d54a0b67。
+Windows续修接手提交：7873032（承接Mac端修订号6）；原Mac端接手提交为3e7065622e4f9733c47dcddd9a79c9e6d54a0b67。
 仓库已排除 Quartus 编译缓存。本机保留课程要求、12份VHDL、QPF/QSF、规范POF、图稿、报告/PPT源码、完整工程包以及验证证据。
 
 本机修订成品：mac_work/output/
@@ -23,9 +23,15 @@ PPT生成源码：mac_work/slides/build_defense_deck.mjs
 
 二、本轮完善
 
-当前修订报告为36页，修订号6，已编译并逐页检查。
+当前修订报告为35页，修订号7，已在Windows编译并逐页检查。文件名保留Mac修订后缀，以免产生两个含义不明的最新版。
 
-本轮进一步按正式课程论文调整封面和仿真结果章节。封面主课题改为完整的“简易拼图游戏”，将“第四题”放入下方实验题目信息，避免阿拉伯数字4孤立成为标题；日期为2026年10月21日。封面采用宋体，章节标题改用本机TrueType黑体，图注改用本机TrueType仿宋；PDF所有字体均嵌入并带Unicode映射，封面文字提取完整。用户截图的具体阅读器显示原因未单独确诊，本轮通过标题重排及字体兼容处理避免该呈现问题。
+10月22日本机优化：精确说明PREVIEW中START恢复第一关并保留随机索引；将离线几何模型与Quartus仿真覆盖分开；合并板级连接与过程导语页面，集中参考资料，精简重复证据说明。四组完整过程、48关键帧、全部按键表、五组原始波形及十个放大窗均保留。
+
+PPT保持14页，分离核心输入连线与状态反馈、理顺三条退出分支；三页波形仅裁取原时间尺与必要信号行，用可编辑说明和事件框突出脉冲，去掉游标快照列，未重画信号。页码完整显示，六张表格与原口语讲稿保留。
+
+新增mac_work/tools/rebuild_report.py及Windows入口mac_work/重新生成报告和PPT.ps1。报告生成脚本显式使用UTF-8，保留派生TeX的LF换行。最新发布清单为mac_work/local_release_2026-10-22.json；10月19日清单及历史目录保留为原记录。
+
+保留Mac端的正式课程论文封面与仿真结果版式。主课题为完整的“简易拼图游戏”，“第四题”放入下方实验题目信息，日期更新为2026年10月22日。封面采用中宋/宋体，章节标题使用TrueType黑体，图注使用仿宋；PDF字体均嵌入并带Unicode映射。此前用户截图的阅读器显示原因未单独确诊，沿用标题重排及字体兼容处理。
 
 五组原始Quartus波形分别采用总览、通栏局部放大、关键事件说明与下方图例的组合。新增10个局部放大窗，给出(a)(b)(c)子标题和A/B/C事件定位，输入与输出分层展示，保留原时间轴和原信号行。仅裁取、放大和组合原截图，未重画或改写信号；组合方式在正文和图例中说明。标注逐项对照保留VCD及投影波形，覆盖59个端口、30个事件，输入时钟、BCD读数、单周期锁定与保持完成信号等边界均明确。证据核验记录位于mac_work/data/wave_annotation_evidence.json，裁切坐标记录位于mac_work/data/wave_panel_layout.json。未重新运行Quartus或仿真。
 
@@ -48,7 +54,7 @@ PPT保留14页结构，前12页主讲、后2页备查。补全关卡目标形状
 三、继续编辑和生成
 
 可直接打开本机PDF阅读，在PowerPoint或Keynote中编辑PPTX。报告继续编辑LaTeX源码。
-双击 mac_work/重新生成报告和PPT.command 可在本机重新生成两种材料。它调用已有XeLaTeX和Codex捆绑依赖，不安装软件。构建临时文件放在tmp/，成品写入mac_work/output/。
+Windows可运行mac_work/重新生成报告和PPT.ps1；单独报告可运行python mac_work/tools/rebuild_report.py --render。Mac保留mac_work/重新生成报告和PPT.command及原sh入口。均使用已有XeLaTeX和Codex捆绑依赖，不安装软件。临时文件放在tmp/，成品写入mac_work/output/。重建后应检查字体、分页和幻灯片。
 单独生成报告可运行 sh mac_work/tools/rebuild_report.sh。脚本先重新生成并检查4幅框图/流程图（文字与连线、箭头的间隔），再校验ROM回放、重新生成彩色过程图，校验原始波形证据并生成标注组合，最后进行三轮XeLaTeX编译。完整回放数据保存在mac_work/data/legal_replays/。
 PPT源码支持 CODEX_PRESENTATION_NODE_MODULES、CODEX_PRESENTATION_PYTHON、CODEX_PRESENTATION_SKILL_DIR、CODEX_PRESENTATION_FONT 环境配置。
 本机报告字体使用Songti SC、simhei.ttf、simfang.ttf、Times New Roman、Menlo及TeX Gyre Termes Math。黑体或仿宋不可用时构建会使用Fandol后备字体；字体或正文变化后需要重新检查分页和每一页版式。PPT字体未嵌入，换机展示前应检查字体替换情况。

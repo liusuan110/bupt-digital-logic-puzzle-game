@@ -22,7 +22,11 @@
 % License and source hashes: mac_work/template_reference/BUPT-Report-Typst/.
 \IfFontExistsTF{STZhongsong}{%
   \newCJKfontfamily\ReportCoverCJK[AutoFakeBold=2.0]{STZhongsong}%
-}{\newCJKfontfamily\ReportCoverCJK[AutoFakeBold=2.0]{Songti SC}}
+}{%
+  \IfFontExistsTF{Songti SC}{%
+    \newCJKfontfamily\ReportCoverCJK[AutoFakeBold=2.0]{Songti SC}%
+  }{\newCJKfontfamily\ReportCoverCJK[AutoFakeBold=2.0]{SimSun}}%
+}
 \IfFontExistsTF{simfang.ttf}{%
   \newCJKfontfamily\ReportCaptionCJK[AutoFakeBold=2.0]{simfang.ttf}%
 }{\newCJKfontfamily\ReportCaptionCJK[AutoFakeBold=2.0]{FandolFang-Regular.otf}}
@@ -116,7 +120,7 @@
         专业班级 & \CoverField{2024211204} \\[0.75em]
         姓\hspace{2em}名 & \CoverField{刘稣安} \\[0.75em]
         学\hspace{2em}号 & \CoverField{2024210879} \\[0.75em]
-        报告日期 & \CoverField{2026年10月21日} \\
+        报告日期 & \CoverField{2026年10月22日} \\
       \end{tabular}\par
     }
     \vspace{0.85cm}
@@ -147,9 +151,9 @@
 并使按秒扣分与游戏倒计时同步。
 
 最终适配占1252/1270个逻辑单元，受约束内部时钟Fmax为51.95~MHz，50~MHz下建立、
-保持检查均通过。2026年10月18日同源重新仿真通过六组模块回归、449个多解用例、
-400,016个共享时基断言，以及UI和预览/显示专项。最终镜像已完成写入及独立校验，
-三关手工检查正常，并已向任课教师完成线下实验演示。
+保持检查均通过。2026年10月18日同源重新仿真覆盖状态、操作、多解确认、计时与显示，
+所列模块及专项均通过。最终镜像已完成写入及独立校验，三关手工检查正常，
+并已向任课教师完成线下实验演示。
 
 \noindent\textbf{关键词：}CPLD；VHDL；双色点阵；多解确认；同步计时；功能仿真
 \clearpage
@@ -364,9 +368,9 @@ SW7关闭时异步复位内部状态，并在物理输出前组合消隐。SW7�
 使最后一个有效操作不会因同拍倒计时被覆盖。第一、二关完成进入下一关预览，第三关完成
 进入WIN；错误确认或01减至00进入LOSE。
 
-布局在进入\mbox{PREVIEW}的状态边沿锁存，拼片在进入PLAY的边沿装载。已在\mbox{PREVIEW}时再次按7
-会重置完整5秒和评分，但不重新抽取布局。将这两个入口分开，可保证玩家预览的目标、
-锁存的图案和随后游戏采用同一局数据。
+随机索引和图案选择在进入\mbox{PREVIEW}时锁存，拼片在进入PLAY时装载。预览中再次按7
+会恢复第一关、完整5秒和00步/99分；状态仍为\mbox{PREVIEW}，随机索引不重抽，
+初态由第一关ROM按该索引读取。两个装载入口分开，使预览目标与随后游戏的数据保持一致。
 
 \begin{figure}[H]
 \centering
@@ -468,8 +472,6 @@ S_{k+1}=\{s\in S_k\mid p\text{与完整解}s\text{中的对应几何槽位匹配
 布局号、图案号、选中片编号保留为内部调试信息，未接至最终数码管。点阵行低有效、
 红绿列高有效；数码管位选低有效、段选高有效，小数点恒低。
 
-\input{puzzle_process_figures.tex}
-
 \subsection{板级连接}
 
 \begin{table}[H]
@@ -489,6 +491,8 @@ S_{k+1}=\{s\in S_k\mid p\text{与完整解}s\text{中的对应几何槽位匹配
 上述范围仅表示引脚组，逐位顺序以工程\texttt{puzzle\_game.qsf}为准。
 例如点阵行端口位0到位7依次接PIN\_8到PIN\_1；八位数码管位选位0到位7依次接
 PIN\_63、66、67、68、69、70、30、31，不能按引脚数值顺序重新连线。
+
+\input{puzzle_process_figures.tex}
 
 \clearpage
 \section{仿真波形及实验结果分析}
@@ -516,7 +520,7 @@ Functional Simulator重新运行当前RTL的必要回归，六模块、多解、
 不作为额外测量。截图展示典型片段，覆盖规模以完整VCD及断言结果为依据。
 
 \begin{table}[H]
-\centering\caption{同源重新仿真的覆盖与结果}
+\centering\caption{功能仿真与独立模型的验证覆盖}
 \small
 \begin{tabularx}{\textwidth}{L{3.1cm}Y C{1.1cm}}
 \toprule 验证层次 & 规模与主要检查 & 结果\\\midrule
@@ -525,7 +529,7 @@ Functional Simulator重新运行当前RTL的必要回归，六模块、多解、
 共享定时器 & 四种参数；400,016个逐周期标量断言 & PASS\\
 UI专项 & 9用例；332个输出值、14个脉冲窗口 & PASS\\
 预览/显示 & 136用例；726,570个输出值 & PASS\\
-独立几何模型 & 4,752个编号解/顺序组合，18,864个前缀；68条ROM输出 & 通过\\
+几何模型（离线） & 4,752个编号解/顺序组合，18,864个前缀；68条ROM输出 & 通过\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -541,7 +545,7 @@ UI专项 & 9用例；332个输出值、14个脉冲窗口 & PASS\\
 
 图\ref{fig:wave-game}展示自检、待机、预览及三级完成。完整回归还检查30/40/50装载、
 错误/超时失败和START重启。该缩参数图用于核对分支与BCD装载；开始相位及完整预览
-间隔由第3.6节的独立专项覆盖，不能据此测量实物秒长。
+间隔由第\ref{sec:preview-validation}节的独立专项覆盖，不能据此测量实物秒长。
 
 \clearpage
 \subsection{合法动作、同拍扣分与重启}
@@ -586,10 +590,11 @@ LFSR持续运行而布局寄存器保持，说明显示和拼片初态不会被�
 \end{figure}
 
 图\ref{fig:wave-multi}区分单拍锁定接受与保持型完成标志。此处仅展示第一关首个
-合法用例，完整449例覆盖及串行判读协议见第3.7节。
+合法用例，完整449例覆盖及串行判读协议见第\ref{sec:supplemental-validation}节。
 
 \clearpage
 \subsection{完整5秒预览及最终显示专项}
+\label{sec:preview-validation}
 
 \begin{figure}[H]
 \centering\PaperPreviewWave
@@ -598,10 +603,11 @@ LFSR持续运行而布局寄存器保持，说明显示和拼片初态不会被�
 \end{figure}
 
 图\ref{fig:wave-preview}给出完整预览后装载30的局部证据。计时专项另覆盖100种START
-相位及114个完整预览区间；全部136例的覆盖与显示验证边界见第3.7节。
+相位及114个完整预览区间；全部136例的覆盖与显示验证边界见第\ref{sec:supplemental-validation}节。
 
 \clearpage
 \subsection{补充验证、覆盖范围与证据边界}
+\label{sec:supplemental-validation}
 
 \subsubsection*{多解覆盖与判读协议}
 
@@ -681,6 +687,7 @@ Fmax与最小周期 & 51.95~MHz；19.248~ns\\
 上板记录补充。后续若改动RTL，应重新适配与时序检查。
 
 \subsection{最终镜像、写入与独立校验}
+\label{sec:programming-validation}
 
 唯一规范镜像\texttt{puzzle\_game.pof}大小27,319字节，SHA-256为
 \begin{center}\small\ttfamily
@@ -695,24 +702,9 @@ EPM1270完成擦除、写入与校验；14:40:18--14:40:31再次独立校验，J
 
 \subsection{实物操作与线下演示}
 
-最终下载后完成三关手工功能检查，最新构建记录中的结果为“三关正常符合要求”。
-截至本报告整理时，已面向任课教师完成线下实验演示。三关检查和演示属于实际运行证据，
-Program/Verify属于配置一致性证据，两者分别记录。现有记录未给出教师评语、成绩或
-独立仪器测量的预览秒长，本报告不以仿真缩时数据代替实物测量。
-
-\begin{table}[H]
-\centering\caption{实物与软件结果的对应关系}
-\small
-\begin{tabularx}{\textwidth}{L{3.4cm}Y}
-\toprule 已完成事项 & 记录支持的结论\\\midrule
-编译、内部时序 & 最终工程可适配；已约束内部路径满足50~MHz\\
-同源功能仿真 & 所列模块及专项在既定激励和参数下通过\\
-写入与独立校验 & 最终POF已配置到目标EPM1270，校验成功\\
-三关手工检查 & 用户对最终版本三关操作的记录为正常、符合要求\\
-教师面前演示 & 已完成线下功能展示，具体日期和评分未记录\\
-\bottomrule
-\end{tabularx}
-\end{table}
+最终下载后完成三关手工功能检查，运行正常、符合要求，并已向任课教师完成线下实验演示。
+最终镜像的写入与独立校验记录见第\ref{sec:programming-validation}节。原始记录未另列
+演示日期、教师评价或实物计时数据；仿真覆盖与验证边界见第\ref{sec:supplemental-validation}节。
 
 复现使用50~MHz板载时钟，SW7开启后等待自检和待机，按7开始；预览后按5选择，
 2/8上下、4/6左右、0旋转、9确认。前两关完成后进入下一关预览，最终胜利为绿色笑脸；
@@ -826,6 +818,7 @@ VCD。AI生成文字和图稿均与源码、原始报告、VCD和本人板面观
 三关正常和教师演示完成来自已有操作记录与本人确认，不由AI推断教师评价、成绩或
 未记录的测量结果。AI辅助不替代对实验设计、测试结果和提交内容的理解与责任。
 
+\clearpage
 \begin{thebibliography}{9}
 \addcontentsline{toc}{section}{参考资料}
 \small\raggedright\setstretch{1.0}
