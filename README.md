@@ -4,6 +4,17 @@
 
 截至 2026-10-19，当前镜像已经完成下载和独立校验，用户已手工检查三关正常、符合要求，并已线下向老师完成实验演示。20页正式设计方案、24页课程报告、14页答辩PPT和独立完整工程包均已完成。必要仿真全部通过，真实波形已裁切标注，框图和流程图采用黑白简版。材料制作与核对在本机完成，外部提交另按实际情况记录。
 
+## 最新报告与可编辑材料
+
+2026-10-21 的 Mac 修订版已整理至 `mac_work/`，当前报告为 **36 页**，答辩 PPT 为 **14 页**。
+
+- [课程实验报告 PDF](mac_work/output/题目4课程实验报告_Mac修订.pdf)：完善封面与字体，优化四幅流程图；五组原始仿真波形配有十个局部放大窗、事件标注和图例。
+- [答辩 PPTX](mac_work/output/题目4答辩_Mac修订.pptx)。
+- [报告可编辑源码](mac_work/latex/final_lab_report.tex)、[波形标注源码](mac_work/latex/annotated_wave_figures.tex)及[报告生成入口](mac_work/tools/rebuild_report.sh)。
+- [波形证据核验](mac_work/data/wave_annotation_evidence.json)、[裁切与组合记录](mac_work/data/wave_panel_layout.json)、[本机发布清单](mac_work/local_release_2026-10-19.json)及[接手说明](本机接手说明.txt)。
+
+原始工程、POF、VCD 和 Quartus 截图保持不变。原始课程成品仍保留在 `output/`；历次本机报告备份位于 `mac_work/history/`。
+
 ## 最终版本与功能
 
 最终工程版本为 **2026-10-12 14:25:18 的精确预览计时／显示消隐修正版**，保留此前的完整多解确认、上下键和胜利笑脸修正。规范下载文件为 [puzzle_game.pof](puzzle_game.pof)，SHA-256：

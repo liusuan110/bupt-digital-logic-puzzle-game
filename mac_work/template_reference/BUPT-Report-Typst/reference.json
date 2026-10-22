@@ -1,0 +1,36 @@
+{
+  "sourceDirectory": "/Users/liusuan/Desktop/2026/BUPT-Report-Typst-main",
+  "package": "simple-bupt-report",
+  "version": "0.1.1",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2025 April",
+  "applied": [
+    "BUPT emblem cover with semester and course title",
+    "Aligned underlined four-row student information panel",
+    "Smaller separate technical metadata group",
+    "Centered first-level headings",
+    "FangSong-style Chinese captions with Times New Roman Latin text"
+  ],
+  "retained": [
+    "12 pt body with 20 pt baseline",
+    "16/14/12 pt heading hierarchy",
+    "2.5 cm margins, existing headers and page numbers",
+    "10.5 pt captions and full-size process figures",
+    "Existing content, evidence, chart labels and unoccluded connectors"
+  ],
+  "templateHashes": {
+    "README.md": "024cf434f0d53b02b02824fcc627b54aa2b857286b72d542d4d9fd8de130964c",
+    "lib.typ": "ccebbc8f73f175cc8bbb98272f8dc19eccce581b7346ab36bc48ff954d7f5195",
+    "cover.typ": "b948b3b09eed1c7cefb03f79eb7e0dd4fcb621894910875e17395bc11159dc80",
+    "template/main.typ": "5d8cc82033aacdd44bd320813c45021b51423019d39b2ea431d1ad3af5339167",
+    "typst.toml": "bc1f6fac6807094f1c0853ad7812c6716ce4faf7d42f006c699b1d3942b32da9",
+    "LICENSE": "3de2de00f72d402af492a000a76f8afdfde44c5b096e575a54a1955fe5c736b7",
+    "assets/bupt-logo.jpg": "c9a04fc50d83b2e21c6f494a2de29b7512e06fb64c4b3d2a78d79600b519db34"
+  },
+  "currentReportRevision": 6,
+  "currentCaptionFont": "FangSong (simfang.ttf), with FandolFang fallback",
+  "currentHeadingFont": "SimHei (simhei.ttf), with FandolHei fallback",
+  "currentCoverTitle": "简易拼图游戏",
+  "taskNumberPlacement": "实验题目：第四题 in separate technical metadata",
+  "latestLayoutChanges": "Five waveform overviews plus ten original screenshot detail panels; verified event guides, legends and subsection pagination."
+}

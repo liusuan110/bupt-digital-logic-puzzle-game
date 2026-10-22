@@ -1,0 +1,30 @@
+[
+  {
+    "name": "system_architecture_current",
+    "changedFontAttributes": 35,
+    "sourceSvgSha256": "db9c25c63fe2a297e61794f17cdedc660329de1b72c7216069365c89cff4b176",
+    "localSvgSha256": "40b688b656d99d57dceccd7c5d541e48a60db0571268ebee98715b8e204bdc58",
+    "onlyFontFamilyChanged": true
+  },
+  {
+    "name": "state_machine_current",
+    "changedFontAttributes": 18,
+    "sourceSvgSha256": "37083e44172543dfa31adc773702fc97a721aace893a83e5f04b27f9eac2d974",
+    "localSvgSha256": "6104426c9e8ab2dc948937e40b50dd66937234025a6b06165f837a454ec37297",
+    "onlyFontFamilyChanged": true
+  },
+  {
+    "name": "puzzle_game_program_flowchart",
+    "changedFontAttributes": 19,
+    "sourceSvgSha256": "03d3f8f6b8eed7f26e8b0448933305e95550e91418e72ae3cd52a1f1bc55e203",
+    "localSvgSha256": "523a12013eab3e26f13b874dc98637f4476f6ee6ef629c6b2674df96bb10da22",
+    "onlyFontFamilyChanged": true
+  },
+  {
+    "name": "piece_operation_flowchart",
+    "changedFontAttributes": 21,
+    "sourceSvgSha256": "cba5c937868e2769735752e77eb2dd32557f860bb3e74f8c699cf76424deb8d0",
+    "localSvgSha256": "662380563ff9739fea61d47e9c5bc8d7fd5bb2a888884fe47d053685113970e9",
+    "onlyFontFamilyChanged": true
+  }
+]

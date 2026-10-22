@@ -1,0 +1,442 @@
+{
+  "sourceEvidenceSha256": "f6ce56ae35c5670f2ce44e4f2cd325a5343e691ec7af37676680345bb10f5b4d",
+  "rawImagesModified": false,
+  "signalsRedrawn": false,
+  "detailStripReassemblyDisclosed": true,
+  "groups": {
+    "game": {
+      "image": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/game.png",
+        "sha256": "0378F418AFDC10D455080E0CB0CD69031EC696E403B89B6C016A623D118540AB",
+        "sizePx": [
+          2048,
+          1179
+        ]
+      },
+      "overviewCropPx": [
+        572,
+        216,
+        2044,
+        642
+      ],
+      "detailPanels": [
+        {
+          "title": "（b）170 ns：进入 PLAY 并装载 30",
+          "sourceXRangePx": [
+            1268,
+            1615
+          ],
+          "timeAxisYRangePx": [
+            216,
+            250
+          ],
+          "signals": {
+            "state_o": [
+              493,
+              521
+            ],
+            "time_tens_o": [
+              550,
+              578
+            ],
+            "time_ones_o": [
+              579,
+              604
+            ]
+          }
+        },
+        {
+          "title": "（c）430 ns：第三级完成并进入 WIN",
+          "sourceXRangePx": [
+            1700,
+            2044
+          ],
+          "timeAxisYRangePx": [
+            216,
+            250
+          ],
+          "signals": {
+            "level_complete_i": [
+              435,
+              460
+            ],
+            "state_o": [
+              493,
+              521
+            ],
+            "level_o": [
+              522,
+              549
+            ]
+          }
+        }
+      ],
+      "annotationEvents": [
+        [
+          "A",
+          1421,
+          1414,
+          493,
+          1430,
+          604
+        ],
+        [
+          "B",
+          1979,
+          1973,
+          493,
+          1987,
+          578
+        ]
+      ]
+    },
+    "score": {
+      "image": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/score.png",
+        "sha256": "D50F684315D84BF7D46429EF1EF399A958D9E86825D5594D5621D23D68759F35",
+        "sizePx": [
+          2048,
+          1411
+        ]
+      },
+      "overviewCropPx": [
+        538,
+        216,
+        2044,
+        612
+      ],
+      "detailPanels": [
+        {
+          "title": "（b）关键输入：动作、秒使能与重启",
+          "sourceXRangePx": [
+            1450,
+            1960
+          ],
+          "timeAxisYRangePx": [
+            216,
+            250
+          ],
+          "signals": {
+            "move_accepted_i": [
+              376,
+              403
+            ],
+            "ce_1s_i": [
+              405,
+              432
+            ],
+            "restart_i": [
+              463,
+              490
+            ]
+          }
+        },
+        {
+          "title": "（c）输出读数：步数与得分（同一时间窗）",
+          "sourceXRangePx": [
+            1450,
+            1960
+          ],
+          "timeAxisYRangePx": [
+            216,
+            250
+          ],
+          "signals": {
+            "steps_ones_o": [
+              521,
+              548
+            ],
+            "score_tens_o": [
+              550,
+              577
+            ],
+            "score_ones_o": [
+              579,
+              606
+            ]
+          }
+        }
+      ],
+      "annotationEvents": [
+        [
+          "A",
+          1597,
+          1589,
+          521,
+          1609,
+          606
+        ],
+        [
+          "B",
+          1853,
+          1844,
+          492,
+          1864,
+          606
+        ]
+      ]
+    },
+    "piece": {
+      "image": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/piece.png",
+        "sha256": "F0CB652BBB64E9CE67ABB1599A6E34491EE74754CFCFF48C7AABE21972C01BBD",
+        "sizePx": [
+          2560,
+          1529
+        ]
+      },
+      "overviewCropPx": [
+        536,
+        205,
+        2557,
+        628
+      ],
+      "detailPanels": [
+        {
+          "title": "（b）旋转提交与错误确认",
+          "sourceXRangePx": [
+            1136,
+            1507
+          ],
+          "timeAxisYRangePx": [
+            205,
+            243
+          ],
+          "signals": {
+            "move_accepted_o": [
+              423,
+              448
+            ],
+            "wrong_confirm_o": [
+              480,
+              505
+            ]
+          }
+        },
+        {
+          "title": "（c）9770 ns：正确锁定（独立场景）",
+          "sourceXRangePx": [
+            2178,
+            2557
+          ],
+          "timeAxisYRangePx": [
+            205,
+            243
+          ],
+          "signals": {
+            "lock_accepted_o": [
+              451,
+              477
+            ],
+            "red_row_o": [
+              567,
+              595
+            ],
+            "green_row_o": [
+              597,
+              625
+            ]
+          }
+        }
+      ],
+      "annotationEvents": [
+        [
+          "A",
+          1226,
+          1218,
+          423,
+          1236,
+          448
+        ],
+        [
+          "B",
+          1330,
+          1322,
+          480,
+          1340,
+          505
+        ],
+        [
+          "C",
+          2448,
+          2440,
+          451,
+          2461,
+          477
+        ]
+      ]
+    },
+    "multisolution": {
+      "image": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/multisolution.png",
+        "sha256": "04536E43017134822F7B49BEDC9BDECD09F1AAB9292C0448FAA14B2D49BADA04",
+        "sizePx": [
+          2048,
+          1411
+        ]
+      },
+      "overviewCropPx": [
+        538,
+        216,
+        2044,
+        642
+      ],
+      "detailPanels": [
+        {
+          "title": "（b）1010 ns：第1片成功锁定",
+          "sourceXRangePx": [
+            1076,
+            1527
+          ],
+          "timeAxisYRangePx": [
+            216,
+            250
+          ],
+          "signals": {
+            "lock_accepted_o": [
+              464,
+              490
+            ],
+            "wrong_confirm_o": [
+              493,
+              518
+            ],
+            "level_complete_o": [
+              521,
+              546
+            ]
+          }
+        },
+        {
+          "title": "（c）3490 ns：第3片锁定与完成",
+          "sourceXRangePx": [
+            1678,
+            2040
+          ],
+          "timeAxisYRangePx": [
+            216,
+            250
+          ],
+          "signals": {
+            "lock_accepted_o": [
+              464,
+              490
+            ],
+            "wrong_confirm_o": [
+              493,
+              518
+            ],
+            "level_complete_o": [
+              521,
+              546
+            ]
+          }
+        }
+      ],
+      "annotationEvents": [
+        [
+          "A",
+          1266,
+          1259,
+          464,
+          1278,
+          490
+        ],
+        [
+          "B",
+          1561,
+          1554,
+          464,
+          1573,
+          490
+        ],
+        [
+          "C",
+          1856,
+          1849,
+          464,
+          1874,
+          546
+        ]
+      ]
+    },
+    "preview": {
+      "image": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/preview.png",
+        "sha256": "0A5C5F7A4355D877DFF04B387132677B653F71959E98BC3DE6EE044B4B2125E2",
+        "sizePx": [
+          2048,
+          1411
+        ]
+      },
+      "overviewCropPx": [
+        538,
+        216,
+        2044,
+        642
+      ],
+      "detailPanels": [
+        {
+          "title": "（b）预览入口与第一逻辑秒：BCD十位、个位",
+          "sourceXRangePx": [
+            1085,
+            1370
+          ],
+          "timeAxisYRangePx": [
+            216,
+            250
+          ],
+          "signals": {
+            "time_tens_o": [
+              493,
+              520
+            ],
+            "time_ones_o": [
+              522,
+              549
+            ]
+          }
+        },
+        {
+          "title": "（c）预览结束并装载 30：BCD十位、个位",
+          "sourceXRangePx": [
+            1466,
+            1726
+          ],
+          "timeAxisYRangePx": [
+            216,
+            250
+          ],
+          "signals": {
+            "time_tens_o": [
+              493,
+              520
+            ],
+            "time_ones_o": [
+              522,
+              549
+            ]
+          }
+        }
+      ],
+      "annotationEvents": [
+        [
+          "A",
+          1138.25,
+          1131,
+          435,
+          1146,
+          549
+        ],
+        [
+          "B",
+          1642.25,
+          1634,
+          435,
+          1650,
+          549
+        ]
+      ]
+    }
+  }
+}

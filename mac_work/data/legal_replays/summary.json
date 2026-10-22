@@ -1,0 +1,85 @@
+{
+  "sourceDir": "/Users/liusuan/Documents/Codex/2026-10-19/https-github-com-liusuan110-bupt-digital/work/report_v6/repository",
+  "sourceSha256": {
+    "verify_layouts.js": "f6e3cd86fac403fc01c2ecf7e35456252edcee8ee6877b0693efd08e39272006",
+    "verify_level3.js": "f710940e5f84d2b9ad6bd95630b5f8336430c3e9dad7b1284b53183c4815dc47",
+    "verify_goal_solutions.js": "44451b9c5ba7fa3f922ee44f3619146d1d6395be12be5f7722ea8924da7fc6f9",
+    "piece_core.vhd": "357729523d67298f7879e052a65049713d5d59087a3896e442a8b39a83727fae",
+    "layout_loader.vhd": "d0165283f087ebe6f1a08d33006299fdc70d66e61607005914c494a2c79bf914",
+    "goal_solutions_pkg.vhd": "a5be89d09c641a7769ca1f0045c3bb18e7a1eb195d33f8ded6f7697607a7be70",
+    "puzzle_game_pkg.vhd": "a2f4c1b468cab2f67783019c884cabb0c7933cc57781981e174c369a42cf65ab",
+    "puzzle_game_top.vhd": "5bb278c0ee6edc77cd9a0e061a73c547db55f07d2f65c6cbee0f5b6e760fa09c",
+    "game_ctrl.vhd": "b8e63fea74db454f00bee5245d9be3e0fe75e64a436f4900ea02f90b12e83a7b"
+  },
+  "scope": "Model-verified real ROM-to-completion legal action sequences. No board photographs or measurements generated.",
+  "rtlSimulationRun": false,
+  "validation": {
+    "status": "PASS",
+    "actualVhdlShapeRotationCasesChecked": 44,
+    "actualTargetPatternsParsed": 4,
+    "indexedInitialRomPairsChecked": 4,
+    "actualGoalRomPoseSlotsChecked": 68,
+    "fullTraceFramesChecked": 363,
+    "legalAcceptedOperations": 138,
+    "correctConfirmations": 15,
+    "allKeysIncludingCyclicSelect": 359,
+    "boundaryAndPixelCollisionEveryFrame": true,
+    "goalCompatibilityPreservedForEveryLock": true,
+    "allFinalTargetsCovered": true,
+    "existingReverseWalkAndOriginalGeneratorAssertionsExecuted": true
+  },
+  "demos": [
+    {
+      "id": "level1",
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "initialPacked": {
+        "positionsHex": "311980",
+        "orientationsHex": "D0"
+      },
+      "operations": 30,
+      "keys": 63,
+      "frames": 64
+    },
+    {
+      "id": "level2",
+      "level": 2,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "initialPacked": {
+        "positionsHex": "4E2974",
+        "orientationsHex": "E1"
+      },
+      "operations": 36,
+      "keys": 96,
+      "frames": 97
+    },
+    {
+      "id": "level3_rectangle",
+      "level": 3,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "initialPacked": {
+        "positionsHex": "2746C5",
+        "orientationsHex": "3F"
+      },
+      "operations": 36,
+      "keys": 100,
+      "frames": 101
+    },
+    {
+      "id": "level3_cross",
+      "level": 3,
+      "pattern": 1,
+      "layoutIndex": 0,
+      "initialPacked": {
+        "positionsHex": "A22526",
+        "orientationsHex": "2B"
+      },
+      "operations": 36,
+      "keys": 100,
+      "frames": 101
+    }
+  ]
+}

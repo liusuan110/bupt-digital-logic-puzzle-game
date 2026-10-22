@@ -1,0 +1,62 @@
+[
+  {
+    "name": "system_architecture_current",
+    "sourceSvgSha256": "db9c25c63fe2a297e61794f17cdedc660329de1b72c7216069365c89cff4b176",
+    "localSvgSha256": "77d8e869d57969e3bfa4d1ef532347c542698052e4e5d2a1909179a13f40c769",
+    "onlyFontFamilyChanged": false,
+    "fontNormalized": true,
+    "nodeTextAndEdgeCountPreserved": true,
+    "edgeEndpointsPreserved": true,
+    "layoutOptimized": true,
+    "textLinesChecked": 36,
+    "connectorPathsChecked": 12,
+    "lineAndArrowheadTextConflicts": 0,
+    "opaqueLabelMasks": 0,
+    "method": "Conservative Times/Hiragino glyph bounds, 5.5px extra clearance, all line segments and arrowhead outlines"
+  },
+  {
+    "name": "state_machine_current",
+    "sourceSvgSha256": "37083e44172543dfa31adc773702fc97a721aace893a83e5f04b27f9eac2d974",
+    "localSvgSha256": "80be8444595b808e78c172f792c4e69b09573ef6674f69c4d6337ee6733ab0b2",
+    "onlyFontFamilyChanged": false,
+    "fontNormalized": true,
+    "nodeTextAndEdgeCountPreserved": true,
+    "edgeEndpointsPreserved": true,
+    "layoutOptimized": true,
+    "textLinesChecked": 19,
+    "connectorPathsChecked": 6,
+    "lineAndArrowheadTextConflicts": 0,
+    "opaqueLabelMasks": 0,
+    "method": "Conservative Times/Hiragino glyph bounds, 5.5px extra clearance, all line segments and arrowhead outlines"
+  },
+  {
+    "name": "puzzle_game_program_flowchart",
+    "sourceSvgSha256": "03d3f8f6b8eed7f26e8b0448933305e95550e91418e72ae3cd52a1f1bc55e203",
+    "localSvgSha256": "9478de17a37c2c83537aa81fdf953e23c1ac071ba43c16c7035a2dddbfff4280",
+    "onlyFontFamilyChanged": false,
+    "fontNormalized": true,
+    "nodeTextAndEdgeCountPreserved": true,
+    "edgeEndpointsPreserved": true,
+    "layoutOptimized": true,
+    "textLinesChecked": 19,
+    "connectorPathsChecked": 11,
+    "lineAndArrowheadTextConflicts": 0,
+    "opaqueLabelMasks": 0,
+    "method": "Conservative Times/Hiragino glyph bounds, 5.5px extra clearance, all line segments and arrowhead outlines"
+  },
+  {
+    "name": "piece_operation_flowchart",
+    "sourceSvgSha256": "cba5c937868e2769735752e77eb2dd32557f860bb3e74f8c699cf76424deb8d0",
+    "localSvgSha256": "f903b4bc5f362c5df634dece5d6f3b0097f1c7bdcedfbca4905decfbbef6376c",
+    "onlyFontFamilyChanged": false,
+    "fontNormalized": true,
+    "nodeTextAndEdgeCountPreserved": true,
+    "edgeEndpointsPreserved": true,
+    "layoutOptimized": true,
+    "textLinesChecked": 21,
+    "connectorPathsChecked": 14,
+    "lineAndArrowheadTextConflicts": 0,
+    "opaqueLabelMasks": 0,
+    "method": "Conservative Times/Hiragino glyph bounds, 5.5px extra clearance, all line segments and arrowhead outlines"
+  }
+]

@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1010" viewBox="0 0 1200 1010">
+  <desc>Final RTL diagram, reviewed against puzzle_game_top.vhd, game_ctrl.vhd, layout_loader.vhd and piece_core.vhd; preview/display fix 2026-10-12.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000" />
+    </marker>
+  </defs>
+  <rect width="1200" height="1010" fill="#ffffff" />
+  <text x="600.0" y="45.0" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="38" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="600.0" y="45.0">游戏控制状态转移图</tspan>
+  </text>
+  <text x="600.0" y="91.0" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="600.0" y="91.0">六状态 · 三级关卡</tspan>
+  </text>
+  <polyline points="400,250 800,250" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="600" y="220.0" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="600" y="220.0">自检结束</tspan>
+  </text>
+  <polyline points="970,310 970,390 630,390 630,450" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="1002" y="360.0" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">
+    <tspan x="1002" y="360.0">按 7</tspan>
+  </text>
+  <polyline points="630,570 630,690" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="662" y="630.0" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">
+    <tspan x="662" y="630.0">5 s 结束</tspan>
+  </text>
+  <polyline points="400,750 150,750 150,510 400,510" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="280" y="632.96" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="280" y="632.96">前两关完成</tspan>
+    <tspan x="280" y="667.0400000000001">关卡 +1</tspan>
+  </text>
+  <polyline points="530,810 530,860 250,860 250,890" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="310" y="835.0" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="310" y="835.0">第三关完成</tspan>
+  </text>
+  <polyline points="730,810 730,860 970,860 970,890" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="935" y="835.0" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="935" y="835.0">错误确认 / 超时</tspan>
+  </text>
+  <rect x="60" y="190" width="340" height="120" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="230.0" y="222.70000000000002" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="230.0" y="222.70000000000002">SELF_TEST</tspan>
+  </text>
+  <text x="230.0" y="278.72" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="30" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="230.0" y="278.72">2 s 自检</tspan>
+  </text>
+  <rect x="800" y="190" width="340" height="120" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="970.0" y="222.70000000000002" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="970.0" y="222.70000000000002">STANDBY</tspan>
+  </text>
+  <text x="970.0" y="278.72" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="30" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="970.0" y="278.72">等待开始</tspan>
+  </text>
+  <rect x="400" y="450" width="460" height="120" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="630.0" y="482.70000000000005" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="630.0" y="482.70000000000005">PREVIEW</tspan>
+  </text>
+  <text x="630.0" y="538.72" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="30" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="630.0" y="538.72">预览目标 5 s</tspan>
+  </text>
+  <rect x="400" y="690" width="460" height="120" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="630.0" y="723.4100000000001" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="630.0" y="723.4100000000001">PLAY</tspan>
+  </text>
+  <text x="630.0" y="778.7200000000001" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="29" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="630.0" y="778.7200000000001">操作与限时 30 / 40 / 50 s</tspan>
+  </text>
+  <rect x="60" y="890" width="380" height="90" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="250.0" y="935.0" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="250.0" y="935.0">WIN：保持结局</tspan>
+  </text>
+  <rect x="780" y="890" width="380" height="90" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="970.0" y="935.0" fill="#000000" font-family="Times New Roman,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="970.0" y="935.0">LOSE：保持结局</tspan>
+  </text>
+</svg>

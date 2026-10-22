@@ -1,0 +1,12 @@
+{
+  "generatorSha256": "b3be1d4fcb673f7066282353c63142a39feff3aa8e1e72697afa06611c51624c",
+  "files": {
+    "level1.json": "af8600619be26f550e14d31733819eb29172210513c3a277e957608a28423616",
+    "level2.json": "b2f7590f0a298320e24f673c9f088b3e680c6be7eae4f22e61f88fdc4061e1c7",
+    "level3_rectangle.json": "17c601282aef271e74837f80837d6b0dce490011fba5612ace9455b54107261d",
+    "level3_cross.json": "8022c10d333206ad7f4a1fd59b9f024c9442d78685f6afde086e7bfbfd88d8c3",
+    "summary.json": "d49ee5051a3df15e1c4d36e372a629309e8221b1e0b198b5fa75b47303ca2037",
+    "compact_keys.csv": "b5466c2997fecd50130ceac71517997fbccf5775042d0e2c1282681a993bc2c9",
+    "repository_generator_verification.log": "ee1b1f9ede73353fad5baeef1a74360245069dfa3300b686228373ba0572ef7d"
+  }
+}

@@ -1,0 +1,54 @@
+北京邮电大学数字逻辑拼图游戏 本机工作区
+整理日期：2026年10月19日
+
+一、文件入口
+
+本次从 https://github.com/liusuan110/bupt-digital-logic-puzzle-game.git 的 main 分支获取。
+接手提交：3e7065622e4f9733c47dcddd9a79c9e6d54a0b67。
+仓库已排除 Quartus 编译缓存。本机保留课程要求、12份VHDL、QPF/QSF、规范POF、图稿、报告/PPT源码、完整工程包以及验证证据。
+
+本机修订成品：mac_work/output/
+  题目4课程实验报告_Mac修订.pdf
+  题目4答辩_Mac修订.pptx
+
+报告可编辑源码：mac_work/latex/final_lab_report.tex
+PPT可编辑文件：mac_work/output/题目4答辩_Mac修订.pptx
+PPT生成源码：mac_work/slides/build_defense_deck.mjs
+
+仓库原始成品：output/pdf/、output/pptx/、output/engineering/
+原始报告与PPT生成源码：deliverables/latex/、deliverables/slides/
+课程要求与板卡手册：requirements/
+最终事实与构建/下载证据：evidence/
+原始仿真与验证脚本：simulation/
+
+二、本轮完善
+
+当前修订报告为33页，已编译并逐页检查。
+
+本轮优化排版：A4四边页边距2.5厘米；正文12磅、20磅行距；一、二、三级标题分别16、14、12磅；图注10.5磅、14磅行距；代码9磅、11.5磅行距，行号7.5磅。统一标题与段落间距，避免单行跨页，目录保持一页。放大拼图过程中的片号、坐标、操作说明与完整按键表；每组过程图与按键表仍保持同页。整理长模块名和参考资料换行，状态名称PREVIEW保持完整。
+
+报告继续统一英文排版：正文、标题和图表中的可编辑西文及数字采用Times New Roman，数学使用TeX Gyre Termes Math，代码和行号采用Menlo等宽字体。中文保持宋体正文、黑体标题。总体框图、状态图及两幅流程图已另存字体修订副本；原始Quartus截图中的字体保留来源。
+
+四类目标预览图改为红色。新增四组独立ROM初态的完整合法操作回放，按红色未选、绿色选中、黄色锁定展示。每组提供关键帧和全部译码按键，数据来自最终代码和已有可解布局的逆路径，并进行逐动作边界、碰撞及完整解兼容检查。回放不是新上板照片或整机RTL仿真，不包含实际操作耗时和实测得分。第一、二关完成后进入下一关预览，第三关完成后进入WIN。
+
+前两版报告、源码及本机发布清单分别保存在mac_work/history/report_v1_2026-10-19/与mac_work/history/report_v2_2026-10-19/；本次排版前的过程图生成源码也保留在第二版历史目录。
+
+PPT保留14页结构，前12页主讲、后2页备查。补全关卡目标形状、游戏秒到评分模块的连接、动作及完成信号说明，明确PLAY阶段计步计分及分数下限，并补入前12页逐页口语讲稿。原始仿真截图未改写。
+
+三、继续编辑和生成
+
+可直接打开本机PDF阅读，在PowerPoint或Keynote中编辑PPTX。报告继续编辑LaTeX源码。
+双击 mac_work/重新生成报告和PPT.command 可在本机重新生成两种材料。它调用已有XeLaTeX和Codex捆绑依赖，不安装软件。构建临时文件放在tmp/，成品写入mac_work/output/。
+单独生成报告可运行 sh mac_work/tools/rebuild_report.sh。脚本先校验ROM回放、重新生成彩色过程图，再进行三轮XeLaTeX编译。完整回放数据保存在mac_work/data/legal_replays/。
+PPT源码支持 CODEX_PRESENTATION_NODE_MODULES、CODEX_PRESENTATION_PYTHON、CODEX_PRESENTATION_SKILL_DIR、CODEX_PRESENTATION_FONT 环境配置。
+字体或正文变化后需要重新检查分页和每一页版式。PPT字体未嵌入，换机展示前应检查字体替换情况。
+
+四、版本与提交边界
+
+原始受清单绑定的文件均保持原字节，本机改进放在mac_work/；原始证据哈希清单仍可核验。硬件基线是2026-10-12 14:25:18，最终1252/1270 LE、51.95 MHz。
+规范POF SHA-256：AC82935AFC1C3D957AE3EA0A15F98C064D2A016B12A7FC8BDFAA82DE73933B01。
+本轮未重新执行Quartus完整编译、烧录或硬件测试。原有仿真结论沿用仓库记录，并非本轮重新仿真。报告与PPT的本机编译/渲染属于材料检查。
+教师演示完成、三关手工检查正常来自仓库已有记录。未添加演示日期、教师评语、成绩或照片。
+部分历史说明仍有“报告/PPT待完成”等旧状态，应以最新提交清单和本说明为准。
+课程资料未规定最终报告文件名、最终截止日、PPT页数或陈述时长。实际平台命名、渠道与提交回执按课程要求另行确认。
+本轮只在本机整理和完善，未向GitHub推送或向课程平台提交。

@@ -1,0 +1,857 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,12pt,fontset=none]{ctexart}
+\usepackage{fontspec,geometry,graphicx,xcolor,booktabs,tabularx,longtable,array}
+\usepackage{enumitem,caption,float,fancyhdr,titlesec,hyperref,bookmark,setspace,etoolbox}
+\usepackage{amsmath,listings,tikz}
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm,headheight=15pt,headsep=0.65cm}
+\setmainfont{Times New Roman}
+% Prefer the fonts in the reviewed Mac edition, with Windows fallbacks.
+\IfFontExistsTF{Songti SC}{%
+  \setCJKmainfont[AutoFakeBold=2.0]{Songti SC}%
+  \setCJKmonofont{Songti SC}%
+}{%
+  \setCJKmainfont[AutoFakeBold=2.0]{SimSun}%
+  \setCJKmonofont{SimSun}%
+}
+\IfFontExistsTF{simhei.ttf}{\setCJKsansfont[AutoFakeBold=2.0]{simhei.ttf}}{\setCJKsansfont[AutoFakeBold=2.0]{FandolHei-Regular.otf}}
+\setsansfont{Times New Roman}
+\IfFontExistsTF{Menlo}{\setmonofont{Menlo}}{\setmonofont{Consolas}}
+% Selected visual conventions from the user-supplied BUPT-Report-Typst 0.1.1.
+% License and source hashes: mac_work/template_reference/BUPT-Report-Typst/.
+\IfFontExistsTF{STZhongsong}{%
+  \newCJKfontfamily\ReportCoverCJK[AutoFakeBold=2.0]{STZhongsong}%
+}{\newCJKfontfamily\ReportCoverCJK[AutoFakeBold=2.0]{Songti SC}}
+\IfFontExistsTF{simfang.ttf}{%
+  \newCJKfontfamily\ReportCaptionCJK[AutoFakeBold=2.0]{simfang.ttf}%
+}{\newCJKfontfamily\ReportCaptionCJK[AutoFakeBold=2.0]{FandolFang-Regular.otf}}
+\DeclareCaptionFont{reportcaption}{\ReportCaptionCJK}
+\newcommand{\CoverField}[1]{\underline{\makebox[6.4cm][c]{\strut #1}}}
+% A4 print typography with explicit baselines and no stacked line spacing.
+\setstretch{1}
+\makeatletter
+\renewcommand\normalsize{%
+  \@setfontsize\normalsize{12pt}{20pt}%
+  \abovedisplayskip=10pt plus 2pt minus 2pt
+  \belowdisplayskip=10pt plus 2pt minus 2pt
+  \abovedisplayshortskip=6pt plus 2pt
+  \belowdisplayshortskip=6pt plus 2pt
+}
+\renewcommand\small{\@setfontsize\small{10.5pt}{14pt}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{9pt}{12pt}}
+\newcommand{\ReportContents}{%
+  \begingroup\small\setstretch{0.96}\setlength{\parskip}{0pt}%
+  \patchcmd{\l@section}{1.0em \@plus\p@}{4pt}{}{}%
+  \tableofcontents\endgroup
+}
+\makeatother
+\AtBeginDocument{\normalsize}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{4em}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=3pt,parsep=0pt,partopsep=0pt}
+\graphicspath{{../figures/}{../../deliverables/assets/}{../../figures/}}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black,citecolor=black,
+  pdfauthor={刘稣安},pdftitle={题目4课程实验报告——简易拼图游戏}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontsize{9pt}{12pt}\selectfont 北京邮电大学·数字电路与逻辑设计实验（下）}
+\fancyhead[R]{\fontsize{9pt}{12pt}\selectfont 题目4：简易拼图游戏}
+\fancyfoot[C]{\fontsize{10pt}{12pt}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\fontsize{10pt}{12pt}\selectfont\thepage}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\centering\sffamily\bfseries\fontsize{16pt}{22pt}\selectfont}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\sffamily\bfseries\fontsize{14pt}{20pt}\selectfont}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\fontsize{12pt}{18pt}\selectfont}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{5pt}
+\captionsetup{font={small,rm,reportcaption},labelfont=bf,labelsep=quad,hypcap=false,skip=6pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\definecolor{PuzzleRed}{HTML}{D32F2F}
+\definecolor{PuzzleGreen}{HTML}{21864B}
+\definecolor{PuzzleYellow}{HTML}{F2CC4D}
+\newcommand{\keytag}[1]{\textsf{#1}}
+\lstset{language=VHDL,basicstyle=\ttfamily\fontsize{9pt}{11.5pt}\selectfont,keywordstyle=\bfseries,
+  commentstyle=\itshape\color{black!65},numbers=left,numberstyle=\ttfamily\fontsize{7.5pt}{9pt}\selectfont,
+  numbersep=8pt,breaklines=true,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,tabsize=4,frame=none,aboveskip=8pt,belowskip=8pt}
+\input{../../deliverables/latex/quartus_wave_figures_final.tex}
+\input{annotated_wave_figures.tex}
+\newcommand{\FinalCompileSummary}{%
+  \includegraphics[width=0.94\textwidth,
+    trim=742.5bp 381.75bp 291bp 255bp,clip]{quartus_final_compile_2026-10-18.png}}
+\newcommand{\FinalTimingSummary}{%
+  \includegraphics[width=0.98\textwidth,
+    trim=468.75bp 554.25bp 478.5bp 124.5bp,clip]{quartus_final_timing_2026-10-18.png}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{center}
+    \vspace*{0.5cm}
+    {\ReportCoverCJK\bfseries\fontsize{22pt}{30pt}\selectfont 2026年秋季学期\par}
+    \vspace{0.55cm}
+    {\ReportCoverCJK\bfseries\fontsize{20pt}{28pt}\selectfont 《数字电路与逻辑设计实验（下）》\par}
+    \vspace{0.22cm}
+    {\ReportCoverCJK\bfseries\fontsize{22pt}{30pt}\selectfont 课程实验报告\par}
+    \vspace{0.4cm}
+    {\ReportCoverCJK\bfseries\fontsize{20pt}{28pt}\selectfont 简易拼图游戏\par}
+    \vspace{1.0cm}
+    \includegraphics[width=4.6cm]{bupt-logo.jpg}\par
+    \vspace{1.25cm}
+    {\fontsize{14pt}{22pt}\selectfont
+      \begin{tabular}{@{}r@{\hspace{0.5em}}c@{}}
+        专业班级 & \CoverField{2024211204} \\[0.75em]
+        姓\hspace{2em}名 & \CoverField{刘稣安} \\[0.75em]
+        学\hspace{2em}号 & \CoverField{2024210879} \\[0.75em]
+        报告日期 & \CoverField{2026年10月21日} \\
+      \end{tabular}\par
+    }
+    \vspace{0.85cm}
+    {\fontsize{10.5pt}{16pt}\selectfont
+      实验题目：第四题\par
+      目标器件：Intel/Altera MAX II EPM1270T144C5\par
+      开发环境：Quartus II 9.1\par
+      实现版本：2026年10月12日14:25最终版\par
+    }
+    \vfill
+    {\fontsize{10.5pt}{14pt}\selectfont 设计实现、仿真验证与上板总结\par}
+  \end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{Roman}
+
+\section*{摘要}
+\addcontentsline{toc}{section}{摘要}
+
+本课题在MAX II EPM1270T144C5实验平台上实现了一个$8\times8$双色点阵拼图游戏。
+系统采用50~MHz单时钟与时钟使能结构，以矩阵键盘完成选择、四向移动、顺时针旋转和
+确认，点阵用红、绿、黄区分未选中、选中与锁定状态，数码管按游戏阶段显示倒计时、
+关卡及最终步数和得分。三关分别限时30、40、50秒，初始局面来自24组预验证可解布局。
+
+设计的重点是目标确认的正确性和有限资源下的实现。确认器维护与已锁定拼片兼容的
+完整几何解集合，接受不同目标划分、同形片编号交换和等价朝向；碰撞与确认分周期执行，
+扫描时基复用分频。预览与游戏另设可重装秒相位，使每次开始和自动换关均获得完整5秒预览，
+并使按秒扣分与游戏倒计时同步。
+
+最终适配占1252/1270个逻辑单元，受约束内部时钟Fmax为51.95~MHz，50~MHz下建立、
+保持检查均通过。2026年10月18日同源重新仿真通过六组模块回归、449个多解用例、
+400,016个共享时基断言，以及UI和预览/显示专项。最终镜像已完成写入及独立校验，
+三关手工检查正常，并已向任课教师完成线下实验演示。
+
+\noindent\textbf{关键词：}CPLD；VHDL；双色点阵；多解确认；同步计时；功能仿真
+\clearpage
+\ReportContents
+\clearpage
+\pagenumbering{arabic}
+
+\section{设计课题的任务要求}
+
+\subsection{基本任务与提高要求}
+
+课题要求以CPLD实验板实现简易拼图游戏\cite{assignment}。SW7关闭时显示消隐；
+开启后点阵全黄和八位数码管全“8”以2~Hz闪烁约2秒，随后待机。
+按开始键先显示目标图案5秒，再进入互不重叠的拼片初态。玩家选择拼片并移动，
+正确确认后拼片变黄且不可再操作；错误确认或超时进入失败，最后一关完成进入胜利。
+
+基本流程包含两关：第一关三块拼片、限时30秒，第二关四块、限时40秒。
+本工程同时完成旋转、随机初始方向、第三关双图案和提示音，并增加累计步数、99分制
+评分及全部合法目标铺法确认。图案保持规定坐标，判定对象是目标区域的完整覆盖。
+
+\begin{table}[H]
+\centering\caption{任务要求与最终实现}
+\small
+\begin{tabularx}{\textwidth}{L{3.6cm}Y}
+\toprule 任务项目 & 实现与验收判据\\\midrule
+开关、自检、待机 & SW7即时消隐；约2秒黄闪/全8；待机仅DISP7=5、DISP0=1\\
+目标预览 & 开始、重启、自动换关后均显示5、4、3、2、1，随后进入PLAY\\
+基本拼图 & 三片/四片，30秒/40秒；边界和碰撞动作拒绝，合法确认后黄色锁定\\
+提高功能 & 顺时针90°旋转；初始方向随随机布局装载；第三关50秒、两类目标\\
+自拟扩展 & 多解兼容集合、同形片编号互换、步数和得分、五类事件音效\\
+结束与重开 & 最终胜利或错误/超时失败；除自检外，按7重新开始第一关\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+关卡统一由DISP0显示，沿用题目总体显示规定，与实际演示一致。题目在第二关描述中另有
+DISP2的表述，本报告按上述统一约定记录最终实现。预览及游戏中无关数码位消隐。
+
+\subsection{关卡配置与操作约定}
+
+\begin{table}[H]
+\centering\caption{三级关卡配置}
+\small
+\begin{tabularx}{\textwidth}{C{0.9cm}L{3.1cm}C{1.0cm}C{1.1cm}C{1.1cm}Y}
+\toprule 关卡 & 目标 & 拼片 & 时限 & 初态 & 几何划分数\\\midrule
+1 & $3\times4$实心矩形 & 3块 & 30 s & 8组 & 12\\
+2 & $4\times4$空心方框 & 4块 & 40 s & 8组 & 1\\
+3A & $6\times2$实心矩形 & 4块 & 50 s & 4组 & 4\\
+3B & 紧凑十字 & 4块 & 50 s & 4组 & 3\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.24\textwidth}
+\centering
+\begin{tikzpicture}[x=0.39cm,y=-0.39cm]
+  \fill[PuzzleRed] (2,2) rectangle ++(1,1);
+  \fill[PuzzleRed] (3,2) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,2) rectangle ++(1,1);
+  \fill[PuzzleRed] (2,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (3,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (2,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (3,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (2,5) rectangle ++(1,1);
+  \fill[PuzzleRed] (3,5) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,5) rectangle ++(1,1);
+  \foreach \n in {0,...,8} {%
+    \draw[black!55,line width=0.25pt] (\n,0) -- (\n,8);
+    \draw[black!55,line width=0.25pt] (0,\n) -- (8,\n);
+  }
+\end{tikzpicture}\par
+\small 关卡1
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.24\textwidth}
+\centering
+\begin{tikzpicture}[x=0.39cm,y=-0.39cm]
+  \fill[PuzzleRed] (2,2) rectangle ++(1,1);
+  \fill[PuzzleRed] (3,2) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,2) rectangle ++(1,1);
+  \fill[PuzzleRed] (5,2) rectangle ++(1,1);
+  \fill[PuzzleRed] (2,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (5,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (2,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (5,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (2,5) rectangle ++(1,1);
+  \fill[PuzzleRed] (3,5) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,5) rectangle ++(1,1);
+  \fill[PuzzleRed] (5,5) rectangle ++(1,1);
+  \foreach \n in {0,...,8} {%
+    \draw[black!55,line width=0.25pt] (\n,0) -- (\n,8);
+    \draw[black!55,line width=0.25pt] (0,\n) -- (8,\n);
+  }
+\end{tikzpicture}\par
+\small 关卡2
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.24\textwidth}
+\centering
+\begin{tikzpicture}[x=0.39cm,y=-0.39cm]
+  \fill[PuzzleRed] (1,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (2,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (3,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (5,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (6,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (1,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (2,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (3,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (5,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (6,4) rectangle ++(1,1);
+  \foreach \n in {0,...,8} {%
+    \draw[black!55,line width=0.25pt] (\n,0) -- (\n,8);
+    \draw[black!55,line width=0.25pt] (0,\n) -- (8,\n);
+  }
+\end{tikzpicture}\par
+\small 关卡3A
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.24\textwidth}
+\centering
+\begin{tikzpicture}[x=0.39cm,y=-0.39cm]
+  \fill[PuzzleRed] (3,2) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,2) rectangle ++(1,1);
+  \fill[PuzzleRed] (2,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (3,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (5,3) rectangle ++(1,1);
+  \fill[PuzzleRed] (2,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (3,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (5,4) rectangle ++(1,1);
+  \fill[PuzzleRed] (3,5) rectangle ++(1,1);
+  \fill[PuzzleRed] (4,5) rectangle ++(1,1);
+  \foreach \n in {0,...,8} {%
+    \draw[black!55,line width=0.25pt] (\n,0) -- (\n,8);
+    \draw[black!55,line width=0.25pt] (0,\n) -- (8,\n);
+  }
+\end{tikzpicture}\par
+\small 关卡3B
+\end{minipage}
+\caption{四类关卡目标的$8\times8$坐标示意。由最终源码\texttt{puzzle\_game\_pkg.vhd}的目标常量逐位解码；左上角为$(0,0)$，横向为列、纵向为行，红色格表示预览目标，每图均为12格；配色与题目要求和最终显示逻辑一致。}
+\end{figure}
+
+矩阵键盘译码7为开始/重启，5为选择，2/8为上/下，4/6为左/右，0为旋转，9为确认。
+这些数字是译码值；实际板面KEY2对应上移，KEY4对应下移，不能把丝印KEY4理解为译码4。
+进入PLAY时无选中，所有未锁定片为红色；按5后当前片为绿色；正确锁定后为黄色，
+并取消选择。越界、碰撞及无选中确认不改变局面，已选拼片的不兼容确认才产生失败事件。
+
+\section{系统设计}
+
+\subsection{平台及模块划分}
+
+硬件使用MAX II EPM1270T144C5、50~MHz板载时钟、$4\times4$矩阵键盘、
+$8\times8$红绿双色点阵、八位数码管和蜂鸣器\cite{board}。
+使用Quartus II 64-Bit 9.1 Build 222，以VHDL描述，顶层实体为
+\texttt{puzzle\_game\_top}。
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.98\textwidth]{system_architecture_current.png}
+\caption{最终实现的总体模块框图}
+\end{figure}
+
+系统分为输入、控制、拼片数据与输出驱动四部分。键盘模块只输出单周期事件，游戏控制
+管理状态和时间，拼片核心只在检查完成后提交坐标或锁定，评分与音效接收提交事件。
+模块之间使用主时钟同步的使能和事件，避免从低速分频信号再构造时钟域。
+
+\begin{table}[H]
+\centering\caption{模块职责及接口关系}
+\small
+\begin{tabularx}{\textwidth}{L{3.2cm}Y}
+\toprule 模块 & 职责与主要连接\\\midrule
+\texttt{tick\_gen} & 共享基础分频，提供显示扫描、键盘扫描、自检秒使能及闪烁电平\\
+\texttt{keypad\_ctrl} & 同步行输入、逐列扫描、消抖，输出\texttt{key\_valid/key\_code}\\
+\texttt{game\_ctrl} & 六状态、关卡与BCD倒计时；输出可重装相位的\texttt{ce\_game\_1s}\\
+\texttt{layout\_loader} & \mbox{PREVIEW}入口锁存布局、图案及绑定的初始方向\\
+\texttt{piece\_core} & 坐标、方向、选择与锁定；输出动作/锁定/错误/完成事件和双色行像素\\
+\texttt{goal\_}\newline\texttt{solutions\_pkg} & 完整解查询函数包，由核心内部调用，无独立时序实体\\
+\texttt{score\_ctrl} & 接收合法动作和游戏秒使能，累计BCD步数与得分\\
+\texttt{buzzer\_ctrl} & 根据动作、锁定及状态切换输出差异化音效\\
+\texttt{matrix\_driver} & 扫描行索引送至核心，按当前行驱动双色列\\
+\texttt{seg\_driver} & 扫描八位数码管，译码顶层组合的32位数字字段\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{单时钟、扫描使能与复位}
+
+所有寄存器在50~MHz主时钟沿更新。\texttt{tick\_gen}以500~$\mu$s为基础，
+每25,000拍产生显示扫描使能，两次基础使能形成1~ms键盘扫描使能；另派生自检秒使能
+和每250~ms翻转的2~Hz闪烁电平。点阵和数码管8次扫描形成4~ms完整刷新，刷新率250~Hz；
+键盘4列构成4~ms一帧。
+
+SW7关闭时异步复位内部状态，并在物理输出前组合消隐。SW7开启后两级触发器同步释放
+复位；键盘行输入也经过两级同步。同步与消抖分别处理异步输入和机械抖动，不能以低速
+扫描代替同步。按下与释放均要求连续5帧稳定，约20~ms，长按只产生一次按键事件。
+
+\subsection{状态机及事件优先级}
+
+\begin{figure}[H]
+\centering\includegraphics[width=0.97\textwidth]{state_machine_current.png}
+\caption{六状态控制与失败分支}
+\end{figure}
+
+状态包括SELF\_TEST、STANDBY、\mbox{PREVIEW}、PLAY、WIN、LOSE。START从除自检外的状态
+回到第一关预览；PLAY中的优先级为完成、错误确认、秒计时。完成与超时同拍时优先过关，
+使最后一个有效操作不会因同拍倒计时被覆盖。第一、二关完成进入下一关预览，第三关完成
+进入WIN；错误确认或01减至00进入LOSE。
+
+布局在进入\mbox{PREVIEW}的状态边沿锁存，拼片在进入PLAY的边沿装载。已在\mbox{PREVIEW}时再次按7
+会重置完整5秒和评分，但不重新抽取布局。将这两个入口分开，可保证玩家预览的目标、
+锁存的图案和随后游戏采用同一局数据。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.86\textheight,keepaspectratio]{puzzle_game_program_flowchart.png}
+\caption{游戏主流程；状态保持与事件处理均由同步硬件实现}
+\end{figure}
+
+\subsection{完整预览与游戏计时}
+
+自由运行秒脉冲适合自检，却不能保证任意时刻按START后都有完整5秒。例如开始发生在
+下一次秒脉冲前很短时间，第一次“5到4”几乎立即发生，实际预览会少于5秒。
+最终版在\texttt{game\_ctrl}内设置\texttt{second\_phase}，每次开始或换关重装为
+\texttt{G\_CLK\_HZ}-1；仅在\mbox{PREVIEW}和PLAY内递减，到0产生一次游戏秒使能并重装。
+
+在硬件参数\texttt{G\_CLK\_HZ}=50,000,000下，每次重装到下次使能恰为50,000,000拍，
+因此预览持续$5\times50,000,000$拍，即5秒；进入PLAY后继续以完整秒间隔计数。
+这是一条时钟使能通路，未引入新时钟。\texttt{ce\_game\_1s\_o}经顶层连接到
+\texttt{score\_ctrl.ce\_1s\_i}，使倒计时与按秒扣分在同一个主时钟沿发生。
+
+该选择以少量计数资源换取开始相位无关的行为。扫描、自检仍复用共享时基，
+游戏时间则使用可重装相位；两类计时有不同的起点要求，分别实现更容易保持语义。
+
+\subsection{拼片状态、平移与旋转}
+
+核心最多管理四片，每片保存3位横坐标、3位纵坐标、2位方向和锁定标志，另有选择有效位。
+第一关使用六格阶梯片、三格小L片和三格直条，未使用的第四槽位预锁定；后两关使用四块
+同形L三格片。显示按当前扫描行计算像素，不为每块拼片保存64位整帧。
+
+平移或旋转按“形成候选、判断边界、检查碰撞、原子提交”处理。旋转以包围框左上角为基准，
+方向按$0\rightarrow1\rightarrow2\rightarrow3\rightarrow0$循环；先检查新包围框，
+再串行比较局部$3\times3$像素与其余片。检查全程通过后才更新坐标/方向并输出一次
+\texttt{move\_accepted}，否则保持原状态。忙态中的额外拼片按键被忽略，复位、退出PLAY
+或重装关卡取消尚未提交的检查。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth,height=0.86\textheight,keepaspectratio]{piece_operation_flowchart.png}
+\caption{候选动作、碰撞检查与多解确认流程}
+\end{figure}
+
+\subsection{由唯一槽位改为完整解集合}
+
+如果把拼片编号绑定到某一个演示答案，会误拒绝同一目标的其他合法划分；若只判断当前片
+是否在目标区域，又可能锁定互相不兼容的局部结果。最终方案先离线枚举目标的精确覆盖，
+硬件只维护与已锁定前缀兼容的完整解集合。
+
+设$S_k$为锁定$k$块后仍可使用的完整解，$p$为本次候选，则
+\[
+S_{k+1}=\{s\in S_k\mid p\text{与完整解}s\text{中的对应几何槽位匹配}\}.
+\]
+集合非空才锁定；为空则产生\texttt{wrong\_confirm}，传给游戏控制进入失败。
+集合最多12位，确认时串行遍历有效解，ROM查询和位姿比较分成两个时钟阶段。
+
+第一关保留不同形拼片身份，直条相反方向按模2处理；后两关先用偏移0、1、3、2将L片
+朝向规范化，因此四块同形片可以交换编号。几何划分数为12/1/4/3，对应带编号/朝向的
+验证答案为24/24/96/72，共216个。
+
+压缩常量表共有68个输出条目，计数为$12\times3+1\times4+4\times4+3\times4$，
+每项对应“解索引、几何槽位”的一次查询，不能将其理解为68种互不重复的位姿。
+集合判定保证已锁定前缀存在完整几何扩展；剩余片在当前障碍位置下是否可移动到位，
+仍由后续动作决定，硬件不执行在线路径规划。
+
+\subsection{随机初态与可解性}
+
+\texttt{layout\_loader}使用8位固定种子\texttt{A5}的LFSR，反馈抽头7、5、4、3，
+周期255。它持续运行，只在\mbox{PREVIEW}入口锁存表项。第一、二关各8项，第三关两类图案各4项，
+总计24项；方向与每个ROM局面绑定，连续两局允许相同编号。
+
+布局从完成状态反向执行合法平移和旋转产生，离线脚本重放逆动作并核对边界、碰撞、
+坐标、方向及目标占用，证明每项都有已知恢复路径。该方法避免随机生成重叠或无法复原的
+坐标；随机性体现为有限可解局面选择，而不是每块拼片独立均匀抽取位置和方向。
+
+\subsection{评分、音效与显示}
+
+每局初始99分、00步，三关间连续累计。仅合法平移或旋转计1步并扣1分，PLAY中每个
+游戏秒再扣1分；同拍可扣2分，分数最低0。步数在99饱和，其后合法动作仍扣分。
+选择、确认、越界和碰撞不计步。完成同拍屏蔽时间扣分，START优先恢复00步/99分；
+错误确认与秒使能同拍时仍按该秒扣分，进入LOSE后停止累计。
+
+蜂鸣器以移动、锁定、过关、胜利、失败五类事件触发音效，硬件音调约为1.0、1.5、1.5、
+2.0、0.5~kHz。锁定使用双音，胜负以不同静音间隔区分；重新开始清除旧音效。
+音效接收检查完成事件，因此非法移动不会发出成功短音。
+
+\begin{table}[H]
+\centering\caption{最终数码管和点阵显示}
+\small
+\begin{tabularx}{\textwidth}{L{2.0cm}Y Y}
+\toprule 状态 & 数码管有效字段 & 点阵\\\midrule
+自检 & 八位全8随闪烁亮灭 & 全黄随闪烁亮灭\\
+待机 & DISP7=5，DISP0=1 & 消隐\\
+预览 & DISP7=预览秒数，DISP0=关卡 & 红色目标图案\\
+游戏 & DISP4--3=剩余时间，DISP0=关卡 & 红色未选、绿色选中、黄色锁定\\
+胜利/失败 & DISP7--6=得分，DISP3--2=步数，DISP0=关卡 & 绿色笑脸/红色失败图案\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+顶层先把所有数字字段置为F，再按状态填入必要字段，\texttt{seg\_driver}将F译为全灭。
+布局号、图案号、选中片编号保留为内部调试信息，未接至最终数码管。点阵行低有效、
+红绿列高有效；数码管位选低有效、段选高有效，小数点恒低。
+
+\input{puzzle_process_figures.tex}
+
+\subsection{板级连接}
+
+\begin{table}[H]
+\centering\caption{最终工程主要引脚分配}
+\small
+\begin{tabularx}{\textwidth}{L{2.8cm}Y}
+\toprule 接口 & 引脚\\\midrule
+时钟及开关 & \texttt{clk\_i}=PIN\_18，\texttt{sw7\_i}=PIN\_125\\
+键盘 & 列PIN\_117--120；行PIN\_111--114\\
+点阵 & 行PIN\_1--8；红列PIN\_11--16、21、22；绿列PIN\_38--45\\
+数码管 & 段选PIN\_51、52、53、55、57、58、59、62；位选PIN\_30、31、63、66--70\\
+蜂鸣器 & \texttt{buzzer\_o}=PIN\_60\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+上述范围仅表示引脚组，逐位顺序以工程\texttt{puzzle\_game.qsf}为准。
+例如点阵行端口位0到位7依次接PIN\_8到PIN\_1；八位数码管位选位0到位7依次接
+PIN\_63、66、67、68、69、70、30、31，不能按引脚数值顺序重新连线。
+
+\clearpage
+\section{仿真波形及实验结果分析}
+
+\subsection{方法、参数与证据范围}
+
+2026年10月18日23:45:49至23:52:33，在独立工作目录中使用Quartus II 9.1
+Functional Simulator重新运行当前RTL的必要回归，六模块、多解、共享时基、UI及预览/显示
+专项均通过\cite{rerun}。原始15份VCD及三份专项摘要归档于
+\path{simulation/results/2026-10-18/}。这次执行未改动最终RTL、POF或原始构建记录，
+也未重新执行整机适配和烧录。
+
+所有输入仿真时钟为50~MHz。为控制运行规模，状态机短回归将\texttt{G\_CLK\_HZ}设为1，
+预览专项设为100，蜂鸣器设为12,000，共享定时器使用2000、4000、6000、4001四组参数；
+键盘扫描使能由激励加速。多解确认保持真实50~MHz时钟关系。图中逻辑秒与实物秒长须
+按参数区分；功能仿真与内部静态时序也分别承担行为和路径检查。
+
+本节五组组合图直接使用本轮VCD在Quartus中的真实波形截图。各图（a）保留信号名、
+原始时间轴和全景；（b）（c）从同一截图提取较短时间窗及关键行，保持横向比例与原行序，
+时间轴与信号行之间用留白分隔，图外补充信号短名。细线框及字母标识关键事件，未重绘
+信号或修改时间原点；精确时刻与读数逐项对照原始VCD，像素坐标只用于定位标注。
+
+总线采用二进制显示，BCD十位、个位各占4位。全景左侧数值列是蓝色时间标记处的瞬时值，
+应结合右侧波形判断事件发生后的值。图下解释示意用于说明编码、计分或电平叠加，
+不作为额外测量。截图展示典型片段，覆盖规模以完整VCD及断言结果为依据。
+
+\begin{table}[H]
+\centering\caption{同源重新仿真的覆盖与结果}
+\small
+\begin{tabularx}{\textwidth}{L{3.1cm}Y C{1.1cm}}
+\toprule 验证层次 & 规模与主要检查 & 结果\\\midrule
+六组模块 & 状态、评分、键盘、音效、拼片与布局基本回归 & PASS\\
+多解核心 & 449用例；75,112个输出值、3,856个脉冲窗口 & PASS\\
+共享定时器 & 四种参数；400,016个逐周期标量断言 & PASS\\
+UI专项 & 9用例；332个输出值、14个脉冲窗口 & PASS\\
+预览/显示 & 136用例；726,570个输出值 & PASS\\
+独立几何模型 & 4,752个编号解/顺序组合，18,864个前缀；68条ROM输出 & 通过\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\subsection{六状态与三级倒计时}
+
+\begin{figure}[H]
+\centering\PaperGameWave
+\caption{六状态控制及三级时间装载：全景与关键事件}
+\label{fig:wave-game}
+\end{figure}
+
+图\ref{fig:wave-game}展示自检、待机、预览及三级完成。完整回归还检查30/40/50装载、
+错误/超时失败和START重启。该缩参数图用于核对分支与BCD装载；开始相位及完整预览
+间隔由第3.6节的独立专项覆盖，不能据此测量实物秒长。
+
+\clearpage
+\subsection{合法动作、同拍扣分与重启}
+
+\begin{figure}[H]
+\centering\PaperScoreWave
+\caption{同拍计步扣分与重启优先级}
+\label{fig:wave-score}
+\end{figure}
+
+初值为00步/99分，合法动作增步并扣分，单独秒事件只扣分。A处90~ns动作与秒使能同拍，
+输出为02步/95分，说明两项扣分都被保留；B处130~ns重启恢复00步/99分，说明重启优先。
+评分输出先在模块级检验，再与实际游戏秒使能连接验证，避免局部计分正确却与倒计时错相。
+
+键盘回归另检查短抖动不产生事件、稳定按下只触发一次、长按不重复，以及稳定释放后
+再次按下可重新触发。它验证消抖协议，不以截图中的加速扫描周期代表板上20~ms门限。
+
+\clearpage
+\subsection{动作提交、拒绝与锁定}
+
+\begin{figure}[H]
+\centering\PaperPieceWave
+\caption{动作接受、错误确认与正确锁定（独立场景）}
+\label{fig:wave-piece}
+\end{figure}
+
+图\ref{fig:wave-piece}中的A为1570~ns合法旋转提交，B为2270~ns错误确认，C为9770~ns正确锁定，来自多个独立
+场景。回归检查初始全红无选中、首次选择、边界与碰撞拒绝、合法旋转、确认及锁定颜色。
+拒绝动作不输出接受脉冲，因此不会改变步数；错误确认输出独立事件，供控制器进入LOSE。
+锁定时红绿相应位同时为1，体现数字逻辑上的黄色。
+
+布局回归检查三关都可装载非零方向、第三关两种图案，以及进入预览后表项保持。
+LFSR持续运行而布局寄存器保持，说明显示和拼片初态不会被随机序列持续改写。
+
+\clearpage
+\subsection{全部合法铺法与异常前缀}
+
+\begin{figure}[H]
+\centering\PaperMultiWave
+\caption{三次合法锁定及完成标志保持}
+\label{fig:wave-multi}
+\end{figure}
+
+图\ref{fig:wave-multi}区分单拍锁定接受与保持型完成标志。此处仅展示第一关首个
+合法用例，完整449例覆盖及串行判读协议见第3.7节。
+
+\clearpage
+\subsection{完整5秒预览及最终显示专项}
+
+\begin{figure}[H]
+\centering\PaperPreviewWave
+\caption{重装秒相位后的五个完整逻辑秒}
+\label{fig:wave-preview}
+\end{figure}
+
+图\ref{fig:wave-preview}给出完整预览后装载30的局部证据。计时专项另覆盖100种START
+相位及114个完整预览区间；全部136例的覆盖与显示验证边界见第3.7节。
+
+\clearpage
+\subsection{补充验证、覆盖范围与证据边界}
+
+\subsubsection*{多解覆盖与判读协议}
+
+多解激励由独立像素枚举产生，不读取硬件解ROM。216个带编号/朝向答案各按正序、倒序
+确认，形成432个合法用例；另17个异常及控制用例，总计449例，全部通过\cite{multi}。
+异常覆盖目标外、无共同完整解、与锁定集合冲突、无选择、忙态按键，以及复位、退出PLAY
+和重装取消。采样至确认事件为200--680~ns；测试等待900~ns并核对20~ns锁定脉冲窗口。
+
+离线另核验4,752个编号解/锁定顺序组合及18,864个前缀。硬件网表只测每个编号答案的
+正序、倒序，不能称全部顺序均经硬件仿真。兼容集合只保证几何前缀可补全，不保证任意
+中途局面存在可行移动路线。
+
+\subsubsection*{预览与显示覆盖}
+
+预览/显示专项包含112个计时/评分用例及24个显示驱动用例，共136例、726,570个输出值，
+全部通过\cite{preview}。计时测试扫过100种START相位，核验114个完整预览区间，覆盖
+各状态重启、自动换关和三级完整超时。显示测试提取实际顶层逻辑、SW7门控及数码管连接，
+接入实际驱动核对要求字段、其他位消隐和结局步数/得分；它验证被测逻辑与驱动组合，
+没有从真实键盘输入一直模拟到三关胜利，也不是实物5秒测量。
+
+\subsubsection*{扫描时基、音效与板面方向}
+
+共享定时器在四种缩小参数下逐拍对照独立取整模型，通过400,016个断言，覆盖最低合法值、
+可整除共享分频、非整除回退、非时钟沿复位和重启相位。50~MHz硬件首次500~$\mu$s、
+1~ms、250~ms翻转和1~s分别在第25,000、50,000、12,500,000、50,000,000拍；
+缩参数回归不代表50~MHz连续一秒的完整网表仿真。
+
+蜂鸣器检查五类音效的周期、静音间隔、结束静音与重启打断。UI专项9例：实际拼片核心
+验证译码2使纵坐标减1、8使其加1、往返移动及边界/碰撞拒绝；实际点阵驱动验证顶层WIN
+帧的两个完整扫描帧与PLAY数据直通\cite{ui}。这些结果与板面方向修正对应，未替代完整
+人机操作检查。
+
+\clearpage
+\section{实际实现功能与资源利用}
+
+\subsection{实现功能与最终适配}
+
+最终工程实现两关基本流程及第三关提高功能，包含旋转、多布局、多解确认、计步评分和
+差异化音效。最终版于2026年10月12日14:25:18完成Full Compilation，结果Successful，
+0个错误、2条警告\cite{build}。报告日期和10月18日重新仿真日期不改变硬件构建时间。
+
+\begin{table}[H]
+\centering\caption{最终完整工程的资源及时序结果}
+\begin{tabularx}{\textwidth}{L{4.9cm}Y}
+\toprule 指标 & 最终值\\\midrule
+目标器件 & EPM1270T144C5\\
+综合阶段逻辑单元 & 1276\\
+最终适配逻辑单元 & 1252/1270（99\%），剩余18\\
+寄存器 & 292/1270（23\%）\\
+用户引脚与UFM & 51/116（44\%）；0/1\\
+50~MHz约束 & 20.000~ns；\texttt{clk\_i\_clock}绑定\texttt{clk\_i}\\
+Fmax与最小周期 & 51.95~MHz；19.248~ns\\
+最差建立/保持裕量 & +0.752~ns / +1.382~ns\\
+受约束路径失败数 & 0\\
+共享时基/拼片核心 & 54 LE、29寄存器 / 670 LE、124寄存器\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering\FinalCompileSummary
+\caption{最终14:25构建的Quartus编译汇总}
+\end{figure}
+
+最终适配数来自Fitter，综合数1276不是最终器件占用。两条警告是未使用小数点
+\texttt{seg\_o[7]}恒低的总提示及明细；不涉及未定义时钟。共享时基由旧基线152 LE、
+73寄存器减至54 LE、29寄存器，节约98 LE和44寄存器，为完整解判断留出空间。
+加入完整相位计时和最终显示修正后，全工程仍可适配，但只有18 LE余量。
+
+\begin{figure}[H]
+\centering\FinalTimingSummary
+\caption{最终内部时序分析数据区域}
+\end{figure}
+
+建立、保持裕量均为正，说明已约束内部路径满足50~MHz要求。外部I/O延迟未约束，
+该结论不等同于所有外设电气时序均已分析；键盘、点阵、数码管及音效的实际交互另由
+上板记录补充。后续若改动RTL，应重新适配与时序检查。
+
+\subsection{最终镜像、写入与独立校验}
+
+唯一规范镜像\texttt{puzzle\_game.pof}大小27,319字节，SHA-256为
+\begin{center}\small\ttfamily
+AC82935AFC1C3D957AE3EA0A15F98C06\\[-0.15em]
+4D2A016B12A7FC8BDFAA82DE73933B01
+\end{center}
+
+2026年10月12日14:39:08--14:39:27，通过\texttt{USB-Blaster [USB-0]}对链位置1的
+EPM1270完成擦除、写入与校验；14:40:18--14:40:31再次独立校验，JTAG ID为
+\texttt{0x020A30DD}。两次退出码均为0，均无错误和警告，原始日志保留\cite{program}。
+旧基线和当日较早修订使用不同POF，不能用其哈希代表最终镜像。
+
+\subsection{实物操作与线下演示}
+
+最终下载后完成三关手工功能检查，最新构建记录中的结果为“三关正常符合要求”。
+截至本报告整理时，已面向任课教师完成线下实验演示。三关检查和演示属于实际运行证据，
+Program/Verify属于配置一致性证据，两者分别记录。现有记录未给出教师评语、成绩或
+独立仪器测量的预览秒长，本报告不以仿真缩时数据代替实物测量。
+
+\begin{table}[H]
+\centering\caption{实物与软件结果的对应关系}
+\small
+\begin{tabularx}{\textwidth}{L{3.4cm}Y}
+\toprule 已完成事项 & 记录支持的结论\\\midrule
+编译、内部时序 & 最终工程可适配；已约束内部路径满足50~MHz\\
+同源功能仿真 & 所列模块及专项在既定激励和参数下通过\\
+写入与独立校验 & 最终POF已配置到目标EPM1270，校验成功\\
+三关手工检查 & 用户对最终版本三关操作的记录为正常、符合要求\\
+教师面前演示 & 已完成线下功能展示，具体日期和评分未记录\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+复现使用50~MHz板载时钟，SW7开启后等待自检和待机，按7开始；预览后按5选择，
+2/8上下、4/6左右、0旋转、9确认。前两关完成后进入下一关预览，最终胜利为绿色笑脸；
+错误确认或超时为红色失败图案，再按7重开。需要声音时打开BEEP并调节音量。
+
+\section{故障及问题分析}
+
+\subsection{固定槽位误拒合法铺法}
+
+旧逻辑把编号、位置和方向绑定在唯一演示答案上，导致像素覆盖正确但划分不同的局面
+被判错。只检查单块落在目标区域又过于宽松，会接受不能共同完成的前缀。
+解决方式是独立枚举完整目标，硬件逐步筛选兼容集合；编号和方向先规范化，之后比较
+几何槽位。449个网表用例及离线前缀检查分别验证实际响应和组合范围。
+
+这一问题使我认识到，目标判断应依据题目要求的几何结果，而不能把一条操作示范当作
+全部正确答案。验证数据也应从独立像素模型产生，否则激励与RTL共用同一张错误表时，
+可能同时给出一致但错误的结果。
+
+\subsection{自由运行时基使预览不足5秒}
+
+开始键与自由运行秒脉冲没有相位关系。若直接计五次脉冲，首次间隔可能小于一秒。
+最终将游戏秒计数放入控制器，在START和自动换关时重装；评分接收同一使能。
+专项扫过100种开始相位，核对114个完整预览区间，同时检查重启和三级超时，验证修复
+覆盖入口条件而非只通过某一个恰好对齐的示例。
+
+这项修复说明“计数值正确”和“时间区间正确”是两个判断。只观察5、4、3、2、1的顺序，
+不足以证明显示了完整5秒；测试必须记录进入与退出的主时钟距离。
+
+\subsection{实物上下键及胜利图案方向}
+
+实物反馈指出上下方向和WIN笑脸行序需要修正。最终译码2为上、8为下，与板面KEY2、
+KEY4的操作对应；WIN常量由\texttt{003C4299A581423C}按字节行反序为
+\texttt{3C4281A599423C00}。修正只改变胜利静态帧的行顺序，不翻转目标、拼片坐标、
+列内位序或扫描线路。UI专项对实际核心和驱动复核，避免用全局坐标翻转掩盖局部图案问题。
+
+板面编号、键盘译码和坐标方向属于不同映射，报告、提示和代码必须分别说明。
+否则代码中的“4”与丝印KEY4混用，会让操作者对同一份程序产生相反理解。
+
+\subsection{调试字段干扰最终显示}
+
+早期数码管显示布局号、图案号、选择号与步数，便于联调，但与题目要求的阶段字段不一致。
+最终组合逻辑先全置F，再只写当前状态必要字段，避免上一状态的值残留。
+24个显示专项用例连接实际数码管驱动检查字段和消隐，内部步数和分数继续累计，结局再显示。
+
+\subsection{资源、响应延迟与测试协议}
+
+完整解逻辑增加了资源和组合路径。共享分频节约98 LE，碰撞和确认分周期复用比较通路，
+最终以1252 LE完成适配。串行确认延迟200--680~ns，远小于按键事件间隔，但不能按当拍
+组合逻辑采样。测试采用900~ns窗口，并核对忙态屏蔽、退出和复位取消，避免误判尚未
+完成的正确操作，也防止取消后出现迟到提交。
+
+资源优化的判断应同时包含实际Fitter结果、50~MHz时序以及语义等价回归。
+仅减少代码或综合估算不能证明优化有效；本工程仅余18 LE，继续增加功能需要重新评估。
+
+\subsection{多版本材料的一致性}
+
+较早截图、POF和报告中的1243 LE、54.15~MHz属于旧构建，不能代表最终14:25版本。
+本次以构建清单关联14个工程输入、4份编译报告、POF、三份摘要与15份原始VCD，
+原始37项哈希核对一致；10月18日重新仿真另存证据，不覆盖历史结果。
+报告、正式方案和答辩材料均以1252 LE、51.95~MHz及最终镜像为依据。
+
+\section{实验总结与体会}
+
+本实验完成了从任务分解、模块接口设计、VHDL实现到功能仿真、适配时序、器件配置和
+实物演示的完整过程。最终三关拼图运行正常，旋转、随机布局、多解确认、评分与音效
+形成连贯操作流程；50~MHz单时钟下使用1252个LE完成适配，内部建立与保持检查通过。
+
+最有价值的经验是把游戏规则转换为可检查的事件和不变量：未通过检查不得改坐标，
+合法动作才计步，锁定集合必须具有共同完整解，重启必须同时恢复时间、评分和音效。
+这样的接口使模块验证可以逐步扩展到跨模块专项，也便于定位“动作拒绝”和“游戏失败”
+等看似相近却有不同含义的情况。
+
+实现仍有明确边界。初态是固定种子LFSR选择的有限可解ROM，允许重复；方向与布局绑定。
+兼容集合保证几何可补全，不保证任意操作后的剩余片都有移动路线。旋转以包围框左上角
+为基准，步数最多显示99，资源仅余18 LE。今后若继续扩展，应先改善验证与交互反馈，
+再评估路径规划或更多图案带来的资源和时序成本。
+
+最终镜像已写入并独立校验，三关手工检查和教师面前的线下演示均已完成。
+本报告与正式设计方案共同记录最终实现、原始结果和验证范围。独立工程包保留全部RTL、
+引脚约束和规范镜像；配套仓库另保留波形、自动复核脚本及来源记录，便于复查。
+
+\section{AI工具使用情况}
+
+\subsection{工具、用途与代表性提示词}
+
+工程使用Codex桌面客户端（OpenAI）辅助代码与验证脚本检查、仿真命令执行、工程资料核对、
+图稿和LaTeX文档整理。仿真由Quartus II 9.1 Functional Simulator执行，验证脚本读取实际
+VCD。AI生成文字和图稿均与源码、原始报告、VCD和本人板面观察复核。
+
+本次收尾使用的代表性提示词及用途如下：
+\begin{enumerate}
+  \item “先统一最终版本的信息，修正过时的框图和流程图，然后完善正式实验设计方案，
+        继续用LaTeX，生成可以提交的PDF”：用于对齐最终代码、图稿与实验结果；
+  \item “原始界面的截图只要求保留波形……保持波形界面截图干净清晰”，以及“流程图的绘制
+        要求黑白两色，减少文字叙述，突出中心”：用于统一图像呈现；
+  \item “重新跑一下实验报告里必要的仿真波形图……并在图上做必要的标记”：用于重新仿真、
+        保留原始波形并增加可核验的事件标注。
+  \item “完善英文字体规范，拼图形状的演示图可以用题目要求的颜色表示，还有整个拼图的过程
+        可以用实际的拼图过程的图来表示”：用于统一报告字体，并依据最终ROM和合法按键序列补充彩色过程回放。
+\end{enumerate}
+
+本轮新增的彩色过程图由最终布局、拼片几何、旋转和锁定规则离线生成；每个示例使用独立选定的ROM条目，
+经过逐动作边界、碰撞及完整解兼容检查。图中的拼片编号是辅助说明，实际点阵不显示编号；
+回放不测量操作耗时，不替代已有Quartus仿真或实物测试。
+
+\subsection{复核与责任边界}
+
+关键结论以当前RTL、独立几何枚举、实际Quartus输出、Fitter/Timing Analyzer报告及下载
+日志为依据。图稿的箭头、状态条件、波形事件和最终数字逐项比对；旧版资料保留历史标签。
+工具执行的下载及校验按原始日志记录，接线、实际操作与板面现象由本人确认。
+三关正常和教师演示完成来自已有操作记录与本人确认，不由AI推断教师评价、成绩或
+未记录的测量结果。AI辅助不替代对实验设计、测试结果和提交内容的理解与责任。
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{参考资料}
+\small\raggedright\setstretch{1.0}
+\setlength{\itemsep}{0.15em}\setlength{\parskip}{0pt}
+\bibitem{assignment} 北京邮电大学.《2026秋季学期数字电路与逻辑设计实验（下）实验题目》，题目4；《课程说明》。
+\bibitem{board} 《MAXII数字实验板（LCM12864液晶版）》；工程\path{puzzle_game.qsf}引脚约束。
+\bibitem{build} 最终RTL与编译记录。\newline\path{evidence/preview_display_fix_build_2026-10-12.json}；\path{evidence/final_build_2026-10-12/}，2026-10-12 14:25构建.
+\bibitem{rerun} 同源重新仿真记录。\newline\path{evidence/simulation_rerun_2026-10-18.json}；\path{simulation/results/2026-10-18/}；15份Simulator原始报告.
+\bibitem{multi} 多解验证摘要。\newline\path{simulation/results/2026-10-18/multisolution_verification.json}及独立完整解ROM核验脚本.
+\bibitem{preview} 预览/显示专项。\newline\path{simulation/results/2026-10-18/preview_display_verification.json}.
+\bibitem{ui} UI专项。\newline\path{simulation/results/2026-10-18/board_ui_verification.json}.
+\bibitem{program} 最终写入与校验日志。\newline\path{evidence/hardware_programming_preview_display_fix_2026-10-12_PV.log}及同前缀\texttt{\_V.log}.
+\bibitem{replay} 最终ROM布局的合法按键回放。\newline\path{mac_work/tools/generate_legal_replays.cjs}；\path{mac_work/data/legal_replays/}，2026-10-19；模型校验，不是新增整机RTL仿真或实物照片。
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{带注释顶层VHDL代码}
+
+以下直接包含最终工程的完整\texttt{puzzle\_game\_top.vhd}，保留原接口、复位同步、
+实例映射、状态显示、物理输出门控及注释。顶层内的\texttt{ce\_game\_1s}连接使倒计时与评分
+共用重装后的游戏时基；显示逻辑先置F消隐，再填写当前状态字段。各子模块的完整实现、
+函数包、引脚约束及规范镜像随整体工程单独提交；仿真波形与复核脚本保留在配套仓库。
+
+\begingroup\setstretch{1}
+\lstinputlisting[basicstyle=\ttfamily\fontsize{9pt}{11.5pt}\selectfont]{../../puzzle_game_top.vhd}
+\endgroup
+
+\end{document}

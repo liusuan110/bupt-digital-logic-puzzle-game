@@ -1,0 +1,3084 @@
+{
+  "schemaVersion": 1,
+  "reviewDateClient": "2026-10-21",
+  "sourceRoot": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game",
+  "scope": "Read-only review of retained 2026-10-18 Quartus result VCDs and original UI captures; no Quartus execution, no new simulation, no original-file or image edits.",
+  "pixelCoordinates": {
+    "origin": "top-left of untouched original PNG",
+    "units": "source pixels, not resized tool-display pixels",
+    "cropFormat": "[left, top, right, bottom], right/bottom exclusive when used with a pixel crop",
+    "tikzNormalizedMapping": "u=(x-left)/(right-left); v=(bottom-y)/(bottom-top)",
+    "graphicxTrimBp": "[0.75*left,0.75*(imageHeight-bottom),0.75*(imageWidth-right),0.75*top] at 96dpi",
+    "mappingCaution": "time-to-pixel maps are fitted display-placement aids, not timing measurements. Event times and logical values come from exact VCD timestamps. Pad event boxes by stated tolerance and inspect source pixels."
+  },
+  "manifest": {
+    "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/waveform_sources.json",
+    "sha256": "6A2897CD6F4AA817650D2FE1CF77417B82BAFA8E226F96D83915D55EA315A0AA"
+  },
+  "sourceCodeRead": [
+    "deliverables/latex/quartus_wave_figures_final.tex",
+    "tools/export_report_wave_views_2026_10_18.py",
+    "simulation/export_current_raw_views.py",
+    "simulation/render_current_waveforms.py (Vcd reader only)",
+    "simulation/generate_stimuli.js",
+    "simulation/verify_results.js",
+    "puzzle_game_pkg.vhd"
+  ],
+  "generalCautions": [
+    "Do not run simulation/render_current_waveforms.py main for this upgrade: it contains historical 2026-10-12 plot wording and older stable-sample labels; this review reuses only its read-only Vcd parser with RESULTS set to 2026-10-18.",
+    "Do not scale every screenshot as if it shared one size: piece is2560x1529, game2048x1179, the other three2048x1411.",
+    "Two detail windows may stack the unchanged source time-axis strip and selected unchanged output-row strips. Use one horizontal x crop/scale for all strips in a window; put signal names outside in vector text; label the result as annotated crops of the original screenshot. Do not draw replacement wave edges.",
+    "The left Value-at column is the master cursor snapshot around16.5/16.8ns, not the value at a highlighted later event; crop it away or clearly explain it."
+  ],
+  "groups": {
+    "game": {
+      "image": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/game.png",
+        "sha256": "0378F418AFDC10D455080E0CB0CD69031EC696E403B89B6C016A623D118540AB",
+        "sizePx": [
+          2048,
+          1179
+        ]
+      },
+      "vcd": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/simulation/results/2026-10-18/game_ctrl.vcd",
+        "sha256": "0BB663FC1A1F1CAC0B6BC2D05942626606A7546A804407D71F335954F34EC4BD",
+        "manifestHashMatches": true,
+        "timescaleUnitNs": 0.001,
+        "sourceEndNs": 1350.0
+      },
+      "projection": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/raw_views/game_current_view.vcd",
+        "sha256": "7E2CC0F525F20FDA1E0C6F59C8CDD600776AEB8D2C98474CF0CB012BBCC3E4FB",
+        "windowNs": [
+          0,
+          460
+        ],
+        "result": "PASS",
+        "portsChecked": 12,
+        "perPortTransitionComparison": [
+          {
+            "name": "clk_i",
+            "width": 1,
+            "canonicalTransitions": 47,
+            "result": "PASS"
+          },
+          {
+            "name": "reset_n_i",
+            "width": 1,
+            "canonicalTransitions": 2,
+            "result": "PASS"
+          },
+          {
+            "name": "key_valid_i",
+            "width": 1,
+            "canonicalTransitions": 3,
+            "result": "PASS"
+          },
+          {
+            "name": "key_code_i",
+            "width": 4,
+            "canonicalTransitions": 3,
+            "result": "PASS"
+          },
+          {
+            "name": "ce_1s_i",
+            "width": 1,
+            "canonicalTransitions": 35,
+            "result": "PASS"
+          },
+          {
+            "name": "level_complete_i",
+            "width": 1,
+            "canonicalTransitions": 7,
+            "result": "PASS"
+          },
+          {
+            "name": "level_failed_i",
+            "width": 1,
+            "canonicalTransitions": 1,
+            "result": "PASS"
+          },
+          {
+            "name": "state_o",
+            "width": 3,
+            "canonicalTransitions": 9,
+            "result": "PASS"
+          },
+          {
+            "name": "level_o",
+            "width": 2,
+            "canonicalTransitions": 3,
+            "result": "PASS"
+          },
+          {
+            "name": "time_tens_o",
+            "width": 4,
+            "canonicalTransitions": 6,
+            "result": "PASS"
+          },
+          {
+            "name": "time_ones_o",
+            "width": 4,
+            "canonicalTransitions": 19,
+            "result": "PASS"
+          },
+          {
+            "name": "ce_game_1s_o",
+            "width": 1,
+            "canonicalTransitions": 3,
+            "result": "PASS"
+          }
+        ],
+        "historicalManifestExactValueChecks": 2136,
+        "note": "Live read-only comparison of every selected-port transition and timestamp in this window. Historical exactValueChecks quoted separately from manifest; no export writer executed."
+      },
+      "existingMacroCropPx": [
+        572,
+        216,
+        2044,
+        642
+      ],
+      "timeAxisYRangePx": [
+        216,
+        283
+      ],
+      "sourceRowsYRangePx": {
+        "clk_i": [
+          291,
+          318
+        ],
+        "level_complete_i": [
+          435,
+          460
+        ],
+        "state_o": [
+          493,
+          521
+        ],
+        "level_o": [
+          522,
+          549
+        ],
+        "time_tens_o": [
+          550,
+          578
+        ],
+        "time_ones_o": [
+          579,
+          604
+        ],
+        "ce_game_1s_o": [
+          607,
+          633
+        ]
+      },
+      "timePixelMapping": {
+        "formula": "x_px = offsetPx + scalePxPerNs * t_ns",
+        "offsetPx": 1056.166666667,
+        "scalePxPerNs": 2.145833333333,
+        "annotationTolerancePx": 1.0,
+        "pixelAnchors": [
+          {
+            "timeNs": 185,
+            "xPx": 1453
+          },
+          {
+            "timeNs": 305,
+            "xPx": 1711
+          },
+          {
+            "timeNs": 425,
+            "xPx": 1968
+          }
+        ],
+        "timingPrecisionClaim": false
+      },
+      "events": [
+        {
+          "timeNs": 170,
+          "meaning": "PREVIEW进入第一关PLAY；BCD剩余时间由01装载30",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "state_o": {
+              "width": 3,
+              "before": "010",
+              "after": "011",
+              "changedAtEvent": true,
+              "decoded": {
+                "before": "PREVIEW",
+                "after": "PLAY"
+              }
+            },
+            "level_o": {
+              "width": 2,
+              "before": "01",
+              "after": "01",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "time_tens_o": {
+              "width": 4,
+              "before": "0000",
+              "after": "0011",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 3
+              }
+            },
+            "time_ones_o": {
+              "width": 4,
+              "before": "0001",
+              "after": "0000",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            },
+            "ce_game_1s_o": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            }
+          },
+          "approximateRawPixelX": 1420.958,
+          "timeBcdDecoded": {
+            "before": 1,
+            "after": 30
+          }
+        },
+        {
+          "timeNs": 430,
+          "meaning": "第三级level_complete有效，PLAY进入WIN；时间保留50",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "level_complete_i": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "level_failed_i": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "state_o": {
+              "width": 3,
+              "before": "011",
+              "after": "100",
+              "changedAtEvent": true,
+              "decoded": {
+                "before": "PLAY",
+                "after": "WIN"
+              }
+            },
+            "level_o": {
+              "width": 2,
+              "before": "11",
+              "after": "11",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 3,
+                "after": 3
+              }
+            },
+            "time_tens_o": {
+              "width": 4,
+              "before": "0101",
+              "after": "0101",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 5,
+                "after": 5
+              }
+            },
+            "time_ones_o": {
+              "width": 4,
+              "before": "0000",
+              "after": "0000",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "ce_game_1s_o": {
+              "width": 1,
+              "before": "1",
+              "after": "0",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1978.875,
+          "timeBcdDecoded": {
+            "before": 50,
+            "after": 50
+          }
+        }
+      ],
+      "recommendedDetailWindows": [
+        {
+          "title": "进入PLAY并装载30",
+          "timeWindowNs": [
+            130,
+            230
+          ],
+          "sourceXRangePx": [
+            1334,
+            1551
+          ],
+          "timeAxisYRangePx": [
+            216,
+            283
+          ],
+          "outputRowsYRangesPx": {
+            "state_o": [
+              493,
+              521
+            ],
+            "level_o": [
+              522,
+              549
+            ],
+            "time_tens_o": [
+              550,
+              578
+            ],
+            "time_ones_o": [
+              579,
+              604
+            ]
+          },
+          "method": "retain unmodified axis and row pixels at identical horizontal scale; label signal names outside the crop. Keep row order and all original transitions."
+        },
+        {
+          "title": "第三级完成并进入WIN",
+          "timeWindowNs": [
+            350,
+            455
+          ],
+          "sourceXRangePx": [
+            1806,
+            2034
+          ],
+          "timeAxisYRangePx": [
+            216,
+            283
+          ],
+          "outputRowsYRangesPx": {
+            "level_complete_i": [
+              435,
+              460
+            ],
+            "state_o": [
+              493,
+              521
+            ],
+            "level_o": [
+              522,
+              549
+            ],
+            "time_tens_o": [
+              550,
+              578
+            ],
+            "time_ones_o": [
+              579,
+              604
+            ]
+          },
+          "method": "retain unmodified axis and row pixels at identical horizontal scale; label signal names outside the crop. Keep row order and all original transitions."
+        }
+      ],
+      "cautions": [
+        "G_CLK_HZ=1；每20ns采样上升沿是一逻辑秒，不是实物秒。",
+        "ce_game_1s_o在70--430ns连续高，不能画成20ns独立窄脉冲。",
+        "ce_1s_i仅用于自检，PREVIEW/PLAY由内部可重装游戏时基驱动。",
+        "170/290/410ns分别装载30/40/50；430ns为WIN。"
+      ]
+    },
+    "score": {
+      "image": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/score.png",
+        "sha256": "D50F684315D84BF7D46429EF1EF399A958D9E86825D5594D5621D23D68759F35",
+        "sizePx": [
+          2048,
+          1411
+        ]
+      },
+      "vcd": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/simulation/results/2026-10-18/score_ctrl.vcd",
+        "sha256": "FCC4C3E5EB157E3D472D295797F1F12769947D562AB3C51E005FCC4B7E66EF7E",
+        "manifestHashMatches": true,
+        "timescaleUnitNs": 0.001,
+        "sourceEndNs": 2180.0
+      },
+      "projection": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/raw_views/score_current_view.vcd",
+        "sha256": "8AA047D420AA7DD5BDF87AF2FC1E66709791AA136D090E4EBFBC1E9603360D63",
+        "windowNs": [
+          0,
+          160
+        ],
+        "result": "PASS",
+        "portsChecked": 11,
+        "perPortTransitionComparison": [
+          {
+            "name": "clk_i",
+            "width": 1,
+            "canonicalTransitions": 17,
+            "result": "PASS"
+          },
+          {
+            "name": "reset_n_i",
+            "width": 1,
+            "canonicalTransitions": 2,
+            "result": "PASS"
+          },
+          {
+            "name": "state_i",
+            "width": 3,
+            "canonicalTransitions": 2,
+            "result": "PASS"
+          },
+          {
+            "name": "move_accepted_i",
+            "width": 1,
+            "canonicalTransitions": 7,
+            "result": "PASS"
+          },
+          {
+            "name": "ce_1s_i",
+            "width": 1,
+            "canonicalTransitions": 7,
+            "result": "PASS"
+          },
+          {
+            "name": "level_complete_i",
+            "width": 1,
+            "canonicalTransitions": 3,
+            "result": "PASS"
+          },
+          {
+            "name": "restart_i",
+            "width": 1,
+            "canonicalTransitions": 3,
+            "result": "PASS"
+          },
+          {
+            "name": "steps_tens_o",
+            "width": 4,
+            "canonicalTransitions": 1,
+            "result": "PASS"
+          },
+          {
+            "name": "steps_ones_o",
+            "width": 4,
+            "canonicalTransitions": 5,
+            "result": "PASS"
+          },
+          {
+            "name": "score_tens_o",
+            "width": 4,
+            "canonicalTransitions": 1,
+            "result": "PASS"
+          },
+          {
+            "name": "score_ones_o",
+            "width": 4,
+            "canonicalTransitions": 6,
+            "result": "PASS"
+          }
+        ],
+        "historicalManifestExactValueChecks": 660,
+        "note": "Live read-only comparison of every selected-port transition and timestamp in this window. Historical exactValueChecks quoted separately from manifest; no export writer executed."
+      },
+      "existingMacroCropPx": [
+        538,
+        216,
+        2044,
+        612
+      ],
+      "timeAxisYRangePx": [
+        216,
+        284
+      ],
+      "sourceRowsYRangePx": {
+        "move_accepted_i": [
+          376,
+          403
+        ],
+        "ce_1s_i": [
+          405,
+          432
+        ],
+        "level_complete_i": [
+          434,
+          461
+        ],
+        "restart_i": [
+          463,
+          490
+        ],
+        "steps_tens_o": [
+          492,
+          519
+        ],
+        "steps_ones_o": [
+          521,
+          548
+        ],
+        "score_tens_o": [
+          550,
+          577
+        ],
+        "score_ones_o": [
+          579,
+          606
+        ]
+      },
+      "timePixelMapping": {
+        "formula": "x_px = offsetPx + scalePxPerNs * t_ns",
+        "offsetPx": 1022.34,
+        "scalePxPerNs": 6.38983,
+        "annotationTolerancePx": 1.5,
+        "pixelAnchors": [
+          {
+            "timeNs": 45,
+            "xPx": 1310
+          },
+          {
+            "timeNs": 85,
+            "xPx": 1565
+          },
+          {
+            "timeNs": 125,
+            "xPx": 1821
+          },
+          {
+            "timeNs": 145,
+            "xPx": 1949
+          }
+        ],
+        "timingPrecisionClaim": false
+      },
+      "events": [
+        {
+          "timeNs": 50,
+          "meaning": "单个合法动作：00步99分变为01步98分",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "move_accepted_i": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "ce_1s_i": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "level_complete_i": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "steps_tens_o": {
+              "width": 4,
+              "before": "0000",
+              "after": "0000",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "steps_ones_o": {
+              "width": 4,
+              "before": "0000",
+              "after": "0001",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "score_tens_o": {
+              "width": 4,
+              "before": "1001",
+              "after": "1001",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 9,
+                "after": 9
+              }
+            },
+            "score_ones_o": {
+              "width": 4,
+              "before": "1001",
+              "after": "1000",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 9,
+                "after": 8
+              }
+            }
+          },
+          "approximateRawPixelX": 1341.832,
+          "stepsBcdDecoded": {
+            "before": 0,
+            "after": 1
+          },
+          "scoreBcdDecoded": {
+            "before": 99,
+            "after": 98
+          }
+        },
+        {
+          "timeNs": 70,
+          "meaning": "单独游戏秒使能扣1分：98变97",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "move_accepted_i": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "ce_1s_i": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "steps_tens_o": {
+              "width": 4,
+              "before": "0000",
+              "after": "0000",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "steps_ones_o": {
+              "width": 4,
+              "before": "0001",
+              "after": "0001",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "score_tens_o": {
+              "width": 4,
+              "before": "1001",
+              "after": "1001",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 9,
+                "after": 9
+              }
+            },
+            "score_ones_o": {
+              "width": 4,
+              "before": "1000",
+              "after": "0111",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 8,
+                "after": 7
+              }
+            }
+          },
+          "approximateRawPixelX": 1469.628,
+          "stepsBcdDecoded": {
+            "before": 1,
+            "after": 1
+          },
+          "scoreBcdDecoded": {
+            "before": 98,
+            "after": 97
+          }
+        },
+        {
+          "timeNs": 90,
+          "meaning": "合法动作和秒使能同拍：01步97分变为02步95分",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "move_accepted_i": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "ce_1s_i": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "level_complete_i": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "steps_tens_o": {
+              "width": 4,
+              "before": "0000",
+              "after": "0000",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "steps_ones_o": {
+              "width": 4,
+              "before": "0001",
+              "after": "0010",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 2
+              }
+            },
+            "score_tens_o": {
+              "width": 4,
+              "before": "1001",
+              "after": "1001",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 9,
+                "after": 9
+              }
+            },
+            "score_ones_o": {
+              "width": 4,
+              "before": "0111",
+              "after": "0101",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 7,
+                "after": 5
+              }
+            }
+          },
+          "approximateRawPixelX": 1597.425,
+          "stepsBcdDecoded": {
+            "before": 1,
+            "after": 2
+          },
+          "scoreBcdDecoded": {
+            "before": 97,
+            "after": 95
+          }
+        },
+        {
+          "timeNs": 110,
+          "meaning": "完成与秒使能同拍；分数保持95，完成周期抑制计时扣分",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "level_complete_i": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "ce_1s_i": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "score_tens_o": {
+              "width": 4,
+              "before": "1001",
+              "after": "1001",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 9,
+                "after": 9
+              }
+            },
+            "score_ones_o": {
+              "width": 4,
+              "before": "0101",
+              "after": "0101",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 5,
+                "after": 5
+              }
+            }
+          },
+          "approximateRawPixelX": 1725.221,
+          "scoreBcdDecoded": {
+            "before": 95,
+            "after": 95
+          }
+        },
+        {
+          "timeNs": 130,
+          "meaning": "restart有效；02步95分恢复00步99分",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "restart_i": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "steps_tens_o": {
+              "width": 4,
+              "before": "0000",
+              "after": "0000",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "steps_ones_o": {
+              "width": 4,
+              "before": "0010",
+              "after": "0000",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 2,
+                "after": 0
+              }
+            },
+            "score_tens_o": {
+              "width": 4,
+              "before": "1001",
+              "after": "1001",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 9,
+                "after": 9
+              }
+            },
+            "score_ones_o": {
+              "width": 4,
+              "before": "0101",
+              "after": "1001",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 5,
+                "after": 9
+              }
+            }
+          },
+          "approximateRawPixelX": 1853.018,
+          "stepsBcdDecoded": {
+            "before": 2,
+            "after": 0
+          },
+          "scoreBcdDecoded": {
+            "before": 95,
+            "after": 99
+          }
+        }
+      ],
+      "recommendedDetailWindows": [
+        {
+          "title": "同拍双扣分与完成周期抑制扣秒",
+          "timeWindowNs": [
+            60,
+            115
+          ],
+          "sourceXRangePx": [
+            1404,
+            1759
+          ],
+          "timeAxisYRangePx": [
+            216,
+            284
+          ],
+          "outputRowsYRangesPx": {
+            "move_accepted_i": [
+              376,
+              403
+            ],
+            "ce_1s_i": [
+              405,
+              432
+            ],
+            "level_complete_i": [
+              434,
+              461
+            ],
+            "steps_tens_o": [
+              492,
+              519
+            ],
+            "steps_ones_o": [
+              521,
+              548
+            ],
+            "score_tens_o": [
+              550,
+              577
+            ],
+            "score_ones_o": [
+              579,
+              606
+            ]
+          },
+          "method": "retain unmodified axis and row pixels at identical horizontal scale; label signal names outside the crop. Keep row order and all original transitions."
+        },
+        {
+          "title": "重新开始恢复00步99分",
+          "timeWindowNs": [
+            115,
+            150
+          ],
+          "sourceXRangePx": [
+            1755,
+            1983
+          ],
+          "timeAxisYRangePx": [
+            216,
+            284
+          ],
+          "outputRowsYRangesPx": {
+            "restart_i": [
+              463,
+              490
+            ],
+            "steps_tens_o": [
+              492,
+              519
+            ],
+            "steps_ones_o": [
+              521,
+              548
+            ],
+            "score_tens_o": [
+              550,
+              577
+            ],
+            "score_ones_o": [
+              579,
+              606
+            ]
+          },
+          "method": "retain unmodified axis and row pixels at identical horizontal scale; label signal names outside the crop. Keep row order and all original transitions."
+        }
+      ],
+      "cautions": [
+        "所有显示数字按两位BCD分别解码，不把二进制0101直接当字符拼接。",
+        "秒使能由测试激励给出；这不是整机键盘到评分链路测量。",
+        "110ns处level_complete与ce_1s同拍，95分保持不变，可作为第三项补充标注。"
+      ]
+    },
+    "piece": {
+      "image": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/piece.png",
+        "sha256": "F0CB652BBB64E9CE67ABB1599A6E34491EE74754CFCFF48C7AABE21972C01BBD",
+        "sizePx": [
+          2560,
+          1529
+        ]
+      },
+      "vcd": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/simulation/results/2026-10-18/piece_core.vcd",
+        "sha256": "CF49A92B408A8D5B9C35A187EBE5B4C3812C70E14362DC881B66A71FEA84E59E",
+        "manifestHashMatches": true,
+        "timescaleUnitNs": 0.001,
+        "sourceEndNs": 18660.0
+      },
+      "projection": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/raw_views/piece_current_view.vcd",
+        "sha256": "CE3E8B0EF9A255E5E4821493B24905A18152B656C325413DAB26E29D2B3A756A",
+        "windowNs": [
+          0,
+          10500
+        ],
+        "result": "PASS",
+        "portsChecked": 12,
+        "perPortTransitionComparison": [
+          {
+            "name": "state_i",
+            "width": 3,
+            "canonicalTransitions": 4,
+            "result": "PASS"
+          },
+          {
+            "name": "level_i",
+            "width": 2,
+            "canonicalTransitions": 1,
+            "result": "PASS"
+          },
+          {
+            "name": "key_valid_i",
+            "width": 1,
+            "canonicalTransitions": 23,
+            "result": "PASS"
+          },
+          {
+            "name": "key_code_i",
+            "width": 4,
+            "canonicalTransitions": 23,
+            "result": "PASS"
+          },
+          {
+            "name": "selected_digit_o",
+            "width": 4,
+            "canonicalTransitions": 8,
+            "result": "PASS"
+          },
+          {
+            "name": "move_accepted_o",
+            "width": 1,
+            "canonicalTransitions": 5,
+            "result": "PASS"
+          },
+          {
+            "name": "lock_accepted_o",
+            "width": 1,
+            "canonicalTransitions": 3,
+            "result": "PASS"
+          },
+          {
+            "name": "wrong_confirm_o",
+            "width": 1,
+            "canonicalTransitions": 3,
+            "result": "PASS"
+          },
+          {
+            "name": "level_complete_o",
+            "width": 1,
+            "canonicalTransitions": 1,
+            "result": "PASS"
+          },
+          {
+            "name": "scan_row_i",
+            "width": 3,
+            "canonicalTransitions": 3,
+            "result": "PASS"
+          },
+          {
+            "name": "red_row_o",
+            "width": 8,
+            "canonicalTransitions": 12,
+            "result": "PASS"
+          },
+          {
+            "name": "green_row_o",
+            "width": 8,
+            "canonicalTransitions": 12,
+            "result": "PASS"
+          }
+        ],
+        "historicalManifestExactValueChecks": 1056,
+        "note": "Live read-only comparison of every selected-port transition and timestamp in this window. Historical exactValueChecks quoted separately from manifest; no export writer executed."
+      },
+      "existingMacroCropPx": [
+        536,
+        205,
+        2557,
+        628
+      ],
+      "timeAxisYRangePx": [
+        205,
+        278
+      ],
+      "sourceRowsYRangePx": {
+        "key_valid_i": [
+          337,
+          362
+        ],
+        "key_code_i": [
+          365,
+          390
+        ],
+        "selected_digit_o": [
+          394,
+          419
+        ],
+        "move_accepted_o": [
+          423,
+          448
+        ],
+        "lock_accepted_o": [
+          451,
+          477
+        ],
+        "wrong_confirm_o": [
+          480,
+          505
+        ],
+        "level_complete_o": [
+          509,
+          534
+        ],
+        "scan_row_i": [
+          537,
+          565
+        ],
+        "red_row_o": [
+          567,
+          595
+        ],
+        "green_row_o": [
+          597,
+          625
+        ]
+      },
+      "timePixelMapping": {
+        "formula": "x_px = offsetPx + scalePxPerNs * t_ns",
+        "offsetPx": 992.04,
+        "scalePxPerNs": 0.149024,
+        "annotationTolerancePx": 2.0,
+        "pixelAnchors": [
+          {
+            "timeNs": 1570,
+            "xPx": 1226
+          },
+          {
+            "timeNs": 2270,
+            "xPx": 1329
+          },
+          {
+            "timeNs": 6730,
+            "xPx": 1995
+          },
+          {
+            "timeNs": 9770,
+            "xPx": 2448
+          }
+        ],
+        "timingPrecisionClaim": false
+      },
+      "events": [
+        {
+          "timeNs": 50,
+          "meaning": "SELECT选中第1片，当前扫描行绿色出现",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "state_i": {
+              "width": 3,
+              "before": "011",
+              "after": "011",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": "PLAY",
+                "after": "PLAY"
+              }
+            },
+            "selected_digit_o": {
+              "width": 4,
+              "before": "1111",
+              "after": "0001",
+              "changedAtEvent": true,
+              "decoded": {
+                "before": "none",
+                "after": 1
+              }
+            },
+            "red_row_o": {
+              "width": 8,
+              "before": "00110001",
+              "after": "00110000",
+              "changedAtEvent": true,
+              "decodedHex": {
+                "before": "31",
+                "after": "30"
+              }
+            },
+            "green_row_o": {
+              "width": 8,
+              "before": "00000000",
+              "after": "00000001",
+              "changedAtEvent": true,
+              "decodedHex": {
+                "before": "00",
+                "after": "01"
+              }
+            },
+            "scan_row_i": {
+              "width": 3,
+              "before": "000",
+              "after": "000",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 999.491
+        },
+        {
+          "timeNs": 1570,
+          "meaning": "85--95ns期间键0的合法旋转检查提交；接受脉冲20ns",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "state_i": {
+              "width": 3,
+              "before": "011",
+              "after": "011",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": "PLAY",
+                "after": "PLAY"
+              }
+            },
+            "selected_digit_o": {
+              "width": 4,
+              "before": "0001",
+              "after": "0001",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "move_accepted_o": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "red_row_o": {
+              "width": 8,
+              "before": "00110000",
+              "after": "00110000",
+              "changedAtEvent": false,
+              "decodedHex": {
+                "before": "30",
+                "after": "30"
+              }
+            },
+            "green_row_o": {
+              "width": 8,
+              "before": "00000001",
+              "after": "00000111",
+              "changedAtEvent": true,
+              "decodedHex": {
+                "before": "01",
+                "after": "07"
+              }
+            },
+            "scan_row_i": {
+              "width": 3,
+              "before": "000",
+              "after": "000",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1226.008
+        },
+        {
+          "timeNs": 1590,
+          "meaning": "合法旋转接受脉冲结束",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "move_accepted_o": {
+              "width": 1,
+              "before": "1",
+              "after": "0",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1228.988
+        },
+        {
+          "timeNs": 2270,
+          "meaning": "1745--1755ns期间键9的错误确认输出；脉冲20ns",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "state_i": {
+              "width": 3,
+              "before": "011",
+              "after": "011",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": "PLAY",
+                "after": "PLAY"
+              }
+            },
+            "selected_digit_o": {
+              "width": 4,
+              "before": "0001",
+              "after": "0001",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "wrong_confirm_o": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "lock_accepted_o": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "level_complete_o": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1330.324
+        },
+        {
+          "timeNs": 2290,
+          "meaning": "错误确认脉冲结束",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "wrong_confirm_o": {
+              "width": 1,
+              "before": "1",
+              "after": "0",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1333.305
+        },
+        {
+          "timeNs": 6730,
+          "meaning": "5245--5255ns期间键6的合法右移检查提交",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "state_i": {
+              "width": 3,
+              "before": "011",
+              "after": "011",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": "PLAY",
+                "after": "PLAY"
+              }
+            },
+            "selected_digit_o": {
+              "width": 4,
+              "before": "0001",
+              "after": "0001",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "move_accepted_o": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "red_row_o": {
+              "width": 8,
+              "before": "00110000",
+              "after": "00110000",
+              "changedAtEvent": false,
+              "decodedHex": {
+                "before": "30",
+                "after": "30"
+              }
+            },
+            "green_row_o": {
+              "width": 8,
+              "before": "00000111",
+              "after": "00001110",
+              "changedAtEvent": true,
+              "decodedHex": {
+                "before": "07",
+                "after": "0E"
+              }
+            },
+            "scan_row_i": {
+              "width": 3,
+              "before": "000",
+              "after": "000",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1994.972
+        },
+        {
+          "timeNs": 9190,
+          "meaning": "独立重载场景中SELECT选中目标位的第1片；扫描行固定2",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "state_i": {
+              "width": 3,
+              "before": "011",
+              "after": "011",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": "PLAY",
+                "after": "PLAY"
+              }
+            },
+            "selected_digit_o": {
+              "width": 4,
+              "before": "1111",
+              "after": "0001",
+              "changedAtEvent": true,
+              "decoded": {
+                "before": "none",
+                "after": 1
+              }
+            },
+            "red_row_o": {
+              "width": 8,
+              "before": "00000100",
+              "after": "00000000",
+              "changedAtEvent": true,
+              "decodedHex": {
+                "before": "04",
+                "after": "00"
+              }
+            },
+            "green_row_o": {
+              "width": 8,
+              "before": "00000000",
+              "after": "00000100",
+              "changedAtEvent": true,
+              "decodedHex": {
+                "before": "00",
+                "after": "04"
+              }
+            },
+            "scan_row_i": {
+              "width": 3,
+              "before": "010",
+              "after": "010",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 2,
+                "after": 2
+              }
+            }
+          },
+          "approximateRawPixelX": 2361.571
+        },
+        {
+          "timeNs": 9770,
+          "meaning": "目标位确认锁定：同一row2的R/G=00/04变04/04，绿色变黄色；仅一片锁定，非整关完成",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "state_i": {
+              "width": 3,
+              "before": "011",
+              "after": "011",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": "PLAY",
+                "after": "PLAY"
+              }
+            },
+            "selected_digit_o": {
+              "width": 4,
+              "before": "0001",
+              "after": "1111",
+              "changedAtEvent": true,
+              "decoded": {
+                "before": 1,
+                "after": "none"
+              }
+            },
+            "lock_accepted_o": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "wrong_confirm_o": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "level_complete_o": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "red_row_o": {
+              "width": 8,
+              "before": "00000000",
+              "after": "00000100",
+              "changedAtEvent": true,
+              "decodedHex": {
+                "before": "00",
+                "after": "04"
+              }
+            },
+            "green_row_o": {
+              "width": 8,
+              "before": "00000100",
+              "after": "00000100",
+              "changedAtEvent": false,
+              "decodedHex": {
+                "before": "04",
+                "after": "04"
+              }
+            },
+            "scan_row_i": {
+              "width": 3,
+              "before": "010",
+              "after": "010",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 2,
+                "after": 2
+              }
+            }
+          },
+          "approximateRawPixelX": 2448.004
+        },
+        {
+          "timeNs": 9790,
+          "meaning": "锁定接受脉冲结束；黄色像素保留",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "lock_accepted_o": {
+              "width": 1,
+              "before": "1",
+              "after": "0",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            },
+            "red_row_o": {
+              "width": 8,
+              "before": "00000100",
+              "after": "00000100",
+              "changedAtEvent": false,
+              "decodedHex": {
+                "before": "04",
+                "after": "04"
+              }
+            },
+            "green_row_o": {
+              "width": 8,
+              "before": "00000100",
+              "after": "00000100",
+              "changedAtEvent": false,
+              "decodedHex": {
+                "before": "04",
+                "after": "04"
+              }
+            },
+            "scan_row_i": {
+              "width": 3,
+              "before": "010",
+              "after": "010",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 2,
+                "after": 2
+              }
+            }
+          },
+          "approximateRawPixelX": 2450.985
+        }
+      ],
+      "recommendedDetailWindows": [
+        {
+          "title": "旋转提交与错误确认",
+          "timeWindowNs": [
+            0,
+            3000
+          ],
+          "sourceXRangePx": [
+            992,
+            1442
+          ],
+          "timeAxisYRangePx": [
+            205,
+            278
+          ],
+          "outputRowsYRangesPx": {
+            "selected_digit_o": [
+              394,
+              419
+            ],
+            "move_accepted_o": [
+              423,
+              448
+            ],
+            "wrong_confirm_o": [
+              480,
+              505
+            ]
+          },
+          "method": "retain unmodified axis and row pixels at identical horizontal scale; label signal names outside the crop. Keep row order and all original transitions."
+        },
+        {
+          "title": "目标行绿色转黄色的锁定",
+          "timeWindowNs": [
+            9000,
+            10500
+          ],
+          "sourceXRangePx": [
+            2331,
+            2556
+          ],
+          "timeAxisYRangePx": [
+            205,
+            278
+          ],
+          "outputRowsYRangesPx": {
+            "lock_accepted_o": [
+              451,
+              477
+            ],
+            "scan_row_i": [
+              537,
+              565
+            ],
+            "red_row_o": [
+              567,
+              595
+            ],
+            "green_row_o": [
+              597,
+              625
+            ]
+          },
+          "method": "retain unmodified axis and row pixels at identical horizontal scale; label signal names outside the crop. Keep row order and all original transitions."
+        }
+      ],
+      "cautions": [
+        "截图未选择clk_i；50MHz上下文来自原始VCD/回归配置，不能在截图上补画原本不存在的时钟波形。",
+        "1570ns是旋转提交；2270ns是错误确认；9770ns是另一个独立重载场景的正确锁定。",
+        "状态在9100ns退出PLAY、9140ns重新进入PLAY；不能将A/B/C说成同一局连贯操作。",
+        "9770ns扫描行固定为2，R/G:00/04到04/04确证绿色到黄色，level_complete始终0。",
+        "原图20ns标量脉冲只有约3原始像素宽；局部放大只能改善读图，不能增加新时间精度。"
+      ],
+      "verifiedPulseIntervalsNs": {
+        "move_accepted_o": [
+          [
+            1570,
+            1590
+          ],
+          [
+            6730,
+            6750
+          ]
+        ],
+        "wrong_confirm_o": [
+          [
+            2270,
+            2290
+          ]
+        ],
+        "lock_accepted_o": [
+          [
+            9770,
+            9790
+          ]
+        ]
+      }
+    },
+    "multisolution": {
+      "image": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/multisolution.png",
+        "sha256": "04536E43017134822F7B49BEDC9BDECD09F1AAB9292C0448FAA14B2D49BADA04",
+        "sizePx": [
+          2048,
+          1411
+        ]
+      },
+      "vcd": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/simulation/results/2026-10-18/multisolution_level1.vcd",
+        "sha256": "FFE1E15E9E8E2AF98F6E99F0BF87B28643E64A155FE7F09E3788F71D473F3F49",
+        "manifestHashMatches": true,
+        "timescaleUnitNs": 0.001,
+        "sourceEndNs": 2400800.0
+      },
+      "projection": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/raw_views/multisolution_current_view.vcd",
+        "sha256": "67E45E1ECC0A1760BD3F6EAC6451E6BE6A669E4DCD094D871B1B120DB9883042",
+        "windowNs": [
+          0,
+          4285
+        ],
+        "result": "PASS",
+        "portsChecked": 12,
+        "perPortTransitionComparison": [
+          {
+            "name": "clk_i",
+            "width": 1,
+            "canonicalTransitions": 427,
+            "result": "PASS"
+          },
+          {
+            "name": "reset_n_i",
+            "width": 1,
+            "canonicalTransitions": 2,
+            "result": "PASS"
+          },
+          {
+            "name": "state_i",
+            "width": 3,
+            "canonicalTransitions": 2,
+            "result": "PASS"
+          },
+          {
+            "name": "key_valid_i",
+            "width": 1,
+            "canonicalTransitions": 21,
+            "result": "PASS"
+          },
+          {
+            "name": "key_code_i",
+            "width": 4,
+            "canonicalTransitions": 21,
+            "result": "PASS"
+          },
+          {
+            "name": "selected_digit_o",
+            "width": 4,
+            "canonicalTransitions": 6,
+            "result": "PASS"
+          },
+          {
+            "name": "lock_accepted_o",
+            "width": 1,
+            "canonicalTransitions": 7,
+            "result": "PASS"
+          },
+          {
+            "name": "wrong_confirm_o",
+            "width": 1,
+            "canonicalTransitions": 1,
+            "result": "PASS"
+          },
+          {
+            "name": "level_complete_o",
+            "width": 1,
+            "canonicalTransitions": 2,
+            "result": "PASS"
+          },
+          {
+            "name": "scan_row_i",
+            "width": 3,
+            "canonicalTransitions": 64,
+            "result": "PASS"
+          },
+          {
+            "name": "red_row_o",
+            "width": 8,
+            "canonicalTransitions": 23,
+            "result": "PASS"
+          },
+          {
+            "name": "green_row_o",
+            "width": 8,
+            "canonicalTransitions": 20,
+            "result": "PASS"
+          }
+        ],
+        "historicalManifestExactValueChecks": 12288,
+        "note": "Live read-only comparison of every selected-port transition and timestamp in this window. Historical exactValueChecks quoted separately from manifest; no export writer executed."
+      },
+      "existingMacroCropPx": [
+        538,
+        216,
+        2044,
+        642
+      ],
+      "timeAxisYRangePx": [
+        216,
+        283
+      ],
+      "sourceRowsYRangePx": {
+        "key_valid_i": [
+          376,
+          403
+        ],
+        "key_code_i": [
+          405,
+          432
+        ],
+        "selected_digit_o": [
+          435,
+          461
+        ],
+        "lock_accepted_o": [
+          464,
+          490
+        ],
+        "wrong_confirm_o": [
+          493,
+          518
+        ],
+        "level_complete_o": [
+          521,
+          546
+        ],
+        "scan_row_i": [
+          550,
+          576
+        ],
+        "red_row_o": [
+          579,
+          605
+        ],
+        "green_row_o": [
+          608,
+          636
+        ]
+      },
+      "timePixelMapping": {
+        "formula": "x_px = offsetPx + scalePxPerNs * t_ns",
+        "offsetPx": 1025.718,
+        "scalePxPerNs": 0.237903225806,
+        "annotationTolerancePx": 1.5,
+        "pixelAnchors": [
+          {
+            "timeNs": 1010,
+            "xPx": 1266
+          },
+          {
+            "timeNs": 2250,
+            "xPx": 1562
+          },
+          {
+            "timeNs": 3490,
+            "xPx": 1856
+          }
+        ],
+        "timingPrecisionClaim": false
+      },
+      "events": [
+        {
+          "timeNs": 490,
+          "meaning": "第1片CONFIRM键在上升沿被采样",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "key_valid_i": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "key_code_i": {
+              "width": 4,
+              "before": "1001",
+              "after": "1001",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 9,
+                "after": 9
+              }
+            },
+            "selected_digit_o": {
+              "width": 4,
+              "before": "0001",
+              "after": "0001",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": 1,
+                "after": 1
+              }
+            }
+          },
+          "approximateRawPixelX": 1142.291
+        },
+        {
+          "timeNs": 1010,
+          "meaning": "第1片成功锁定；距490ns采样520ns，锁定脉冲20ns",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "selected_digit_o": {
+              "width": 4,
+              "before": "0001",
+              "after": "1111",
+              "changedAtEvent": true,
+              "decoded": {
+                "before": 1,
+                "after": "none"
+              }
+            },
+            "lock_accepted_o": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "wrong_confirm_o": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "level_complete_o": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1266.0
+        },
+        {
+          "timeNs": 1030,
+          "meaning": "首次锁定接受脉冲结束",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "lock_accepted_o": {
+              "width": 1,
+              "before": "1",
+              "after": "0",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1270.758
+        },
+        {
+          "timeNs": 2250,
+          "meaning": "第2片成功锁定；距1730ns采样520ns，锁定脉冲20ns",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "selected_digit_o": {
+              "width": 4,
+              "before": "0010",
+              "after": "1111",
+              "changedAtEvent": true,
+              "decoded": {
+                "before": 2,
+                "after": "none"
+              }
+            },
+            "lock_accepted_o": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "wrong_confirm_o": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "level_complete_o": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1561.0
+        },
+        {
+          "timeNs": 3490,
+          "meaning": "第3片成功锁定与level_complete同沿有效；selected_digit仍为3",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "selected_digit_o": {
+              "width": 4,
+              "before": "0011",
+              "after": "0011",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": 3,
+                "after": 3
+              }
+            },
+            "lock_accepted_o": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "wrong_confirm_o": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "level_complete_o": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            }
+          },
+          "approximateRawPixelX": 1856.0
+        },
+        {
+          "timeNs": 3510,
+          "meaning": "锁定接受脉冲回0，但level_complete保持1",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "lock_accepted_o": {
+              "width": 1,
+              "before": "1",
+              "after": "0",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            },
+            "level_complete_o": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "selected_digit_o": {
+              "width": 4,
+              "before": "0011",
+              "after": "0011",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": 3,
+                "after": 3
+              }
+            }
+          },
+          "approximateRawPixelX": 1860.758
+        },
+        {
+          "timeNs": 3905,
+          "meaning": "扫描row2，R/G均1C，显示该目标行黄色",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "scan_row_i": {
+              "width": 3,
+              "before": "001",
+              "after": "010",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 2
+              }
+            },
+            "red_row_o": {
+              "width": 8,
+              "before": "00000000",
+              "after": "00011100",
+              "changedAtEvent": true,
+              "decodedHex": {
+                "before": "00",
+                "after": "1C"
+              }
+            },
+            "green_row_o": {
+              "width": 8,
+              "before": "00000000",
+              "after": "00011100",
+              "changedAtEvent": true,
+              "decodedHex": {
+                "before": "00",
+                "after": "1C"
+              }
+            },
+            "level_complete_o": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            }
+          },
+          "approximateRawPixelX": 1954.73
+        }
+      ],
+      "recommendedDetailWindows": [
+        {
+          "title": "首次合法锁定",
+          "timeWindowNs": [
+            0,
+            1500
+          ],
+          "sourceXRangePx": [
+            1025,
+            1385
+          ],
+          "timeAxisYRangePx": [
+            216,
+            283
+          ],
+          "outputRowsYRangesPx": {
+            "selected_digit_o": [
+              435,
+              461
+            ],
+            "lock_accepted_o": [
+              464,
+              490
+            ],
+            "wrong_confirm_o": [
+              493,
+              518
+            ],
+            "level_complete_o": [
+              521,
+              546
+            ]
+          },
+          "method": "retain unmodified axis and row pixels at identical horizontal scale; label signal names outside the crop. Keep row order and all original transitions."
+        },
+        {
+          "title": "第三次锁定与本关完成",
+          "timeWindowNs": [
+            2600,
+            4285
+          ],
+          "sourceXRangePx": [
+            1642,
+            2044
+          ],
+          "timeAxisYRangePx": [
+            216,
+            283
+          ],
+          "outputRowsYRangesPx": {
+            "selected_digit_o": [
+              435,
+              461
+            ],
+            "lock_accepted_o": [
+              464,
+              490
+            ],
+            "wrong_confirm_o": [
+              493,
+              518
+            ],
+            "level_complete_o": [
+              521,
+              546
+            ]
+          },
+          "method": "retain unmodified axis and row pixels at identical horizontal scale; label signal names outside the crop. Keep row order and all original transitions."
+        }
+      ],
+      "cautions": [
+        "截图只是第一关首个合法用例的0--4285ns片段；449例结果须引用完整多解验证JSON，不能由这一张截图推出。",
+        "锁定脉冲分别1010--1030、2250--2270、3490--3510ns；均20ns。",
+        "level_complete在3490ns置1后保持高，不能称其为20ns完成脉冲。",
+        "第三次锁定后selected_digit_o仍0011，图上不能标成已取消选择/1111。",
+        "原图锁定脉冲宽约4--5原始像素；可做局部放大，脉宽事实仍以VCD为准。"
+      ],
+      "verifiedPulseIntervalsNs": {
+        "lock_accepted_o": [
+          [
+            1010,
+            1030
+          ],
+          [
+            2250,
+            2270
+          ],
+          [
+            3490,
+            3510
+          ]
+        ],
+        "level_complete_oHighWindow": [
+          3490,
+          4285
+        ],
+        "level_complete_oNote": "stays high through the retained crop boundary; not a20ns pulse"
+      }
+    },
+    "preview": {
+      "image": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/preview.png",
+        "sha256": "0A5C5F7A4355D877DFF04B387132677B653F71959E98BC3DE6EE044B4B2125E2",
+        "sizePx": [
+          2048,
+          1411
+        ]
+      },
+      "vcd": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/simulation/results/2026-10-18/preview_display_timer.vcd",
+        "sha256": "5FCD7FE933DB0C9CE04EE52B27EEB25BF5125A5B66C2D2DD2354B944461DF3C1",
+        "manifestHashMatches": true,
+        "timescaleUnitNs": 0.001,
+        "sourceEndNs": 1813560.0
+      },
+      "projection": {
+        "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/figures/quartus_2026-10-18/raw_views/preview_current_view.vcd",
+        "sha256": "64D09135230FD7422CEB2C967BFE5E2F066CCB4A4C4EE40CF047F79A4E0E4B2D",
+        "windowNs": [
+          0,
+          20000
+        ],
+        "result": "PASS",
+        "portsChecked": 12,
+        "perPortTransitionComparison": [
+          {
+            "name": "clk_i",
+            "width": 1,
+            "canonicalTransitions": 2001,
+            "result": "PASS"
+          },
+          {
+            "name": "reset_n_i",
+            "width": 1,
+            "canonicalTransitions": 4,
+            "result": "PASS"
+          },
+          {
+            "name": "key_valid_i",
+            "width": 1,
+            "canonicalTransitions": 5,
+            "result": "PASS"
+          },
+          {
+            "name": "key_code_i",
+            "width": 4,
+            "canonicalTransitions": 5,
+            "result": "PASS"
+          },
+          {
+            "name": "ce_1s_i",
+            "width": 1,
+            "canonicalTransitions": 24,
+            "result": "PASS"
+          },
+          {
+            "name": "state_o",
+            "width": 3,
+            "canonicalTransitions": 7,
+            "result": "PASS"
+          },
+          {
+            "name": "level_o",
+            "width": 2,
+            "canonicalTransitions": 1,
+            "result": "PASS"
+          },
+          {
+            "name": "time_tens_o",
+            "width": 4,
+            "canonicalTransitions": 4,
+            "result": "PASS"
+          },
+          {
+            "name": "time_ones_o",
+            "width": 4,
+            "canonicalTransitions": 11,
+            "result": "PASS"
+          },
+          {
+            "name": "ce_game_1s_o",
+            "width": 1,
+            "canonicalTransitions": 16,
+            "result": "PASS"
+          },
+          {
+            "name": "score_tens_o",
+            "width": 4,
+            "canonicalTransitions": 1,
+            "result": "PASS"
+          },
+          {
+            "name": "score_ones_o",
+            "width": 4,
+            "canonicalTransitions": 4,
+            "result": "PASS"
+          }
+        ],
+        "historicalManifestExactValueChecks": 48600,
+        "note": "Live read-only comparison of every selected-port transition and timestamp in this window. Historical exactValueChecks quoted separately from manifest; no export writer executed."
+      },
+      "existingMacroCropPx": [
+        538,
+        216,
+        2044,
+        642
+      ],
+      "timeAxisYRangePx": [
+        216,
+        283
+      ],
+      "sourceRowsYRangePx": {
+        "key_valid_i": [
+          347,
+          374
+        ],
+        "key_code_i": [
+          376,
+          403
+        ],
+        "ce_1s_i": [
+          405,
+          432
+        ],
+        "state_o": [
+          435,
+          462
+        ],
+        "level_o": [
+          464,
+          491
+        ],
+        "time_tens_o": [
+          493,
+          520
+        ],
+        "time_ones_o": [
+          522,
+          549
+        ],
+        "ce_game_1s_o": [
+          551,
+          578
+        ],
+        "score_tens_o": [
+          580,
+          607
+        ],
+        "score_ones_o": [
+          609,
+          636
+        ]
+      },
+      "timePixelMapping": {
+        "formula": "x_px = offsetPx + scalePxPerNs * t_ns",
+        "offsetPx": 1037.956,
+        "scalePxPerNs": 0.0504,
+        "annotationTolerancePx": 3.0,
+        "pixelAnchors": [
+          {
+            "timeNs": 1985,
+            "xPx": 1138,
+            "note": "ce_1s_i pulse centre; input START pulse shares this horizontal position"
+          },
+          {
+            "timeNs": 11985,
+            "xPx": 1642,
+            "note": "ce_1s_i pulse centre just before PLAY entry"
+          }
+        ],
+        "timingPrecisionClaim": false
+      },
+      "events": [
+        {
+          "timeNs": 1990,
+          "meaning": "START后进入PREVIEW，BCD00变05；完整预览区间左端",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "key_valid_i": {
+              "width": 1,
+              "before": "1",
+              "after": "1",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "key_code_i": {
+              "width": 4,
+              "before": "0111",
+              "after": "0111",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 7,
+                "after": 7
+              }
+            },
+            "state_o": {
+              "width": 3,
+              "before": "001",
+              "after": "010",
+              "changedAtEvent": true,
+              "decoded": {
+                "before": "STANDBY",
+                "after": "PREVIEW"
+              }
+            },
+            "time_tens_o": {
+              "width": 4,
+              "before": "0000",
+              "after": "0000",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            },
+            "time_ones_o": {
+              "width": 4,
+              "before": "0000",
+              "after": "0101",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 5
+              }
+            },
+            "ce_game_1s_o": {
+              "width": 1,
+              "before": "0",
+              "after": "0",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1138.252,
+          "timeBcdDecoded": {
+            "before": 0,
+            "after": 5
+          }
+        },
+        {
+          "timeNs": 3990,
+          "meaning": "第一逻辑秒完成，05变04",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "state_o": {
+              "width": 3,
+              "before": "010",
+              "after": "010",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": "PREVIEW",
+                "after": "PREVIEW"
+              }
+            },
+            "time_ones_o": {
+              "width": 4,
+              "before": "0101",
+              "after": "0100",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 5,
+                "after": 4
+              }
+            },
+            "ce_game_1s_o": {
+              "width": 1,
+              "before": "1",
+              "after": "0",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1239.052
+        },
+        {
+          "timeNs": 5990,
+          "meaning": "第二逻辑秒完成，04变03",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "state_o": {
+              "width": 3,
+              "before": "010",
+              "after": "010",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": "PREVIEW",
+                "after": "PREVIEW"
+              }
+            },
+            "time_ones_o": {
+              "width": 4,
+              "before": "0100",
+              "after": "0011",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 4,
+                "after": 3
+              }
+            },
+            "ce_game_1s_o": {
+              "width": 1,
+              "before": "1",
+              "after": "0",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1339.852
+        },
+        {
+          "timeNs": 7990,
+          "meaning": "第三逻辑秒完成，03变02",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "state_o": {
+              "width": 3,
+              "before": "010",
+              "after": "010",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": "PREVIEW",
+                "after": "PREVIEW"
+              }
+            },
+            "time_ones_o": {
+              "width": 4,
+              "before": "0011",
+              "after": "0010",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 3,
+                "after": 2
+              }
+            },
+            "ce_game_1s_o": {
+              "width": 1,
+              "before": "1",
+              "after": "0",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1440.652
+        },
+        {
+          "timeNs": 9990,
+          "meaning": "第四逻辑秒完成，02变01",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "state_o": {
+              "width": 3,
+              "before": "010",
+              "after": "010",
+              "changedAtEvent": false,
+              "decoded": {
+                "before": "PREVIEW",
+                "after": "PREVIEW"
+              }
+            },
+            "time_ones_o": {
+              "width": 4,
+              "before": "0010",
+              "after": "0001",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 2,
+                "after": 1
+              }
+            },
+            "ce_game_1s_o": {
+              "width": 1,
+              "before": "1",
+              "after": "0",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1541.452
+        },
+        {
+          "timeNs": 11990,
+          "meaning": "完整500拍后进入PLAY，BCD01装载30；完整预览区间右端",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "clk_i": {
+              "width": 1,
+              "before": "0",
+              "after": "1",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 1
+              }
+            },
+            "state_o": {
+              "width": 3,
+              "before": "010",
+              "after": "011",
+              "changedAtEvent": true,
+              "decoded": {
+                "before": "PREVIEW",
+                "after": "PLAY"
+              }
+            },
+            "level_o": {
+              "width": 2,
+              "before": "01",
+              "after": "01",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 1
+              }
+            },
+            "time_tens_o": {
+              "width": 4,
+              "before": "0000",
+              "after": "0011",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 0,
+                "after": 3
+              }
+            },
+            "time_ones_o": {
+              "width": 4,
+              "before": "0001",
+              "after": "0000",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            },
+            "ce_game_1s_o": {
+              "width": 1,
+              "before": "1",
+              "after": "0",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 1,
+                "after": 0
+              }
+            }
+          },
+          "approximateRawPixelX": 1642.252,
+          "timeBcdDecoded": {
+            "before": 1,
+            "after": 30
+          }
+        },
+        {
+          "timeNs": 12010,
+          "meaning": "额外注入的move_accepted_i使99变98；该因果输入不在截图所选端口中，不宜用于说明计时",
+          "signalValuesAtTMinusEpsilonAndAtT": {
+            "score_tens_o": {
+              "width": 4,
+              "before": "1001",
+              "after": "1001",
+              "changedAtEvent": false,
+              "decodedUnsigned": {
+                "before": 9,
+                "after": 9
+              }
+            },
+            "score_ones_o": {
+              "width": 4,
+              "before": "1001",
+              "after": "1000",
+              "changedAtEvent": true,
+              "decodedUnsigned": {
+                "before": 9,
+                "after": 8
+              }
+            }
+          },
+          "approximateRawPixelX": 1643.26,
+          "scoreBcdDecoded": {
+            "before": 99,
+            "after": 98
+          }
+        }
+      ],
+      "recommendedDetailWindows": [
+        {
+          "title": "预览入口与第一逻辑秒",
+          "timeWindowNs": [
+            0,
+            6000
+          ],
+          "sourceXRangePx": [
+            1037,
+            1344
+          ],
+          "timeAxisYRangePx": [
+            216,
+            283
+          ],
+          "outputRowsYRangesPx": {
+            "state_o": [
+              435,
+              462
+            ],
+            "time_tens_o": [
+              493,
+              520
+            ],
+            "time_ones_o": [
+              522,
+              549
+            ],
+            "ce_game_1s_o": [
+              551,
+              578
+            ]
+          },
+          "method": "retain unmodified axis and row pixels at identical horizontal scale; label signal names outside the crop. Keep row order and all original transitions."
+        },
+        {
+          "title": "完整五逻辑秒后装载30",
+          "timeWindowNs": [
+            8000,
+            13500
+          ],
+          "sourceXRangePx": [
+            1438,
+            1722
+          ],
+          "timeAxisYRangePx": [
+            216,
+            283
+          ],
+          "outputRowsYRangesPx": {
+            "state_o": [
+              435,
+              462
+            ],
+            "time_tens_o": [
+              493,
+              520
+            ],
+            "time_ones_o": [
+              522,
+              549
+            ],
+            "ce_game_1s_o": [
+              551,
+              578
+            ]
+          },
+          "method": "retain unmodified axis and row pixels at identical horizontal scale; label signal names outside the crop. Keep row order and all original transitions.",
+          "note": "Right edge ends before the 14005ns asynchronous reset; the reset and 13990ns transition cannot be separated clearly from neighboring events at this screenshot scale."
+        }
+      ],
+      "cautions": [
+        "G_CLK_HZ=100；输入50MHz；1990到11990ns为10000ns=500拍=5逻辑秒，不能说实测5秒。",
+        "新间隔括号应对齐原图约x=1138到1642；旧宏B用1638为外部字母锚点，框1631--1646包含实际边沿，不能直接把字母锚点当精确时间坐标。",
+        "12010ns分数99到98来自额外move_accepted_i注入，截图未显示该输入；建议放大窗只保留状态、BCD时间与ce_game_1s_o，避免用分数跳变解释扣秒。",
+        "原图每20ns约1原始像素，无法从局部像素区分相邻20ns事件；精确事件时间必须来自VCD。",
+        "该专项为game_ctrl+score_ctrl局部计时和显示验证，非整机键盘到三关WIN集成仿真。"
+      ],
+      "verifiedInterval": {
+        "startNs": 1990,
+        "endNs": 11990,
+        "durationNs": 10000,
+        "inputClockPeriodNs": 20,
+        "inputClockCycles": 500,
+        "genericClocksPerLogicalSecond": 100,
+        "logicalSeconds": 5,
+        "wallTimeSecondsClaim": false
+      }
+    }
+  },
+  "corroboratingSummaries": [
+    {
+      "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/simulation/results/2026-10-18/multisolution_verification.json",
+      "sha256": "00385151C9AB98E35A638389197E3BFBA60D76E9CA72057757B612E387BBCEE5",
+      "result": "PASS",
+      "cases": 449,
+      "checkedOutputValues": 75112
+    },
+    {
+      "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/simulation/results/2026-10-18/preview_display_verification.json",
+      "sha256": "2DD1D8949C79A5473A2E6478EEE6111FF39D5D14807F90915E5FDE382A6A4787",
+      "result": "PASS",
+      "cases": 136,
+      "checkedOutputValues": 726570
+    },
+    {
+      "path": "/Users/liusuan/Desktop/bupt-digital-logic-puzzle-game/simulation/results/2026-10-18/board_ui_verification.json",
+      "sha256": "1C27FF6C70F820E185FA7DD319CF797EF94E27D1B8E3346DD50BC4F1AD3C71F1",
+      "result": "PASS",
+      "cases": 9,
+      "checkedOutputValues": 332
+    }
+  ]
+}

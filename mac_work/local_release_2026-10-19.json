@@ -1,0 +1,430 @@
+{
+  "repository": "https://github.com/liusuan110/bupt-digital-logic-puzzle-game.git",
+  "sourceCommit": "3e7065622e4f9733c47dcddd9a79c9e6d54a0b67",
+  "date": "2026-10-21",
+  "timezone": "Asia/Shanghai",
+  "reportPages": 36,
+  "presentationSlides": 14,
+  "mainSlides": 12,
+  "backupSlides": 2,
+  "baselineHashReferencesChecked": 236,
+  "baselineUniqueFilesChecked": 143,
+  "baselineOriginalFilesUnchanged": false,
+  "hardwareRecompiled": false,
+  "newHardwareTestPerformed": false,
+  "externalSubmissionPerformed": false,
+  "review": "All 36 final pages rendered at 110 dpi and visually inspected. Five original waveform overviews plus ten enlarged source-image detail panels were checked against retained VCD evidence. No missing glyph, overfull/underfull box or unresolved reference. All 20 font subsets embedded with Unicode mappings. All existing diagram assets unchanged. For remote delivery, README links were added; all other 263 original tracked files are unchanged. Presentation unchanged.",
+  "files": {
+    "mac_work/data/legal_replays/README.md": {
+      "bytes": 3155,
+      "sha256": "2d7664b10852c077ee7487c3a494cf4a9a121f9e0e2dd76037bcbaf458d048cb"
+    },
+    "mac_work/data/legal_replays/compact_keys.csv": {
+      "bytes": 11967,
+      "sha256": "b5466c2997fecd50130ceac71517997fbccf5775042d0e2c1282681a993bc2c9"
+    },
+    "mac_work/data/legal_replays/level1.json": {
+      "bytes": 184433,
+      "sha256": "af8600619be26f550e14d31733819eb29172210513c3a277e957608a28423616"
+    },
+    "mac_work/data/legal_replays/level2.json": {
+      "bytes": 291852,
+      "sha256": "b2f7590f0a298320e24f673c9f088b3e680c6be7eae4f22e61f88fdc4061e1c7"
+    },
+    "mac_work/data/legal_replays/level3_cross.json": {
+      "bytes": 305623,
+      "sha256": "8022c10d333206ad7f4a1fd59b9f024c9442d78685f6afde086e7bfbfd88d8c3"
+    },
+    "mac_work/data/legal_replays/level3_rectangle.json": {
+      "bytes": 306693,
+      "sha256": "17c601282aef271e74837f80837d6b0dce490011fba5612ace9455b54107261d"
+    },
+    "mac_work/data/legal_replays/output_sha256.json": {
+      "bytes": 766,
+      "sha256": "6486e046bda41e2c5220ef1ae44577bf99cb6d5f9b3db7ccecc9f7eff71c9251"
+    },
+    "mac_work/data/legal_replays/repository_generator_verification.log": {
+      "bytes": 1265,
+      "sha256": "ee1b1f9ede73353fad5baeef1a74360245069dfa3300b686228373ba0572ef7d"
+    },
+    "mac_work/data/legal_replays/summary.json": {
+      "bytes": 2782,
+      "sha256": "d49ee5051a3df15e1c4d36e372a629309e8221b1e0b198b5fa75b47303ca2037"
+    },
+    "mac_work/data/wave_annotation_evidence.json": {
+      "bytes": 86583,
+      "sha256": "f6ce56ae35c5670f2ce44e4f2cd325a5343e691ec7af37676680345bb10f5b4d"
+    },
+    "mac_work/data/wave_panel_layout.json": {
+      "bytes": 8903,
+      "sha256": "1a8923d09b522af1ce258b2594fad3bbf50dcde8b036a57dce6ac17ed314ad51"
+    },
+    "mac_work/figures/bupt-logo.jpg": {
+      "bytes": 429704,
+      "sha256": "c9a04fc50d83b2e21c6f494a2de29b7512e06fb64c4b3d2a78d79600b519db34"
+    },
+    "mac_work/figures/piece_operation_flowchart.png": {
+      "bytes": 258569,
+      "sha256": "11d112d17ed5cba747d2e69cc8db3c9ca7648c1bd3ae4f4b37bbf2cdde223e93"
+    },
+    "mac_work/figures/piece_operation_flowchart.svg": {
+      "bytes": 9129,
+      "sha256": "f903b4bc5f362c5df634dece5d6f3b0097f1c7bdcedfbca4905decfbbef6376c"
+    },
+    "mac_work/figures/puzzle_game_program_flowchart.png": {
+      "bytes": 195072,
+      "sha256": "520bb6c951752dd1fdea60c9f8c448121caa3e797e49790c4a43259b1880c547"
+    },
+    "mac_work/figures/puzzle_game_program_flowchart.svg": {
+      "bytes": 7942,
+      "sha256": "9478de17a37c2c83537aa81fdf953e23c1ac071ba43c16c7035a2dddbfff4280"
+    },
+    "mac_work/figures/state_machine_current.png": {
+      "bytes": 179328,
+      "sha256": "b9c4c0f83e9b7c237d47ff18234684b7b778aa46dcc8850d5dd5a045bca1b58e"
+    },
+    "mac_work/figures/state_machine_current.svg": {
+      "bytes": 6756,
+      "sha256": "80be8444595b808e78c172f792c4e69b09573ef6674f69c4d6337ee6733ab0b2"
+    },
+    "mac_work/figures/system_architecture_current.png": {
+      "bytes": 420917,
+      "sha256": "fe64d57a5d2222522fb249ffbd669c9b24014af94374be36f76d57376f8b01ee"
+    },
+    "mac_work/figures/system_architecture_current.svg": {
+      "bytes": 12585,
+      "sha256": "77d8e869d57969e3bfa4d1ef532347c542698052e4e5d2a1909179a13f40c769"
+    },
+    "mac_work/history/report_v2_2026-10-19/final_lab_report.tex": {
+      "bytes": 43890,
+      "sha256": "79e9c3b01690d03f22d33d886dc176eafb545da32314121b26db515c735975ee"
+    },
+    "mac_work/history/report_v2_2026-10-19/generate_process_figures.py": {
+      "bytes": 13062,
+      "sha256": "e7b2bf22363dbcb2ca1098895205b6a535b371edfaa3cd16c6c4c3a7d71eb43d"
+    },
+    "mac_work/history/report_v2_2026-10-19/local_release_2026-10-19.json": {
+      "bytes": 6544,
+      "sha256": "c6e69dc8d847d63555ead2d2b7d17bd17616d1b5615b09d270a9a2d0072fa589"
+    },
+    "mac_work/history/report_v2_2026-10-19/report.pdf": {
+      "bytes": 4112856,
+      "sha256": "ee5f3210f3e3018f0655c8a84ff843e26ceec375fa9d5d0d6fc6c6b82d3f1b62"
+    },
+    "mac_work/history/report_v3_2026-10-20/diagram_font_manifest.json": {
+      "bytes": 1197,
+      "sha256": "6f253c2c5943c4931e8afd004c871b44859171f409965a641c81882239adcabe"
+    },
+    "mac_work/history/report_v3_2026-10-20/figures/piece_operation_flowchart.png": {
+      "bytes": 258330,
+      "sha256": "c6257a8e23c0b065b3086a5e0acf4ec54509fcf2eb638cc0038fc5064eb7a6c4"
+    },
+    "mac_work/history/report_v3_2026-10-20/figures/piece_operation_flowchart.svg": {
+      "bytes": 9995,
+      "sha256": "662380563ff9739fea61d47e9c5bc8d7fd5bb2a888884fe47d053685113970e9"
+    },
+    "mac_work/history/report_v3_2026-10-20/figures/puzzle_game_program_flowchart.png": {
+      "bytes": 191187,
+      "sha256": "cadd739223eaf37a684d78f0377e30038417f1b49fefbcdaec3836644667edb8"
+    },
+    "mac_work/history/report_v3_2026-10-20/figures/puzzle_game_program_flowchart.svg": {
+      "bytes": 8748,
+      "sha256": "523a12013eab3e26f13b874dc98637f4476f6ee6ef629c6b2674df96bb10da22"
+    },
+    "mac_work/history/report_v3_2026-10-20/figures/state_machine_current.png": {
+      "bytes": 178654,
+      "sha256": "1ca84a70fb20ac2ae1d6548b65b1387fa6971d671ad8c7f9822c0b957ffaaac3"
+    },
+    "mac_work/history/report_v3_2026-10-20/figures/state_machine_current.svg": {
+      "bytes": 7502,
+      "sha256": "6104426c9e8ab2dc948937e40b50dd66937234025a6b06165f837a454ec37297"
+    },
+    "mac_work/history/report_v3_2026-10-20/figures/system_architecture_current.png": {
+      "bytes": 417420,
+      "sha256": "d685a472fc104625d41c9e294f7520bf5b8f3b412ca3fd0c9e253eb3f3035801"
+    },
+    "mac_work/history/report_v3_2026-10-20/figures/system_architecture_current.svg": {
+      "bytes": 14123,
+      "sha256": "40b688b656d99d57dceccd7c5d541e48a60db0571268ebee98715b8e204bdc58"
+    },
+    "mac_work/history/report_v3_2026-10-20/final_lab_report.tex": {
+      "bytes": 45297,
+      "sha256": "4473ce494a022ba02ff44a6b47773b185a7ea4ba787b5115d50124a3e23b32f3"
+    },
+    "mac_work/history/report_v3_2026-10-20/local_release_2026-10-19.json": {
+      "bytes": 8660,
+      "sha256": "df2632f0438bdef74ddf9ae335a2b7bd187b49a407022bdc75e266c300dd4f75"
+    },
+    "mac_work/history/report_v3_2026-10-20/rebuild_report.sh": {
+      "bytes": 1221,
+      "sha256": "5c097eb55140f26f732cfbd86dd78cce7d8ea539ca955597687e2c964f3c5e0d"
+    },
+    "mac_work/history/report_v3_2026-10-20/report.pdf": {
+      "bytes": 4115048,
+      "sha256": "ff96d6916710df3649c4b6d9bb3286ce197083dd3ef92e6ead6dade995bf8ba8"
+    },
+    "mac_work/history/report_v3_2026-10-20/本机接手说明.txt": {
+      "bytes": 4709,
+      "sha256": "f41327b5a44058bf02b9defe9e3336c9c846b267ce6b731e75575ea17bf4eaae"
+    },
+    "mac_work/history/report_v4_2026-10-20/final_lab_report.tex": {
+      "bytes": 45297,
+      "sha256": "4473ce494a022ba02ff44a6b47773b185a7ea4ba787b5115d50124a3e23b32f3"
+    },
+    "mac_work/history/report_v4_2026-10-20/local_release_2026-10-19.json": {
+      "bytes": 12538,
+      "sha256": "c7912fd25a6f8a18cd75fefca344efc59777b384dec4097c5808df402eb8a06b"
+    },
+    "mac_work/history/report_v4_2026-10-20/report.pdf": {
+      "bytes": 4116347,
+      "sha256": "44c8c3de09ae1ca69464bdbfe4d26d0a12ed3f8220d8527b1a7f342a842fbdc9"
+    },
+    "mac_work/history/report_v4_2026-10-20/本机接手说明.txt": {
+      "bytes": 5233,
+      "sha256": "e2f1a9b5170640d6b72978ad1366d303a48fdc4661f3e896f6d730b9a4ddfe6d"
+    },
+    "mac_work/history/report_v5_2026-10-21/final_lab_report.tex": {
+      "bytes": 46007,
+      "sha256": "3d29b09f6f7692d54cc416f0ab314f819998f97b02ef833047a0bcfec7bdbf06"
+    },
+    "mac_work/history/report_v5_2026-10-21/local_release_2026-10-19.json": {
+      "bytes": 15044,
+      "sha256": "72cae9c2ba743cb0f164f0c9860ee150a8f3a1fce70d2e726df9e6987d19bf6f"
+    },
+    "mac_work/history/report_v5_2026-10-21/rebuild_report.sh": {
+      "bytes": 1442,
+      "sha256": "f0d01d4d7743af14a51b55d52ad1d18b1ab0d4fa08fdf570bba5b71c367b8e84"
+    },
+    "mac_work/history/report_v5_2026-10-21/report.pdf": {
+      "bytes": 4632847,
+      "sha256": "68d32b4927497499f8db58d6415cff869d4eb1116413f4e6c66ebb708d0e600a"
+    },
+    "mac_work/history/report_v5_2026-10-21/本机接手说明.txt": {
+      "bytes": 5987,
+      "sha256": "84954dd9210a4660676f89aca8459a6240cf25a1b0c51cd3c9456b2188fca24a"
+    },
+    "mac_work/latex/annotated_wave_figures.tex": {
+      "bytes": 9931,
+      "sha256": "f127b8daa1cd0d4715f6e380adabdf101e5fef6a2ac3a59c8f304f92fa5f4626"
+    },
+    "mac_work/latex/final_lab_report.tex": {
+      "bytes": 46617,
+      "sha256": "8bf02748f747257327d639c84a951e89c4aac87d90ecb2a62ab5f1923b97dedf"
+    },
+    "mac_work/latex/puzzle_process_figures.tex": {
+      "bytes": 96726,
+      "sha256": "10824b388b3b035b7bee5f68e24eb62af48732a38129799ea68ece4c0c44b139"
+    },
+    "mac_work/output/题目4答辩_Mac修订.pptx": {
+      "bytes": 1509934,
+      "sha256": "79d6ebce12eb4798c7617f0ea67273948c6d249faaf4ca61c10738453f916f47"
+    },
+    "mac_work/output/题目4课程实验报告_Mac修订.pdf": {
+      "bytes": 4595397,
+      "sha256": "348224f2af5e43af047c906b08ec84cbce618237a1846903e86e4022d5086e37"
+    },
+    "mac_work/slides/build_defense_deck.mjs": {
+      "bytes": 29058,
+      "sha256": "15de3699f46df501e4def81e7bdaa1c18dc4a2fb3b672c48dde1e233353000e7"
+    },
+    "mac_work/template_reference/BUPT-Report-Typst/LICENSE": {
+      "bytes": 1062,
+      "sha256": "3de2de00f72d402af492a000a76f8afdfde44c5b096e575a54a1955fe5c736b7"
+    },
+    "mac_work/template_reference/BUPT-Report-Typst/reference.json": {
+      "bytes": 1869,
+      "sha256": "673c6fc5803de3472cae1bc3eca2a25aa47e708ae7995f6b73660c5da7d678e1"
+    },
+    "mac_work/tools/diagram_font_manifest.json": {
+      "bytes": 2616,
+      "sha256": "41db8a2ddcecc4c8f5304fb348cf7714be633a56ae2e256ba063366b74b2bafb"
+    },
+    "mac_work/tools/diagram_fonts.conf": {
+      "bytes": 503,
+      "sha256": "b7f7f7994fcbf0a8e8863d216a5788f07d0f872527d087608900926d3abe4fc1"
+    },
+    "mac_work/tools/generate_annotated_waves.py": {
+      "bytes": 11364,
+      "sha256": "add0926cde042a5f930eb23cbd5ec5b1476b350d1697fa944ad6717b5f624efe"
+    },
+    "mac_work/tools/generate_legal_replays.cjs": {
+      "bytes": 18250,
+      "sha256": "b3be1d4fcb673f7066282353c63142a39feff3aa8e1e72697afa06611c51624c"
+    },
+    "mac_work/tools/generate_process_figures.py": {
+      "bytes": 13062,
+      "sha256": "533b511af1e661f17cab3188542c3f0620334526e498ddcd2897a208633848b9"
+    },
+    "mac_work/tools/rebuild_report.sh": {
+      "bytes": 1692,
+      "sha256": "ee0deaa05e287d0347efb6676ec67a4e7ac4c22330d7c30dbc4f6760f532d4f0"
+    },
+    "mac_work/tools/refine_diagram_layout.py": {
+      "bytes": 9573,
+      "sha256": "c6b6ecb44b62338036373a7d190a212eff06248c58f4251cfef3ab7c712b7016"
+    },
+    "mac_work/tools/render_report_diagrams.cjs": {
+      "bytes": 1663,
+      "sha256": "5153f0ec071342aed282075194c125f043a7cc8e481a00b4b8f4ead9d9dd284f"
+    },
+    "mac_work/重新生成报告和PPT.command": {
+      "bytes": 602,
+      "sha256": "97d24aa7ab94c903c19acb92b6c5e346b73ae2f435f18cc4ae462e516b1ae828"
+    },
+    "本机接手说明.txt": {
+      "bytes": 7818,
+      "sha256": "96b1b7f00d6c2daf3394c676c244f1d118c6467fdf49c2cc98c154329fd145cb"
+    }
+  },
+  "revision": 6,
+  "reportChanges": [
+    "Times New Roman for Latin text and digits including headings and four local diagram copies",
+    "TeX Gyre Termes Math for equations; Menlo for code and line numbers",
+    "Red targets; red/green/yellow replay frames",
+    "Four independent source-rule replays with 48 keyframes and complete key lists",
+    "Body 12 pt with 20 pt baseline; headings 16/14/12 pt; uniform A4 2.5 cm margins",
+    "Captions 10.5/14 pt; code 9/11.5 pt and line numbers 7.5 pt",
+    "Larger process labels and 9 pt complete key lists, each example retained on one page",
+    "Single-page contents, widow/orphan control, long module and reference wrapping, unbroken PREVIEW state name",
+    "Moved 14 obstructing labels off connector lines and removed opaque label masks in four diagrams",
+    "Separated next-level and PLAY retry return corridors in the main flowchart",
+    "Preserved node text, connector count and every edge endpoint; added reusable label/line/arrow clearance check and local rendering to report rebuild",
+    "Adapted selected BUPT-Report-Typst cover conventions: semester/course hierarchy, BUPT emblem, aligned underlined identity fields and smaller separate technical metadata",
+    "Centered first-level headings, abstract and contents; retained 16/14/12 pt hierarchy and existing margins/body baseline",
+    "10.5/14 pt FangSong-style CJK captions with Times New Roman Latin text; retained original caption readability and process page sizes",
+    "Recorded template provenance and MIT license; cover date updated to 2026-10-20",
+    "Revision 6: complete cover title with task number moved to technical metadata; report date 2026-10-21",
+    "TrueType SimHei headings and FangSong captions; all embedded PDF fonts have Unicode mappings",
+    "Five original waveform overviews and ten full-width enlarged detail panels, with panel subtitles and A/B/C event markers",
+    "Preserved original time rulers, selected original signal rows and disclosed strip reassembly; no source image changes or signal redraw",
+    "Verified event times, BCD/state decoding, pulse/held-complete distinction and scaled logical seconds; explanatory guides below every waveform figure",
+    "One page per principal waveform result; supplemental validation grouped under three subtitles with all coverage counts preserved"
+  ],
+  "replayValidation": {
+    "status": "PASS",
+    "actualVhdlShapeRotationCasesChecked": 44,
+    "actualTargetPatternsParsed": 4,
+    "indexedInitialRomPairsChecked": 4,
+    "actualGoalRomPoseSlotsChecked": 68,
+    "fullTraceFramesChecked": 363,
+    "legalAcceptedOperations": 138,
+    "correctConfirmations": 15,
+    "allKeysIncludingCyclicSelect": 359,
+    "boundaryAndPixelCollisionEveryFrame": true,
+    "goalCompatibilityPreservedForEveryLock": true,
+    "allFinalTargetsCovered": true,
+    "existingReverseWalkAndOriginalGeneratorAssertionsExecuted": true
+  },
+  "replayRtlSimulationRun": false,
+  "previousRelease": "mac_work/history/report_v5_2026-10-21/local_release_2026-10-19.json",
+  "typography": {
+    "bodyPt": 12,
+    "bodyBaselinePt": 20,
+    "sectionPt": 16,
+    "subsectionPt": 14,
+    "subsubsectionPt": 12,
+    "captionPt": 10.5,
+    "captionBaselinePt": 14,
+    "codePt": 9,
+    "codeBaselinePt": 11.5,
+    "lineNumberPt": 7.5,
+    "processPanelTitlePt": 9,
+    "processActionPt": 8.5,
+    "processPieceCoordinatePt": 8,
+    "completeKeyListPt": 9,
+    "marginsCm": 2.5,
+    "latin": "Times New Roman",
+    "chineseBody": "Songti SC",
+    "chineseHeading": "SimHei (simhei.ttf); FandolHei fallback",
+    "codeFont": "Menlo",
+    "math": "TeX Gyre Termes Math",
+    "captionChineseFont": "FangSong (simfang.ttf); FandolFang fallback",
+    "coverChineseFont": "Songti SC",
+    "sectionAlignment": "center",
+    "waveGuidePt": 9.5,
+    "waveGuideBaselinePt": 13,
+    "waveSignalLabelPt": 8.5,
+    "waveSignalLabelBaselinePt": 10.5
+  },
+  "layoutReview": {
+    "pagesInspected": 36,
+    "processExamplesKeptWithCompleteKeyTables": 4,
+    "contentsPages": 1,
+    "allFontsEmbedded": true,
+    "bodyFontAndBaselineMeasuredFromPdf": true,
+    "standaloneProcessOverview": "Retained as guide to four full-page examples; preceding page has insufficient room.",
+    "allFontsHaveUnicodeMappings": true,
+    "embeddedFontSubsets": 20,
+    "coverTextExtractionComplete": true,
+    "waveformFigurePages": [
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "waveformDetailPanels": 10,
+    "supplementalValidationPage": 25
+  },
+  "diagramLayoutReview": {
+    "diagrams": 4,
+    "obstructingLabelPositionsFixed": 14,
+    "textLinesChecked": 95,
+    "connectorPathsChecked": 43,
+    "textLineAndArrowheadConflicts": 0,
+    "opaqueLabelMasks": 0,
+    "nodeTextPreserved": true,
+    "edgeEndpointsPreserved": true,
+    "mainFlowIndependentReturnCorridors": true,
+    "fullResolutionVisualReview": "PASS",
+    "finalPdfPagesVisuallyRechecked": [
+      6,
+      8,
+      9,
+      11
+    ],
+    "diagramAssetLayoutLastChangedInRevision": 4,
+    "sourceDiagramAssetsUnchangedInRevision5": true,
+    "latestPdfDiagramPagesVisualReview": "PASS",
+    "sourceDiagramAssetsUnchangedInRevision6": true
+  },
+  "reportDate": "2026-10-21",
+  "templateAdaptation": {
+    "reference": "mac_work/template_reference/BUPT-Report-Typst/reference.json",
+    "license": "mac_work/template_reference/BUPT-Report-Typst/LICENSE",
+    "logo": "mac_work/figures/bupt-logo.jpg",
+    "bodySourceAfterCoverUnchanged": false,
+    "existingFourDiagramsUnchanged": true,
+    "allFourProcessExamplesWithFullKeyTablesOnSamePage": true,
+    "pagesBefore": 33,
+    "pagesAfter": 36,
+    "samplePersonalInformationNotUsed": true,
+    "providedTemplateDirectoryUnmodified": true,
+    "allOriginalEvidenceDataAndConclusionsPreserved": true,
+    "bodyRevisionScope": "Waveform result layout, verified annotations, concise observations and regrouped supplemental validation."
+  },
+  "waveformAnnotationReview": {
+    "status": "PASS",
+    "originalScreenshots": 5,
+    "detailPanels": 10,
+    "portsCompared": 59,
+    "eventsReviewed": 30,
+    "allPortTransitionComparisonsPass": true,
+    "rawImagesModified": false,
+    "signalsRedrawn": false,
+    "originalTimeRulersRetained": true,
+    "detailStripReassemblyDisclosed": true,
+    "newSimulationRun": false,
+    "evidence": "mac_work/data/wave_annotation_evidence.json",
+    "layout": "mac_work/data/wave_panel_layout.json",
+    "figureMacros": "mac_work/latex/annotated_wave_figures.tex",
+    "coverScreenshotRootCause": "Not conclusively isolated; title layout and TrueType compatibility improved."
+  },
+  "repositoryDeliveryDate": "2026-10-22",
+  "repositoryDeliveryScope": "Mac report/PPT, editable sources, retained evidence records and local revision history; frozen hardware unchanged.",
+  "externalSubmissionScope": "Course submission platform; Git repository delivery is tracked by Git history.",
+  "baselineOriginalFilesChangeScope": [
+    "README.md: latest report and editable-material links added for remote delivery; other 263 original tracked files unchanged."
+  ],
+  "baselineHardwareInputsUnchanged": true
+}

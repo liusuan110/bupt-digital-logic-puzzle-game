@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1250" viewBox="0 0 1400 1250">
+  <desc>Final RTL diagram, reviewed against puzzle_game_top.vhd, game_ctrl.vhd, layout_loader.vhd and piece_core.vhd; preview/display fix 2026-10-12.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000" />
+    </marker>
+  </defs>
+  <rect width="1400" height="1250" fill="#ffffff" />
+  <text x="700.0" y="45.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="38" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="45.0">拼片动作与多解确认流程</tspan>
+  </text>
+  <text x="700.0" y="91.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="91.0">选择、候选检查与完整解集合过滤</tspan>
+  </text>
+  <polyline points="700,230 700,290" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="480,370 230,370 230,510" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="256.0" y="319.96" width="68.0" height="40.08" fill="#ffffff" />
+  <text x="290" y="340.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="290" y="340.0">选择</tspan>
+  </text>
+  <polyline points="700,450 700,510" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="759.75" y="459.96" width="140.5" height="40.08" fill="#ffffff" />
+  <text x="830" y="480.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="830" y="480.0">移动 / 旋转</tspan>
+  </text>
+  <polyline points="920,370 1160,370 1160,510" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="1076.0" y="319.96" width="68.0" height="40.08" fill="#ffffff" />
+  <text x="1110" y="340.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1110" y="340.0">确认</tspan>
+  </text>
+  <polyline points="700,610 700,700" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="1160,610 1160,700" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="480,780 330,780 330,940" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="383.0" y="729.96" width="44.0" height="40.08" fill="#ffffff" />
+  <text x="405" y="750.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="405" y="750.0">否</tspan>
+  </text>
+  <polyline points="700,860 700,940" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="718.0" y="879.96" width="44.0" height="40.08" fill="#ffffff" />
+  <text x="740" y="900.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="740" y="900.0">是</tspan>
+  </text>
+  <polyline points="980,780 950,780 950,1095 1030,1095" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="938.0" y="899.96" width="44.0" height="40.08" fill="#ffffff" />
+  <text x="960" y="920.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="960" y="920.0">是</tspan>
+  </text>
+  <polyline points="1160,860 1160,940" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="1178.0" y="879.96" width="44.0" height="40.08" fill="#ffffff" />
+  <text x="1200" y="900.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1200" y="900.0">否</tspan>
+  </text>
+  <polyline points="230,610 65,610 65,1180 500,1180" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="330,1030 330,1180 500,1180" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="700,1030 700,1135" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <polyline points="1160,1140 1160,1180 900,1180" fill="none" stroke="#000000" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="470" y="140" width="460" height="90" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="700.0" y="185.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="185.0">PLAY：有效按键事件</tspan>
+  </text>
+  <polygon points="700.0,290 920,370.0 700.0,450 480,370.0" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="700.0" y="370.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="370.0">操作类型？</tspan>
+  </text>
+  <rect x="80" y="510" width="300" height="100" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="230.0" y="560.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="230.0" y="560.0">选择未锁定拼片</tspan>
+  </text>
+  <rect x="480" y="510" width="440" height="100" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="700.0" y="560.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="560.0">候选移动 / 旋转</tspan>
+  </text>
+  <rect x="980" y="510" width="360" height="100" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="1160.0" y="560.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1160.0" y="560.0">过滤兼容完整解</tspan>
+  </text>
+  <polygon points="700.0,700 920,780.0 700.0,860 480,780.0" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="700.0" y="780.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="780.0">动作合法？</tspan>
+  </text>
+  <polygon points="1160.0,700 1340,780.0 1160.0,860 980,780.0" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="1160.0" y="780.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1160.0" y="780.0">集合非空？</tspan>
+  </text>
+  <rect x="180" y="940" width="300" height="90" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="330.0" y="985.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="31" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="330.0" y="985.0">保持原状态</tspan>
+  </text>
+  <rect x="500" y="940" width="400" height="90" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="700.0" y="985.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="985.0">提交候选</tspan>
+  </text>
+  <rect x="1030" y="940" width="260" height="90" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="1160.0" y="985.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="32" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1160.0" y="985.0">LOSE</tspan>
+  </text>
+  <rect x="1030" y="1050" width="260" height="90" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="1160.0" y="1095.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="27" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="1160.0" y="1095.0">锁定 / 更新集合</tspan>
+  </text>
+  <rect x="500" y="1135" width="400" height="90" rx="16" fill="#ffffff" stroke="#000000" stroke-width="2.5" />
+  <text x="700.0" y="1180.0" fill="#000000" font-family="Times New Roman,Microsoft YaHei,Hiragino Sans GB,SimSun,serif" font-size="30" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <tspan x="700.0" y="1180.0">返回 PLAY 主流程</tspan>
+  </text>
+</svg>

@@ -1,0 +1,10378 @@
+{
+  "id": "level1",
+  "level": 1,
+  "pattern": 0,
+  "layoutIndex": 0,
+  "initial": [
+    {
+      "x": 1,
+      "y": 4,
+      "orientation": 3
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "orientation": 1
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "orientation": 0
+    }
+  ],
+  "solved": [
+    {
+      "x": 2,
+      "y": 2,
+      "orientation": 0
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "orientation": 0
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "orientation": 0
+    }
+  ],
+  "target": [
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "actions": [
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": 1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": 1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": -1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": -1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": 0,
+      "dy": -1
+    },
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": 0,
+      "dy": 1
+    },
+    {
+      "kind": "move",
+      "piece": 0,
+      "dx": -1,
+      "dy": 0
+    },
+    {
+      "kind": "rotate",
+      "piece": 1
+    },
+    {
+      "kind": "move",
+      "piece": 2,
+      "dx": -1,
+      "dy": 0
+    },
+    {
+      "kind": "rotate",
+      "piece": 1
+    },
+    {
+      "kind": "move",
+      "piece": 2,
+      "dx": 0,
+      "dy": 1
+    },
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": 0,
+      "dy": 1
+    },
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": 0,
+      "dy": -1
+    },
+    {
+      "kind": "move",
+      "piece": 0,
+      "dx": 0,
+      "dy": -1
+    },
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": 1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 2,
+      "dx": -1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": -1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 2,
+      "dx": 0,
+      "dy": -1
+    },
+    {
+      "kind": "rotate",
+      "piece": 1
+    },
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": 0,
+      "dy": 1
+    },
+    {
+      "kind": "rotate",
+      "piece": 0
+    },
+    {
+      "kind": "move",
+      "piece": 0,
+      "dx": 1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 1,
+      "dx": 1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 2,
+      "dx": 0,
+      "dy": 1
+    },
+    {
+      "kind": "move",
+      "piece": 2,
+      "dx": 0,
+      "dy": -1
+    },
+    {
+      "kind": "move",
+      "piece": 0,
+      "dx": 1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 0,
+      "dx": 1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 0,
+      "dx": -1,
+      "dy": 0
+    },
+    {
+      "kind": "move",
+      "piece": 0,
+      "dx": 0,
+      "dy": -1
+    },
+    {
+      "kind": "move",
+      "piece": 2,
+      "dx": 0,
+      "dy": -1
+    }
+  ],
+  "frameSemantics": "Settled action boundaries, after internal serial check completes. Not clock-cycle frames.",
+  "coordinates": "x increases right; y increases down; zero-based board coordinates; orientations are clockwise quarter turns about the bounding-box top-left.",
+  "note": "Moves follow an existing proven inverse reverse-walk. All pieces reach a full solution before confirmation begins. SELECT and CONFIRM do not increment operation steps. acceptedOperationSteps counts only this independent replay, not the hardware step counter carried across levels. No elapsed-time/score/keyboard-debounce/whole-top claim. Final all-locked frame is the commit-edge logical snapshot; top game_ctrl subsequently advances to next PREVIEW or WIN.",
+  "initialPacked": {
+    "positionsHex": "311980",
+    "orientationsHex": "D0"
+  },
+  "totalAcceptedOperations": 30,
+  "totalKeys": 63,
+  "frameCount": 64,
+  "modelValidation": {
+    "indexedInitialRomPairParsedFromActualVhdl": true,
+    "boundaryAndCollisionEveryFrame": true,
+    "shapeAndRotationParsedFromActualVhdl": true,
+    "targetParsedFromActualVhdl": true,
+    "rtlRotationEqualsRepositoryModel": true,
+    "actualRomPrefixConfirmed": true,
+    "targetCovered": true,
+    "rtlSimulationRun": false
+  },
+  "previewFrame": {
+    "frameIndex": -1,
+    "level": 1,
+    "pattern": 0,
+    "layoutIndex": 0,
+    "action": "preview_target",
+    "keyCode": null,
+    "state": "PREVIEW",
+    "selectedPieceIndex": null,
+    "selectedDigit": 15,
+    "lockedPieceIndices": [],
+    "acceptedOperationSteps": 0,
+    "levelComplete": false,
+    "pieces": [],
+    "matrix": {
+      "redRowsByY": [
+        0,
+        0,
+        28,
+        28,
+        28,
+        28,
+        0,
+        0
+      ],
+      "greenRowsByY": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "targetRowsByY": [
+        0,
+        0,
+        28,
+        28,
+        28,
+        28,
+        0,
+        0
+      ]
+    }
+  },
+  "keyframes": [
+    {
+      "stage": "预览目标",
+      "frameIndex": -1
+    },
+    {
+      "stage": "全红入场",
+      "frameIndex": 0
+    },
+    {
+      "stage": "首次选中",
+      "frameIndex": 1
+    },
+    {
+      "stage": "首次平移",
+      "frameIndex": 3
+    },
+    {
+      "stage": "首次旋转",
+      "frameIndex": 13
+    },
+    {
+      "stage": "全部就位",
+      "frameIndex": 57
+    },
+    {
+      "stage": "锁定第1块",
+      "frameIndex": 59
+    },
+    {
+      "stage": "锁定第2块",
+      "frameIndex": 61
+    },
+    {
+      "stage": "全锁完成提交边沿",
+      "frameIndex": 63
+    }
+  ],
+  "frames": [
+    {
+      "frameIndex": 0,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "initial_play",
+      "keyCode": null,
+      "pieceIndex": null,
+      "state": "PLAY",
+      "selectedPieceIndex": null,
+      "selectedDigit": 15,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 0,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "311980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          8,
+          12,
+          0,
+          8,
+          12,
+          126,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 1,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 0,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "311980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          8,
+          12,
+          0,
+          0,
+          0,
+          112,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          12,
+          14,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 2,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 0,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "311980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          12,
+          126,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          8,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 3,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "right",
+      "keyCode": 6,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 1,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "319980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          12,
+          126,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          16,
+          24,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 4,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "right",
+      "keyCode": 6,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 2,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "321980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 4,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              5,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          12,
+          126,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          32,
+          48,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 5,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "left",
+      "keyCode": 4,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 3,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "319980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          12,
+          126,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          16,
+          24,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 6,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "left",
+      "keyCode": 4,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 4,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "311980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          12,
+          126,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          8,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 7,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "up",
+      "keyCode": 2,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 5,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "310980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 0,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          12,
+          126,
+          0
+        ],
+        "greenRowsByY": [
+          8,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 8,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "down",
+      "keyCode": 8,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 6,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "311980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          12,
+          126,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          8,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 9,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 6,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "311980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          8,
+          12,
+          0,
+          8,
+          12,
+          14,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          112,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 10,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 6,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "311980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          8,
+          12,
+          0,
+          0,
+          0,
+          112,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          8,
+          12,
+          14,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 11,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "left",
+      "keyCode": 4,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 7,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "111980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          8,
+          12,
+          0,
+          0,
+          0,
+          112,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 12,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 7,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "111980",
+        "orientationsHex": "D0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 1,
+          "clockwiseDegrees": 90,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          119,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          8,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 13,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "rotate",
+      "keyCode": 0,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 8,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "111980",
+        "orientationsHex": "E0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 2,
+          "clockwiseDegrees": 180,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          119,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          4,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 14,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 8,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "111980",
+        "orientationsHex": "E0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 2,
+          "clockwiseDegrees": 180,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 4,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          4,
+          12,
+          0,
+          4,
+          6,
+          7,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          112,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 15,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "left",
+      "keyCode": 4,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 9,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "111780",
+        "orientationsHex": "E0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 2,
+          "clockwiseDegrees": 180,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          4,
+          12,
+          0,
+          4,
+          6,
+          7,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          56,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 16,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 9,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "111780",
+        "orientationsHex": "E0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 2,
+          "clockwiseDegrees": 180,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          4,
+          12,
+          0,
+          0,
+          0,
+          56,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 17,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 9,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "111780",
+        "orientationsHex": "E0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 2,
+          "clockwiseDegrees": 180,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          63,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          4,
+          12,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 18,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "rotate",
+      "keyCode": 0,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 10,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "111780",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          63,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 19,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 10,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "111780",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          4,
+          6,
+          7,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          56,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 20,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "down",
+      "keyCode": 8,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 11,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "1117C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          4,
+          6,
+          7,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          56
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 21,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 11,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "1117C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          0,
+          0,
+          0,
+          56
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 22,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 11,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "1117C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          56
+        ],
+        "greenRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 23,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "down",
+      "keyCode": 8,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 12,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "1127C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 2,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          56
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          12,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 24,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "up",
+      "keyCode": 2,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 13,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "1117C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          56
+        ],
+        "greenRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 25,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 13,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "1117C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          4,
+          6,
+          7,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          56
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 26,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 13,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "1117C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 4,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          0,
+          0,
+          0,
+          56
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 27,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "up",
+      "keyCode": 2,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 14,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D17C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          0,
+          0,
+          0,
+          56
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 28,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 14,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D17C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0,
+          56
+        ],
+        "greenRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 29,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "right",
+      "keyCode": 6,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 15,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D97C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0,
+          56
+        ],
+        "greenRowsByY": [
+          0,
+          24,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 30,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 15,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D97C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 3,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          24,
+          8,
+          4,
+          6,
+          7,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          56
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 31,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "left",
+      "keyCode": 4,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 16,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D95C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          24,
+          8,
+          4,
+          6,
+          7,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 32,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 16,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D95C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          24,
+          8,
+          0,
+          0,
+          0,
+          0,
+          28
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 33,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 16,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D95C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0,
+          28
+        ],
+        "greenRowsByY": [
+          0,
+          24,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 34,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "left",
+      "keyCode": 4,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 17,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D15C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0,
+          28
+        ],
+        "greenRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 35,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 17,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D15C0",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          12,
+          4,
+          4,
+          6,
+          7,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 36,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "up",
+      "keyCode": 2,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 18,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D1580",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          12,
+          4,
+          4,
+          6,
+          7,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 37,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 18,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D1580",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          0,
+          0,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 38,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 18,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D1580",
+        "orientationsHex": "F0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          12,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 39,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "rotate",
+      "keyCode": 0,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 19,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D1580",
+        "orientationsHex": "C0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 1,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          12,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 40,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "down",
+      "keyCode": 8,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 20,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D2580",
+        "orientationsHex": "C0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          12,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 41,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 20,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D2580",
+        "orientationsHex": "C0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          12,
+          12,
+          6,
+          7,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 42,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 20,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D2580",
+        "orientationsHex": "C0"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 3,
+          "clockwiseDegrees": 270,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          12,
+          8,
+          0,
+          0,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          6,
+          7,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 43,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "rotate",
+      "keyCode": 0,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 21,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "0D2580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 0,
+          "y": 3,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          12,
+          8,
+          0,
+          0,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          1,
+          3,
+          7,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 44,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "right",
+      "keyCode": 6,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 22,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "2D2580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 3,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          12,
+          8,
+          0,
+          0,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          2,
+          6,
+          14,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 45,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 22,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "2D2580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 3,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          2,
+          6,
+          14,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          12,
+          8,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 46,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "right",
+      "keyCode": 6,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 23,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "2DA580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 3,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          0,
+          2,
+          6,
+          14,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          24,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 47,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 23,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "2DA580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 3,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          24,
+          18,
+          6,
+          14,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 48,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "down",
+      "keyCode": 8,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 24,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "2DA5C0",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 3,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 7,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          24,
+          18,
+          6,
+          14,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 49,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "up",
+      "keyCode": 2,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 25,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "2DA580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 3,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          24,
+          18,
+          6,
+          14,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 50,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 25,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "2DA580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 1,
+          "y": 3,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          24,
+          16,
+          0,
+          0,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          2,
+          6,
+          14,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 51,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "right",
+      "keyCode": 6,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 26,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "4DA580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 3,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          24,
+          16,
+          0,
+          0,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          12,
+          28,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 52,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "right",
+      "keyCode": 6,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 27,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "6DA580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 3,
+          "y": 3,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          24,
+          16,
+          0,
+          0,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          8,
+          24,
+          56,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 53,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "left",
+      "keyCode": 4,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 28,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "4DA580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 3,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          24,
+          16,
+          0,
+          0,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          4,
+          12,
+          28,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 54,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "up",
+      "keyCode": 2,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 29,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "49A580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          24,
+          16,
+          0,
+          0,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          4,
+          12,
+          28,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 55,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 29,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "49A580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          4,
+          12,
+          28,
+          0,
+          28,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          24,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 56,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 29,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "49A580",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 6,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          0,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 57,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "up",
+      "keyCode": 2,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 30,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": true,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "49A540",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 5,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          0,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 58,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": 0,
+      "selectedDigit": 1,
+      "lockedPieceIndices": [],
+      "rtlLockedBits3To0": "1000",
+      "acceptedOperationSteps": 30,
+      "compatibleGeometricSolutionIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "49A540",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 5,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          24,
+          16,
+          0,
+          28,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          4,
+          12,
+          28,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 59,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "confirm",
+      "keyCode": 9,
+      "pieceIndex": 0,
+      "state": "PLAY",
+      "selectedPieceIndex": null,
+      "selectedDigit": 15,
+      "lockedPieceIndices": [
+        0
+      ],
+      "rtlLockedBits3To0": "1001",
+      "acceptedOperationSteps": 30,
+      "compatibleGeometricSolutionIndices": [
+        0
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": true,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "49A540",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected": false,
+          "locked": true
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 5,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          4,
+          12,
+          28,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 60,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": 1,
+      "selectedDigit": 2,
+      "lockedPieceIndices": [
+        0
+      ],
+      "rtlLockedBits3To0": "1001",
+      "acceptedOperationSteps": 30,
+      "compatibleGeometricSolutionIndices": [
+        0
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "49A540",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected": false,
+          "locked": true
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 5,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          4,
+          12,
+          28,
+          28,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 61,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "confirm",
+      "keyCode": 9,
+      "pieceIndex": 1,
+      "state": "PLAY",
+      "selectedPieceIndex": null,
+      "selectedDigit": 15,
+      "lockedPieceIndices": [
+        0,
+        1
+      ],
+      "rtlLockedBits3To0": "1011",
+      "acceptedOperationSteps": 30,
+      "compatibleGeometricSolutionIndices": [
+        0
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": true,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "49A540",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected": false,
+          "locked": true
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": true
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 5,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "selected": false,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          0,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 62,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "select",
+      "keyCode": 5,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [
+        0,
+        1
+      ],
+      "rtlLockedBits3To0": "1011",
+      "acceptedOperationSteps": 30,
+      "compatibleGeometricSolutionIndices": [
+        0
+      ],
+      "levelComplete": false,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": false,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "49A540",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected": false,
+          "locked": true
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": true
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 5,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": false
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          0,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "frameIndex": 63,
+      "level": 1,
+      "pattern": 0,
+      "layoutIndex": 0,
+      "action": "confirm",
+      "keyCode": 9,
+      "pieceIndex": 2,
+      "state": "PLAY",
+      "selectedPieceIndex": 2,
+      "selectedDigit": 3,
+      "lockedPieceIndices": [
+        0,
+        1,
+        2
+      ],
+      "rtlLockedBits3To0": "1111",
+      "acceptedOperationSteps": 30,
+      "compatibleGeometricSolutionIndices": [
+        0
+      ],
+      "levelComplete": true,
+      "expectedPulseEvent": {
+        "moveAccepted": false,
+        "lockAccepted": true,
+        "wrongConfirm": false
+      },
+      "packed": {
+        "positionsHex": "49A540",
+        "orientationsHex": "00"
+      },
+      "pieces": [
+        {
+          "pieceIndex": 0,
+          "pieceNumber": 1,
+          "x": 2,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "selected": false,
+          "locked": true
+        },
+        {
+          "pieceIndex": 1,
+          "pieceNumber": 2,
+          "x": 3,
+          "y": 2,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "selected": false,
+          "locked": true
+        },
+        {
+          "pieceIndex": 2,
+          "pieceNumber": 3,
+          "x": 2,
+          "y": 5,
+          "orientation": 0,
+          "clockwiseDegrees": 0,
+          "cells": [
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "selected": true,
+          "locked": true
+        }
+      ],
+      "matrix": {
+        "redRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ],
+        "greenRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ],
+        "targetRowsByY": [
+          0,
+          0,
+          28,
+          28,
+          28,
+          28,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

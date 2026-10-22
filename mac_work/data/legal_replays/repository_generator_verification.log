@@ -1,0 +1,32 @@
+Level 1:
+  1: pos=311980 ori=D0 solution<=30
+  2: pos=0DA180 ori=70 solution<=30
+  3: pos=0D11C0 ori=E0 solution<=30
+  4: pos=2E8C80 ori=0C solution<=30
+  5: pos=6CB3C0 ori=50 solution<=30
+  6: pos=334280 ori=88 solution<=30
+  7: pos=26A100 ori=C0 solution<=30
+  8: pos=625500 ori=6C solution<=30
+Level 2:
+  1: pos=4E2974 ori=E1 solution<=36
+  2: pos=0A99B4 ori=8F solution<=36
+  3: pos=46199B ori=85 solution<=36
+  4: pos=04B571 ori=4F solution<=36
+  5: pos=2D869C ori=81 solution<=36
+  6: pos=228534 ori=6C solution<=36
+  7: pos=AB40AE ori=8A solution<=36
+  8: pos=2625AD ori=52 solution<=36
+16 position/orientation layouts verified; LFSR period 255; all 8 choices reached.
+pattern 1: [{"x":1,"y":3,"orientation":0},{"x":5,"y":3,"orientation":0},{"x":4,"y":3,"orientation":0},{"x":2,"y":3,"orientation":0}]
+frame: 0000007E7E000000
+layout 1: pos=2746C5 ori=3F
+layout 2: pos=07085C ori=3A
+layout 3: pos=2B3894 ori=E9
+layout 4: pos=49DB86 ori=67
+pattern 2: [{"x":3,"y":2,"orientation":0},{"x":4,"y":3,"orientation":0},{"x":2,"y":3,"orientation":0},{"x":3,"y":4,"orientation":0}]
+frame: 0000183C3C180000
+layout 1: pos=A22526 ori=2B
+layout 2: pos=268564 ori=6E
+layout 3: pos=C2269E ori=80
+layout 4: pos=82342D ori=9F
+8 level-3 layouts and both target frames verified.

@@ -1,0 +1,47 @@
+{
+  "repository": "https://github.com/liusuan110/bupt-digital-logic-puzzle-game.git",
+  "sourceCommit": "3e7065622e4f9733c47dcddd9a79c9e6d54a0b67",
+  "date": "2026-10-19",
+  "timezone": "Asia/Shanghai",
+  "reportPages": 24,
+  "presentationSlides": 14,
+  "mainSlides": 12,
+  "backupSlides": 2,
+  "baselineHashReferencesChecked": 236,
+  "baselineUniqueFilesChecked": 143,
+  "baselineOriginalFilesUnchanged": true,
+  "hardwareRecompiled": false,
+  "newHardwareTestPerformed": false,
+  "externalSubmissionPerformed": false,
+  "review": "Report all 24 pages and all 14 slides rendered and visually inspected. PPTX package, layout and reimport checks passed.",
+  "files": {
+    "mac_work/output/题目4课程实验报告_Mac修订.pdf": {
+      "bytes": 3777935,
+      "sha256": "eafbd11a293f6dc8ba1eeee385e9a7c0b0f1193ea2d146284f299396ae904df6"
+    },
+    "mac_work/output/题目4答辩_Mac修订.pptx": {
+      "bytes": 1509934,
+      "sha256": "79d6ebce12eb4798c7617f0ea67273948c6d249faaf4ca61c10738453f916f47"
+    },
+    "mac_work/latex/final_lab_report.tex": {
+      "bytes": 42626,
+      "sha256": "f742815409bbef89c93c3b1b789faa4002f979a11d3c223c255a062803ea1453"
+    },
+    "mac_work/slides/build_defense_deck.mjs": {
+      "bytes": 29060,
+      "sha256": "3a6e28f96d410a78b4b9c08e8cf71af53823a92eded2e0bbcfb7cc712053bac3"
+    },
+    "mac_work/tools/rebuild_report.sh": {
+      "bytes": 654,
+      "sha256": "3fb1003b30ee0dc09dc319aa79c755814a475e9cc21faa6b96196f276f474d67"
+    },
+    "mac_work/重新生成报告和PPT.command": {
+      "bytes": 602,
+      "sha256": "97d24aa7ab94c903c19acb92b6c5e346b73ae2f435f18cc4ae462e516b1ae828"
+    },
+    "本机接手说明.txt": {
+      "bytes": 3233,
+      "sha256": "0b9ac3c5930807c6db52a88e15e9cd534596f2c14de172305d392a0e6ea4a555"
+    }
+  }
+}
