@@ -1,6 +1,6 @@
 # Mac 接手：课程文字收尾
 
-2026-10-22续修说明：已拉取Mac报告并在Windows继续优化，当前为35页报告与14页PPT。最新可编辑源码和成品在`mac_work/`，以[最新提交清单](SUBMISSION_CHECKLIST.md)和`mac_work/latest_release.json`为入口；下文24页报告等描述保留为10月19日交接基线。
+2026-10-25续修说明：当前为35页报告，答辩为7页主讲及4页隐藏备份，按老师3–5分钟要求准备。最新可编辑源码、成品及逐页讲解提纲在`mac_work/`，以[最新提交清单](SUBMISSION_CHECKLIST.md)和`mac_work/latest_release.json`为入口；下文24页报告、14页PPT等描述保留为10月19日交接基线。
 
 交接日期：2026-10-19（Asia/Shanghai）。Windows端工程与实测基线已冻结，用户已线下向老师演示。后续用户选择继续在本机推进，现已完成24页课程报告、14页答辩PPT及独立完整工程包。本文件保留Mac查看、修改及编译指引；最新材料入口为[提交清单](SUBMISSION_CHECKLIST.md)。
 

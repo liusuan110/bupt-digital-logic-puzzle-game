@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const workspaceDir = path.resolve(here, '../..');
-const TMP_DIR = path.join(workspaceDir, 'tmp/mac_defense_deck');
+const TMP_DIR = path.join(workspaceDir, 'tmp/short_defense_2026-10-25');
 const runtimeRoot = path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies');
 const skillRoot = path.join(os.homedir(), '.codex/plugins/cache/openai-primary-runtime/presentations');
 const versions = await fs.readdir(skillRoot);
@@ -65,8 +65,9 @@ function text(slide, content, x, y, w, h, size = 30, options = {}) {
 function base(title, n, notes = '') {
   const slide = deck.slides.add();
   slide.background.fill = WHITE;
+  slide.hidden = n > 7;
   text(slide, title, 64, 44, 1130, 67, 43, { bold: true, name: 'slide-title' });
-  text(slide, String(n).padStart(2, '0'), 1145, 663, 72, 37, 18, { align: 'right', color: G, font: 'Arial', name: 'page-number' });
+  text(slide, n <= 7 ? `${n}/7` : `备${n-7}`, 1145, 663, 72, 37, 18, { align: 'right', color: G, font: 'Arial', name: 'page-number' });
   slide.speakerNotes.text = notes;
   return slide;
 }
@@ -160,24 +161,86 @@ function eventBox(slide, panel, rawX, rowName, halfWidth = 8) {
 }
 const facts = '来源：evidence/final_version_facts_2026-10-18.md；deliverables/latex/actual_design_scheme.tex。';
 
-// 1. Minimal title. All title text stays editable.
-{
-  const s = deck.slides.add(); s.background.fill = WHITE;
-  text(s, '简易拼图游戏', 74, 188, 1100, 103, 76, { bold: true, name: 'cover-title' });
-  text(s, '题目 4   课程实验答辩', 78, 315, 1100, 58, 35);
-  text(s, '数字电路与逻辑设计实验（下）', 78, 420, 1080, 48, 28, { color: G });
-  text(s, '刘稣安   2024210879   2024211204', 78, 508, 1080, 44, 26, { color: G });
-  s.speakerNotes.text = '建议总陈述时长约 6 分钟，前 12 页为主讲，第 13—14 页为追问备份。介绍器件平台和三级拼图任务。硬件基线为 2026-10-12 14:25:18，材料整理日期为 2026-10-22。' + facts;
+
+// Native data diagrams are derived from the final ROM and verified replay rows.
+function dataCell(slide, x, y, size, fill, label = '', ink = K, edge = '#999999') {
+  const shape = slide.shapes.add({geometry: 'rect', name: `数据格 ${label}`,
+    position: {left: x, top: y, width: size, height: size}, fill,
+    line: {fill: edge, width: 0.7, style: 'solid'}});
+  if (label) {
+    shape.text = label;
+    shape.text.style = {typeface: FONT, fontSize: size * 0.5, bold: true,
+      color: ink, alignment: 'center', verticalAlignment: 'middle', insets: 0};
+  }
+  return shape;
 }
-// 2. Task, level limits, exact gameplay.
+function board(slide, frame, x, y, cell = 25) {
+  for (let row=0; row<8; row++) for (let col=0; col<8; col++) {
+    const red = (frame.matrix.redRowsByY[row] >> col) & 1;
+    const green = (frame.matrix.greenRowsByY[row] >> col) & 1;
+    const color = red && green ? '#F2CC4D' : red ? '#D32F2F' : green ? '#21864B' : WHITE;
+    dataCell(slide, x+col*cell, y+row*cell, cell, color);
+  }
+}
+function partition(slide, rows, x, y, cell = 57) {
+  const grid=rows.map(r=>r.split(''));
+  for (let r=0;r<4;r++) for(let c=0;c<3;c++) {
+    const v=grid[r][c];
+    dataCell(slide,x+c*cell,y+r*cell,cell,v==='1'?K:WHITE,v,v==='1'?WHITE:K,K);
+    const edges=[];
+    if(r===0 || grid[r-1][c]!==v) edges.push([[c,r],[c+1,r]]);
+    if(c===0 || grid[r][c-1]!==v) edges.push([[c,r],[c,r+1]]);
+    if(r===3) edges.push([[c,r+1],[c+1,r+1]]);
+    if(c===2) edges.push([[c+1,r],[c+1,r+1]]);
+    for(const [a,b] of edges) slide.shapes.add({geometry:'line',position:{
+      left:x+Math.min(a[0],b[0])*cell,top:y+Math.min(a[1],b[1])*cell,
+      width:Math.abs(b[0]-a[0])*cell,height:Math.abs(b[1]-a[1])*cell},
+      line:{fill:K,width:2.4,style:'solid'}});
+  }
+}
+const replay=JSON.parse(await fs.readFile(path.join(workspaceDir,'mac_work/data/legal_replays/level1.json')));
+const replayHash=createHash('sha256').update(await fs.readFile(path.join(workspaceDir,'mac_work/data/legal_replays/level1.json'))).digest('hex').toUpperCase();
+if(replayHash!=='AF8600619BE26F550E14D31733819EB29172210513C3A277E957608A28423616') throw new Error('Replay source changed');
+const goalModel=require(path.join(workspaceDir,'verify_goal_solutions.js'));
+const spec=goalModel.cases[0], allSolutions=goalModel.solutions[0];
+const rowsFor=solution=>{
+  const rows=Array.from({length:4},()=>Array(3).fill('0'));
+  solution.forEach((pose,i)=>goalModel.cellsForPose(spec.shapes[i],pose).forEach(([x,y])=>{
+    if(x<2||x>4||y<2||y>5||rows[y-2][x-2]!=='0') throw new Error('Invalid goal partition');
+    rows[y-2][x-2]=String(i+1);
+  }));
+  if(rows.flat().includes('0'))throw new Error('Incomplete goal partition');
+  return rows.map(r=>r.join(''));
+};
+const partitions=[rowsFor(allSolutions[1]),rowsFor(allSolutions[2])];
+if(JSON.stringify(partitions)!==JSON.stringify([['111','113','123','223'],['111','112','122','333']]))throw new Error('Goal example differs');
+const poseKey=p=>`${p.x},${p.y},${p.orientation}`;
+const firstPose=poseKey(allSolutions[1][0]);
+const compatible=allSolutions.map((s,i)=>poseKey(s[0])===firstPose?i:-1).filter(i=>i>=0);
+if(JSON.stringify(compatible)!=='[1,2]')throw new Error('Compatible solution set differs');
+
+// 1. Cover, ten seconds.
 {
-  const s = base('任务与交互', 2, '先预览目标，再选择、移动、旋转、确认拼片。每关均有完整 5 秒预览。关卡 1、2 完成后自动进入下一关预览，第 3 关完成进入 WIN。' + facts + ' 原始要求：requirements/。');
-  text(s, '8×8 双色点阵，三级限时拼图', 66, 142, 1144, 57, 37, { bold: true });
-  table(s, [['关卡', '目标图案', '拼片数', '预览', '操作限时'], ['第 1 关', '3×4 实心矩形', '3', '5 秒', '30 秒'],
-    ['第 2 关', '4×4 空心方框', '4', '5 秒', '40 秒'], ['第 3 关', '6×2 矩形／紧凑十字', '4', '5 秒', '50 秒']],
-    66, 224, 1144, 280, [138, 428, 166, 166, 246], 25);
-  text(s, '选择拼片      移动／旋转      确认锁定', 67, 552, 1130, 53, 31);
-  text(s, '第 3 关扩展矩形／十字两类目标，START 可重新开始', 67, 610, 1110, 34, 25, { color: G });
+  const s=deck.slides.add();s.background.fill=WHITE;
+  text(s,'简易拼图游戏',74,188,1100,103,76,{bold:true,name:'cover-title'});
+  text(s,'题目 4   课程实验答辩',78,315,1100,58,35);
+  text(s,'数字电路与逻辑设计实验（下）',78,420,1080,48,28,{color:G});
+  text(s,'刘稣安   2024210879   2024211204',78,508,1080,44,26,{color:G});
+  s.speakerNotes.text='平台：MAX II EPM1270T144C5，50 MHz。硬件基线：2026-10-12 14:25:18。'+facts;
+}
+// 2. One visual overview, not a complete rules lecture.
+{
+  const s=base('游戏功能与操作过程',2,'三关限时30、40、50秒，每关先预览5秒。第三关含矩形与紧凑十字两类目标。图示来自第一关ROM条目0的合法按键回放，依次选用previewFrame、frames[0]、frames[1]、frames[63]。最后一帧是全锁完成提交边沿，随后进入下一关预览。所有颜色取已校验数据，不是新增RTL仿真或实物照片。来源：mac_work/data/legal_replays/level1.json、puzzle_game_pkg.vhd、piece_core.vhd。');
+  text(s,'8×8 双色点阵，三关限时 30／40／50 秒',66,127,1148,46,33,{bold:true});
+  const frames=[replay.previewFrame,replay.frames[0],replay.frames[1],replay.frames[63]];
+  const labels=['预览目标','全红入场','绿色选中','黄色锁定'];
+  for(let i=0;i<4;i++){
+    board(s,frames[i],66+i*300,211);
+    text(s,labels[i],66+i*300,430,215,44,28,{bold:true,align:'center'});
+    if(i<3)polyArrow(s,[[282+i*300,310],[347+i*300,310]]);
+  }
+  text(s,'预览后选择拼片，移动或旋转，再确认锁定',66,525,1148,53,33);
+  text(s,'按最终 ROM 与合法按键离线回放，图示为第一关关键帧',66,610,1100,36,23,{color:G});
 }
 // 3. Native editable system diagram.
 {
@@ -206,9 +269,65 @@ const facts = '来源：evidence/final_version_facts_2026-10-18.md；deliverable
 
   text(s, '外围：tick_gen、buzzer_ctrl、matrix_driver、seg_driver', 66, 621, 1135, 32, 23, { color: G });
 }
+
+// 4. Candidate state and checked commit, native black-and-white diagram.
+{
+  const s=base('动作检查与提交',4,'piece_core对移动和旋转先形成候选坐标/方向，边界检查后串行比较局部像素与其余片。全部通过才提交并输出单周期move_accepted。越界或碰撞保持原状态，不计移动步数、不扣动作分，但游戏秒扣分仍可能发生。忙态忽略额外拼片键；复位、退出PLAY、重装关卡取消未提交检查。来源：piece_core.vhd、score_ctrl.vhd。');
+  text(s,'候选位置通过检查后，才写回拼片状态',66,130,1148,50,34,{bold:true});
+  const a=node(s,'形成候选\n坐标与方向',66,245,260,90,28);
+  const b=node(s,'边界合法\n且无碰撞？',467,220,330,140,27,'diamond');
+  const c=node(s,'提交更新\n产生接受事件',950,245,265,90,28);
+  const d=node(s,'保持原状态',467,450,330,85,28);
+  connect(s,a,b);connect(s,b,c);connect(s,b,d,'bottom','top');
+  text(s,'通过',831,248,95,34,25);
+  text(s,'不通过',650,392,140,36,25);
+  text(s,'分周期执行，复用比较逻辑',838,388,375,91,29);
+  text(s,'非法动作保持原状，不计步、不扣动作分',66,588,1148,48,32,{bold:true});
+}
+// 5. Two real ROM partitions share the first locked piece.
+{
+  const s=base('多解确认',5,'第一关目标是x=2..4、y=2..5，12种几何铺法。展示最终ROM索引1与2，二者阶梯片均为(2,2,1)，固定该片后兼容集合恰为{1,2}。A中L片(2,4,1)、直条(4,3,1)；B中L片(3,3,1)、直条(2,5,0)。进一步确认L片只保留对应一个完整解。示意为目标局部网格，数字是拼片号，黑色突出共同片1，非真实点阵颜色或新仿真波形。加入本次候选后筛选完整解，非空才锁定，为空则错误确认。保证几何可补全，不保证在线移动路线。来源：goal_solutions_pkg.vhd:46–80、piece_core.vhd:381–443、verify_goal_solutions.js。');
+  text(s,'同一目标允许多种完整铺法',66,128,1148,48,34,{bold:true});
+  text(s,'铺法 A',97,208,190,40,28,{bold:true,align:'center'});
+  text(s,'铺法 B',384,208,190,40,28,{bold:true,align:'center'});
+  partition(s,partitions[0],108,263);
+  partition(s,partitions[1],395,263);
+  text(s,'锁定相同的片 1 后，A、B 都可补全',66,519,585,70,28,{bold:true});
+  const a=node(s,'初始保留 12 种完整解',715,215,495,72,28);
+  const b=node(s,'加入本次确认的拼片条件',715,349,495,72,28);
+  const c=node(s,'筛选后集合非空，才锁定',715,483,495,72,28);
+  connect(s,a,b,'bottom','top');connect(s,b,c,'bottom','top');
+  text(s,'目标局部示意，数字为拼片编号',66,622,590,32,22,{color:G});
+  text(s,'集合为空则判错',715,594,495,42,27);
+}
+// 6. Genuine cropped waveform, exact preview timer.
+{
+  const s = base('完整预览与共享游戏秒', 6, 'A：1990 ns START 后进入预览，B：11990 ns 进入 PLAY 并装载 30。两点相隔 500 个 50 MHz 输入时钟。DUT G_CLK_HZ=100，因此是 5 个缩参数逻辑秒，不是实物秒长的测量。硬件参数仍为 50000000。START 和关卡切换重装 second_phase。来源：game_ctrl.vhd、puzzle_game_top.vhd、figures/quartus_2026-10-18/preview.png、waveform_sources.json、deliverables/latex/quartus_wave_figures_final.tex。');
+  text(s, '重启和换关都从完整秒开始', 66, 122, 1136, 44, 31, { bold: true });
+  const p = await wavePanel(s, 'preview', [1085, 1726],
+    ['state_o', 'time_tens_o', 'time_ones_o', 'ce_game_1s_o', 'score_ones_o'], 66, 200, 1146);
+  eventBox(s, p, 1138.25, 'state_o'); eventBox(s, p, 1642.25, 'time_tens_o');
+  text(s, 'A  1990 ns，进入预览', 66, 526, 570, 43, 27, {bold: true});
+  text(s, 'B  11990 ns，进入 PLAY', 658, 526, 555, 43, 27, {bold: true});
+  text(s, '相隔 500 时钟，完整 5 个逻辑秒', 66, 582, 1136, 43, 29);
+  text(s, '原截图选行裁取，BCD 读数。缩参数验证，硬件每秒为 50000000 时钟', 66, 632, 1136, 33, 21, { color: G });
+  s.speakerNotes.text += '\n图中只选取状态、BCD倒计时、游戏秒与评分个位，并保持各原信号像素和时间轴的统一横向缩放。去掉Value-at游标快照列，避免将16.48 ns处的快照误当事件值。黑框分别定位预览入口与装载30的十位变化。来源：mac_work/data/wave_panel_layout.json、wave_annotation_evidence.json。';
+}
+
+// 7. Finish here during the timed talk. Backup slides are hidden.
+{
+  const s=base('实现结果与验证',7,'最终Full Compilation：2026-10-12 14:25:18，0 errors、2 warnings。Fitter占用1252/1270 LE，综合估算1276 LE。Fmax 51.95 MHz、period19.248ns、setup+0.752ns、hold+1.382ns，受约束内部路径失败0。外部I/O延迟未约束。共享时基模块由152 LE/73寄存器降为54 LE/29寄存器，节约98 LE/44寄存器。PV与独立V均成功，三关手工检查正常，已线下向老师演示。来源：evidence/final_build_2026-10-12/、evidence/preview_display_fix_build_2026-10-12.json、最终PV/V日志。');
+  text(s,'1252 / 1270 LE',66,143,620,75,51,{bold:true});
+  text(s,'51.95 MHz',737,143,470,75,51,{bold:true});
+  text(s,'最终适配，剩余 18 LE',68,232,590,38,26,{color:G});
+  text(s,'内部 50 MHz 约束通过',739,232,470,38,26,{color:G});
+  table(s,[['检查','结果'],['模块及专项回归','均通过'],['镜像写入与独立校验','均成功'],['三关实物检查','正常，已线下演示']],66,305,1146,250,[470,676],27);
+  text(s,'动作检查后提交，多解兼容确认，游戏秒相位重装',66,596,1130,48,30,{bold:true});
+  text(s,'外部 I/O 延迟未约束',66,651,850,28,20,{color:G});
+}
 // 4. Native state diagram. Diagram is intentionally concise.
 {
-  const s = base('六状态控制', 4, '上电复位进入 SELF_TEST，自检两个 1 秒使能后进入 STANDBY。START 除自检外均可回到第 1 关 PREVIEW。PREVIEW 满 5 秒进入 PLAY。第 1、2 关成功直接进入下一关 PREVIEW，第 3 关成功进入 WIN。失败或超时进入 LOSE。PLAY 中完成信号优先于失败和秒到时。来源：game_ctrl.vhd。');
+  const s = base('备份：六状态控制', 8, '上电复位进入 SELF_TEST，自检两个 1 秒使能后进入 STANDBY。START 除自检外均可回到第 1 关 PREVIEW。PREVIEW 满 5 秒进入 PLAY。第 1、2 关成功直接进入下一关 PREVIEW，第 3 关成功进入 WIN。失败或超时进入 LOSE。PLAY 中完成信号优先于失败和秒到时。来源：game_ctrl.vhd。');
   const a = node(s, 'SELF_TEST\n自检', 64, 194, 235, 91, 25);
   const b = node(s, 'STANDBY\n待机', 370, 194, 235, 91, 25);
   const c = node(s, 'PREVIEW\n预览', 676, 194, 235, 91, 25);
@@ -227,123 +346,30 @@ const facts = '来源：evidence/final_version_facts_2026-10-18.md；deliverable
   text(s, '第 1、2 关完成', 816, 329, 231, 36, 23, { align: 'center' });
   text(s, 'START：除自检外，重新进入第 1 关预览', 66, 594, 1120, 48, 28, { bold: true });
 }
-// 5. Native movement / confirmation paths.
-{
-  const s = base('拼片操作与确认', 5, '合法移动和旋转才产生 move_accepted 脉冲，才累计步数。越界和碰撞操作忽略。确认时维护仍可完成的几何前缀，可兼容任一目标完整解时锁定拼片，否则 level_failed。这里证明几何可完成，不保证剩余拼片有无障碍移动路线。来源：piece_core.vhd、goal_solutions_pkg.vhd、score_ctrl.vhd。');
-  text(s, '移动／旋转', 70, 133, 500, 47, 30, { bold: true });
-  text(s, '确认锁定', 714, 133, 490, 47, 30, { bold: true });
-  const a = node(s, '产生候选位置', 71, 214, 270, 75, 26);
-  const b = node(s, '边界／碰撞合法？', 71, 345, 270, 98, 24, 'diamond');
-  const c = node(s, '更新位置并计步', 71, 516, 270, 76, 25);
-  const no = node(s, '忽略本次操作', 397, 357, 235, 76, 25);
-  connect(s, a, b, 'bottom', 'top'); connect(s, b, c, 'bottom', 'top'); connect(s, b, no);
-  text(s, '是', 191, 463, 45, 28, 21); text(s, '否', 352, 358, 37, 28, 21);
-  const x = node(s, '仍兼容完整目标解？', 738, 214, 286, 116, 23, 'diamond');
-  const y = node(s, '锁定拼片', 714, 423, 218, 75, 26);
-  const z = node(s, '本局失败', 991, 423, 218, 75, 26);
-  connect(s, x, y, 'bottom', 'top', 'elbow'); connect(s, x, z, 'right', 'top', 'elbow');
-  text(s, '是', 770, 367, 45, 28, 21); text(s, '否', 1080, 367, 45, 28, 21);
-  text(s, '最后一片锁定后，完成当前关卡', 712, 552, 500, 77, 28);
-}
-// 6. Genuine cropped waveform, exact preview timer.
-{
-  const s = base('完整预览与共享游戏秒', 6, 'A：1990 ns START 后进入预览，B：11990 ns 进入 PLAY 并装载 30。两点相隔 500 个 50 MHz 输入时钟。DUT G_CLK_HZ=100，因此是 5 个缩参数逻辑秒，不是实物秒长的测量。硬件参数仍为 50000000。START 和关卡切换重装 second_phase。来源：game_ctrl.vhd、puzzle_game_top.vhd、figures/quartus_2026-10-18/preview.png、waveform_sources.json、deliverables/latex/quartus_wave_figures_final.tex。');
-  text(s, '重启和换关都从完整秒开始', 66, 122, 1136, 44, 31, { bold: true });
-  const p = await wavePanel(s, 'preview', [1085, 1726],
-    ['state_o', 'time_tens_o', 'time_ones_o', 'ce_game_1s_o', 'score_ones_o'], 66, 200, 1146);
-  eventBox(s, p, 1138.25, 'state_o'); eventBox(s, p, 1642.25, 'time_tens_o');
-  text(s, 'A  1990 ns，进入预览', 66, 526, 570, 43, 27, {bold: true});
-  text(s, 'B  11990 ns，进入 PLAY', 658, 526, 555, 43, 27, {bold: true});
-  text(s, '相隔 500 时钟，完整 5 个逻辑秒', 66, 582, 1136, 43, 29);
-  text(s, '原截图选行裁取，BCD 读数。缩参数验证，硬件每秒为 50000000 时钟', 66, 632, 1136, 33, 21, { color: G });
-  s.speakerNotes.text += '\n图中只选取状态、BCD倒计时、游戏秒与评分个位，并保持各原信号像素和时间轴的统一横向缩放。去掉Value-at游标快照列，避免将16.48 ns处的快照误当事件值。黑框分别定位预览入口与装载30的十位变化。来源：mac_work/data/wave_panel_layout.json、wave_annotation_evidence.json。';
-}
-// 7. Multiple-solution design + actual waveform.
-{
-  const s = base('多解确认', 7, '硬件不只比较一个固定答案，而是维护与已锁定拼片相容的完整目标解。共 216 个带编号和朝向的验证解；449 用例包含 432 正例、17 反例。68 是压缩 ROM 的解与槽位索引对条目，不能称 68 个不同姿态。A 1010 ns 首次锁定，B 3490 ns 第三次锁定并完成。来源：goal_solutions_pkg.vhd、piece_core.vhd、verify_goal_solutions.js、simulation/results/2026-10-18/multisolution_verification.json、figures/quartus_2026-10-18/multisolution.png。');
-  text(s, 'A  1010 ns，首次锁定', 66, 130, 1148, 42, 29, { bold: true });
-  const a = await wavePanel(s, 'multisolution', [1076, 1527],
-    ['lock_accepted_o', 'level_complete_o'], 66, 176, 1146, 290);
-  eventBox(s, a, 1266, 'lock_accepted_o');
-  text(s, 'B  3490 ns，第三次锁定并完成', 66, 363, 1148, 42, 29, { bold: true });
-  const b = await wavePanel(s, 'multisolution', [1678, 2040],
-    ['lock_accepted_o', 'level_complete_o'], 66, 407, 1146, 290);
-  eventBox(s, b, 1856, 'lock_accepted_o'); eventBox(s, b, 1856, 'level_complete_o');
-  text(s, '216 个编号／朝向解，449 个验证用例', 66, 636, 1136, 35, 25, { bold: true });
-  s.speakerNotes.text += '\n两窗选取同一组原始截图中的锁定与完成行。每窗保留原时间轴，统一缩放本窗全部信号，不重画波形。lock_accepted_o是20ns单周期脉冲，level_complete_o在完成后保持为1，不能称二者均为单周期脉冲。错误确认为0的证据仍保留在原VCD及报告。';
-}
-// 8. Piece-specific verification, independent test segments.
-{
-  const s = base('拼片功能仿真', 8, '这张图截取多个独立测试场景，不能称为单局连续操作。A 1570 ns 为合法动作，B 2270 ns 错误确认，C 9770 ns 正确锁定。测试时钟 50 MHz，20 ns 脉冲。来源：simulation/results/2026-10-18/；figures/quartus_2026-10-18/piece.png；waveform_sources.json；deliverables/latex/quartus_wave_figures_final.tex。');
-  text(s, 'A  合法动作，1570 ns', 66, 168, 430, 42, 28, { bold: true });
-  const a = await wavePanel(s, 'piece', [1136, 1507], ['move_accepted_o'], 66, 165, 1146, 420);
-  eventBox(s, a, 1226, 'move_accepted_o');
-  text(s, 'B  错误确认，2270 ns', 66, 325, 430, 42, 28, { bold: true });
-  const b = await wavePanel(s, 'piece', [1136, 1507], ['wrong_confirm_o'], 66, 322, 1146, 420);
-  eventBox(s, b, 1330, 'wrong_confirm_o');
-  text(s, 'C  正确锁定，9770 ns', 66, 482, 430, 42, 28, { bold: true });
-  const c = await wavePanel(s, 'piece', [2178, 2557], ['lock_accepted_o'], 66, 479, 1146, 420);
-  eventBox(s, c, 2448, 'lock_accepted_o');
-  text(s, '原截图选行裁取。50 MHz 功能仿真，三个事件来自独立测试场景', 66, 642, 1136, 34, 22, { color: G });
-  s.speakerNotes.text += '\n三个窗口仅放大相应输出和原时间轴。黑框定位20ns脉冲，各窗采用一致的内部横向缩放，未改动任何波形像素。波形源与裁切依据见 mac_work/data/wave_panel_layout.json、wave_annotation_evidence.json。';
-}
-// 9. Native display table. No synthetic GUI/hardware photo.
-{
-  const s = base('显示规则', 9, '数码管最终版本为按阶段消隐。PREVIEW 只显示 DISP7 和 DISP0；PLAY 只显示 DISP4、3 和 DISP0；WIN/LOSE 显示 DISP7、6 得分，DISP3、2 步数，DISP0 关卡。内部步数和评分仍然保留。PLAY 入场无选中全红，选中绿色，锁定黄色。来源：puzzle_game_top.vhd。');
-  table(s, [['阶段', '数码管内容', '其他位'],
-    ['PREVIEW', 'DISP7 预览倒计时\nDISP0 关卡', '消隐'],
-    ['PLAY', 'DISP4–3 剩余时间\nDISP0 关卡', '消隐'],
-    ['WIN／LOSE', 'DISP7–6 得分\nDISP3–2 步数，DISP0 关卡', '消隐']],
-    66, 152, 1146, 370, [235, 690, 221], 27);
-  text(s, '点阵颜色：未选中红色，选中绿色，锁定黄色', 66, 565, 1140, 51, 29, { bold: true });
-  text(s, 'PLAY 阶段内部计步与计分，结局显示累计结果', 66, 622, 1140, 33, 24, { color: G });
-}
-// 10. Native reproducible verification table.
-{
-  const s = base('验证覆盖', 10, '同源回归实际执行时间为 2026-10-18 23:45:49—23:52:33。六模块、多解、共享时基、UI、预览显示均通过。专项使用缩参数功能仿真，不能扩大为键盘到三级 WIN 的完整整机穷举。来源：evidence/simulation_rerun_2026-10-18.json，simulation/results/2026-10-18/，evidence/simulation_rerun_2026-10-18_reports/。');
-  table(s, [['测试范围', '数量', '结果'],
-    ['模块回归', '6 组', 'PASS'],
-    ['多解确认', '449 用例', 'PASS'],
-    ['共享时基', '400016 逐周期断言', 'PASS'],
-    ['交互 UI', '9 用例', 'PASS'],
-    ['预览／显示', '136 用例', 'PASS']],
-    66, 147, 1146, 426, [430, 480, 236], 28);
-  text(s, '2026-10-18 同源重新仿真，原始 VCD 和日志完整保留', 66, 613, 1136, 38, 24, { color: G });
-}
-// 11. Fitted result distinct from synthesis estimate, honest board evidence.
-{
-  const s = base('实现结果与上板验证', 11, '最终 Full Compilation 为 2026-10-12 14:25:18，0 errors、2 warnings。最终适配 1252 LE，综合估算 1276 LE，不可混淆。Fmax 51.95 MHz 对应周期 19.248 ns，内部 50 MHz 约束，setup +0.752 ns、hold +1.382 ns、failed paths 0。外部 I/O 延迟未约束。PV 和独立 V 均成功，用户记录三关手工检查正常并确认已线下向老师演示，未提供演示具体日期或照片。' + facts + ' 原始编译归档：evidence/final_build_2026-10-12/；最终 POF SHA256 AC82935AFC1C3D957AE3EA0A15F98C064D2A016B12A7FC8BDFAA82DE73933B01。');
-  text(s, '1252 / 1270 LE', 66, 141, 600, 75, 51, { bold: true });
-  text(s, '51.95 MHz', 725, 141, 490, 75, 51, { bold: true });
-  text(s, '最终适配占用，剩余 18 LE', 68, 229, 580, 37, 25, { color: G });
-  text(s, '内部主时钟约束 50 MHz', 727, 229, 480, 37, 25, { color: G });
-  table(s, [['检查', '结果'], ['编译', '0 errors，2 warnings'],
-    ['setup／hold slack', '+0.752 ns／+1.382 ns'], ['下载和独立校验', '均成功'],
-    ['三关手动测试', '正常，已线下演示']],
-    66, 302, 1146, 298, [470, 676], 27);
-  text(s, 'MAX II EPM1270T144C5，硬件基线 2026-10-12 14:25', 66, 626, 1100, 31, 23, { color: G });
-}
-// 12. Ending, factual and concise.
-{
-  const s = base('实验结论', 12, '主讲收束。三级拼图功能、完整预览、多解确认、评分显示均按当前代码实现，仿真和上板证据已有归档。当前硬件只剩 18 LE，新增功能先评估资源。老师演示完成来自用户确认，不推断评分或评语。' + facts);
-  text(s, '三级功能完成，已线下演示', 66, 186, 1146, 77, 52, { bold: true });
-  text(s, '独立重装秒相位，倒计时与扣分同拍', 70, 337, 1135, 56, 34);
-  text(s, '兼容多解的锁定判断，避免绑定唯一答案', 70, 424, 1135, 56, 34);
-  text(s, '资源余量 18 LE，后续扩展需先评估适配结果', 70, 536, 1135, 45, 29, { color: G });
-}
 // 13. Backup, editable key mapping and score.
 {
-  const s = base('备份：按键与评分', 13, 'START 可在 PREVIEW、PLAY、WIN、LOSE 和 STANDBY 重新开始，自检期间不响应。实际板面 KEY2 上移、KEY4 下移，以 keypad_ctrl 译码后的功能码为准。评分初值 99、步数初值 00。PLAY 合法移动或旋转增加一步、扣 1 分；ce_game_1s 有效且 level_complete 为 0 时再扣 1 分。两项条件同拍成立累计扣 2 分；本关完成事件同拍时免除该次秒扣分。步数饱和 99，分数下限 00，START 重置。来源：puzzle_game_pkg.vhd、keypad_ctrl.vhd、score_ctrl.vhd、puzzle_game_top.vhd。');
+  const s = base('备份：按键、评分与显示', 9, 'START 可在 PREVIEW、PLAY、WIN、LOSE 和 STANDBY 重新开始，自检期间不响应。实际板面 KEY2 上移、KEY4 下移，以 keypad_ctrl 译码后的功能码为准。评分初值 99、步数初值 00。PLAY 合法移动或旋转增加一步、扣 1 分；ce_game_1s 有效且 level_complete 为 0 时再扣 1 分。两项条件同拍成立累计扣 2 分；本关完成事件同拍时免除该次秒扣分。步数饱和 99，分数下限 00，START 重置。来源：puzzle_game_pkg.vhd、keypad_ctrl.vhd、score_ctrl.vhd、puzzle_game_top.vhd。');
   table(s, [['译码键', '功能', '译码键', '功能'], ['7', '开始／重启', '5', '选择'],
     ['2／8', '上／下', '4／6', '左／右'], ['0', '顺时针旋转', '9', '确认']],
-    66, 148, 1146, 273, [225, 348, 225, 348], 28);
-  text(s, '初始 99 分，合法动作扣 1 分，未完成时每秒再扣 1 分', 66, 465, 1140, 49, 28, { bold: true });
-  text(s, '动作与计时扣分叠加，最低 0 分，START 重置', 66, 535, 1140, 48, 28);
-  text(s, '板面 KEY2 上移、KEY4 下移，以功能译码为准', 66, 615, 1120, 37, 24, { color: G });
+    66, 148, 1146, 245, [225, 348, 225, 348], 28);
+  text(s, '初始 99 分，合法动作扣 1 分，未完成时每秒再扣 1 分', 66, 423, 1140, 49, 28, { bold: true });
+  text(s, '动作与计时扣分叠加，最低 0 分，START 重置', 66, 483, 1140, 48, 28);
+  text(s, '预览看秒数和关卡，游戏看剩余时间，结局看步数和得分', 66, 542, 1140, 40, 25);
+  text(s, '板面 KEY2 上移、KEY4 下移，以功能译码为准', 66, 598, 1120, 37, 24, { color: G });
+}
+
+// 10. Counts and one genuine raw waveform, reserved for questions.
+{
+  const s=base('备份：回归覆盖与锁定波形',10,'2026-10-18 23:45:49–23:52:33同源重新仿真。多解449用例=432正例+17异常/控制；216带编号/朝向答案各按正序、倒序。离线另核验4752顺序组合与18864前缀，不能混称全部经网表仿真。波形3490ns第三次锁定与完成同时有效，3510ns锁定脉冲归零，完成保持。该波形展示一个典型用例，并非主讲第5页A/B例子的并排测试。来源：simulation/results/2026-10-18/、figures/quartus_2026-10-18/multisolution.png、wave_annotation_evidence.json。');
+  table(s,[['测试范围','规模','结果'],['模块回归','6 组','PASS'],['多解确认','449 用例','PASS'],['共享时基','400016 断言','PASS'],['UI／预览显示','9／136 用例','PASS']],66,132,1146,270,[430,480,236],25);
+  text(s,'3490 ns：第三次锁定，完成标志同时有效',66,408,1146,36,26,{bold:true});
+  const wave=await wavePanel(s,'multisolution',[1678,2040],['lock_accepted_o','level_complete_o'],66,451,1146,375);
+  eventBox(s,wave,1856,'lock_accepted_o');eventBox(s,wave,1856,'level_complete_o');
+  text(s,'原始 Quartus 波形局部：锁定脉冲持续一拍，完成标志保持',66,657,1055,30,21,{color:G});
 }
 // 14. Backup: likely oral questions and validation boundaries.
 {
-  const s = base('备份：验证边界与设计取舍', 14, '供随机模块追问时使用。随机性来自 8 位固定种子 LFSR 和可解 ROM，布局与方向绑定，不是独立均匀随机旋转。确认判断维护几何可完成的前缀，不保证任意剩余拼片的无障碍移动路线。多解硬件验证涵盖全部编号解的正序和倒序两种锁定顺序，不是全部锁定顺序穷举。外部 I/O 延迟未约束，内部时序结果不能替代板端完整电气时序验证。来源：evidence/final_version_facts_2026-10-18.md、verify_goal_solutions.js、layout_loader.vhd、piece_core.vhd。');
+  const s = base('备份：设计取舍与适用范围', 11, '供随机模块追问时使用。随机性来自 8 位固定种子 LFSR 和可解 ROM，布局与方向绑定，不是独立均匀随机旋转。确认判断维护几何可完成的前缀，不保证任意剩余拼片的无障碍移动路线。多解硬件验证涵盖全部编号解的正序和倒序两种锁定顺序，不是全部锁定顺序穷举。外部 I/O 延迟未约束，内部时序结果不能替代板端完整电气时序验证。来源：evidence/final_version_facts_2026-10-18.md、verify_goal_solutions.js、layout_loader.vhd、piece_core.vhd。');
   table(s, [['问题', '本实验口径'],
     ['随机初态', '固定种子 LFSR，选择可解 ROM 布局'],
     ['多解确认', '几何前缀仍可完成，允许不同完整答案'],
@@ -353,61 +379,81 @@ const facts = '来源：evidence/final_version_facts_2026-10-18.md；deliverable
   text(s, '内部时序满足 50 MHz 约束，外部 I/O 延迟未约束', 66, 583, 1140, 46, 29, { color: G });
 }
 
-const oralNotes = [
-  "老师好，我介绍的题目是简易拼图游戏。系统在 MAX II 实验板上运行，用双色点阵显示图案，用矩阵键盘操作。下面重点说明拼片判断、计时方法以及验证结果。",
-  "游戏共三关，每关先预览五秒，再进入操作。前两关分别使用三片和四片，限时三十秒和四十秒。第三关限时五十秒，目标有矩形和紧凑十字两种。玩家通过选择、移动、旋转和确认完成拼图。",
-  "所有模块使用同一个五十兆赫时钟，以使能控制更新。状态控制器负责流程和可重装游戏秒，拼片核心负责动作与目标确认。评分同时接收游戏秒和合法动作，因此计时与按秒扣分在同一时钟沿更新。",
-  "流程包括自检、待机、预览、游戏、胜利和失败六个状态。前两关完成后自动进入下一关预览。错误确认或超时进入失败，开始键可以重新回到第一关并恢复计时与评分。",
-  "一次移动或旋转先形成候选位置，再检查边界和其他拼片。只有检查全部通过才更新状态并产生合法动作事件。非法动作保持原状，也不计步和扣移动分。",
-  "这里的重点是预览时间的起点。自由运行秒脉冲可能使第一次间隔不足一秒，所以开始和换关时都重装秒相位。波形中五百个输入时钟对应五个缩参数逻辑秒，硬件仍按每秒五千万拍运行。",
-  "多解确认会保留与已锁定结果兼容的完整目标解。只有兼容集合非空才允许锁定。A 是首次锁定，B 是第三次锁定并完成。黑框对应原始波形事件。锁定输出是单周期脉冲，完成输出则保持为一。",
-  "这张波形包含不同测试场景。A 是合法动作，B 是错误确认，C 是正确锁定。它们检验不同事件的输出条件，不能把这张拼接展示窗口理解为一局连续操作。",
-  "显示按阶段保留必要字段。预览显示剩余预览秒数和关卡，游戏显示剩余时间和关卡，结局显示分数和累计步数。点阵以红、绿、黄分别表示未选中、选中和已锁定。",
-  "十月十八日重新运行了模块及专项回归。多解四百四十九例、共享时基四十万零十六个断言，以及预览和显示专项均通过。这些测试有各自激励与缩时参数，覆盖范围以本页和备注为准。",
-  "最终硬件采用十月十二日十四点二十五分的构建，适配占一千二百五十二个逻辑单元，还剩十八个。已约束内部路径满足五十兆赫要求，外部输入输出延迟没有完整约束。最终镜像完成写入和独立校验，三关手工检查正常。",
-  "本实验完成三级拼图、完整预览、多解确认和评分显示，并已线下演示。实现上的主要收获是用明确事件连接模块，以及用独立测试检查规则。后续扩展前需要先评估十八个逻辑单元的余量。"
-];
-for (let i = 0; i < oralNotes.length; i++) {
-  const slide = deck.slides.items[i];
-  slide.speakerNotes.text = oralNotes[i] + "\n\n技术细节与来源：\n" + slide.speakerNotes.text;
-}
 
-// Write review evidence in the private build directory, never the output dir.
-for (const [index, slide] of deck.slides.items.entries()) {
-  const stem = `slide-${String(index + 1).padStart(2, '0')}`;
-  const preview = await deck.export({ slide, format: 'png', scale: 1.25 });
-  await fs.writeFile(path.join(RENDERS, `${stem}.png`), new Uint8Array(await preview.arrayBuffer()));
-  const layout = await slide.export({ format: 'layout' });
-  await fs.writeFile(path.join(TMP_DIR, `${stem}.layout.json`), await layout.text());
+const talk=[
+ {title:'题目',seconds:10,shortSeconds:10,
+  script:'老师好，我介绍的是基于 MAX II 的简易拼图游戏，重点说明动作判定、多解确认和完整预览计时。',
+  short:'老师好，我介绍简易拼图游戏，重点是动作判定、多解确认和预览计时。',
+  point:'介绍题目后翻页，不逐项读学号和班级。'},
+ {title:'游戏功能与操作过程',seconds:30,shortSeconds:20,
+  script:'游戏在八乘八双色点阵上运行，共三关，限时三十、四十和五十秒。每关先预览目标五秒，再选择、移动、旋转和确认拼片。看这组第一关回放：入场时全红，选中变绿，确认后变黄并锁定。前两关完成后自动换关。',
+  short:'游戏共三关，每关先预览五秒。玩家选择、移动、旋转并确认拼片，点阵以红、绿、黄表示未选中、选中和锁定。',
+  point:'从左到右指四帧，只解释颜色和操作顺序。图是规则回放，不称为实物录像。'},
+ {title:'核心控制与数据通路',seconds:35,shortSeconds:25,
+  script:'所有模块共用五十兆赫主时钟，低速扫描信号只作使能。框图中，控制器管理状态与游戏时间，拼片核心处理动作和确认，再把合法事件送给评分和音效。游戏秒也送到评分模块，保证倒计时与按秒扣分在同一时钟沿更新。这样可以分别检查一次操作的判断过程和后续响应。',
+  short:'全部模块共用五十兆赫时钟，扫描只作使能。控制器管理流程和时间，拼片核心处理操作，合法事件再驱动评分与音效。倒计时和按秒扣分共用游戏秒。',
+  point:'只指 game_ctrl、piece_core、score_ctrl 三处，不逐个念模块名。'},
+ {title:'动作检查与提交',seconds:45,shortSeconds:35,
+  script:'一次移动或旋转先形成候选坐标和方向，不立即改写当前状态。接着检查边界，并逐片比较像素是否碰撞。只有全部通过，才一次性提交更新，同时产生接受事件用于计步和扣动作分。否则局面保持不变。这些检查分周期执行，可以复用比较逻辑，适合当前逻辑单元紧张的器件。',
+  short:'移动和旋转先形成候选，边界和碰撞检查全部通过后才提交，并产生一次接受事件。失败则保持原状，不计步、不扣动作分。分周期检查能够复用比较逻辑。',
+  point:'先沿上方通过分支，再指下方保持分支。不要把非法动作说成游戏失败。'},
+ {title:'多解确认',seconds:55,shortSeconds:40,
+  script:'这是判定部分的重点。第一关共有十二种合法几何铺法，如果只比较固定答案，就会误拒绝其他正确结果。左边两种铺法中，黑色阶梯片位置相同，剩余两片的放法不同，所以锁定阶梯片后，两个答案都应保留。硬件每次确认都加入本次拼片条件，继续筛选兼容的完整解。筛选后集合非空才锁定，随后确认其他片时再缩小集合。它检查几何上能否补全，不执行在线移动路径规划。',
+  short:'第一关有十二种合法几何铺法。图中相同阶梯片锁定后，两种剩余铺法都应保留。每次确认都加入当前候选，筛选完整解集合，非空才锁定，为空则判错。这里检查几何补全，不计算移动路径。',
+  point:'先指两图共同的片1，再指出片3横放与竖放的区别，最后指右侧筛选流程。'},
+ {title:'完整预览与共享游戏秒',seconds:35,shortSeconds:25,
+  script:'计时的关键是起点。直接数自由运行秒脉冲，第一次间隔可能不足一秒。因此开始和自动换关时，都重装游戏秒相位。图中从 A 进入预览到 B 进入游戏，相隔五百个时钟，对应缩参数下的五个完整逻辑秒。硬件仍按五十兆赫计时，倒计时与按秒扣分共用这个使能。',
+  short:'自由运行秒脉冲可能使首次间隔不足一秒，因此开始和换关时重装秒相位。图中 A 到 B 是五个完整逻辑秒，采用缩参数验证；实际硬件仍按五十兆赫计时。',
+  point:'只指A、B与中间五段，不逐行解码总线，不把逻辑秒说成实物实测秒长。'},
+ {title:'实现结果与验证',seconds:30,shortSeconds:25,
+  script:'最终适配使用一千二百五十二个逻辑单元，还剩十八个，已约束内部路径满足五十兆赫要求。模块与专项回归通过，最终镜像完成写入及独立校验，三关实物检查正常，也已完成线下演示。设计重点就是检查后提交、多解兼容确认和秒相位重装。我的介绍结束，谢谢老师。',
+  short:'最终占用一千二百五十二个逻辑单元，剩余十八个，内部五十兆赫约束通过。仿真、镜像写入和独立校验通过，三关实物检查正常。以上是本设计的三个重点，谢谢老师。',
+  point:'先报占用，再概括验证，停在本页。备份页默认隐藏，追问再跳转。'}
+];
+if(talk.reduce((s,p)=>s+p.seconds,0)!==240 || talk.reduce((s,p)=>s+p.shortSeconds,0)!==180)throw new Error('Talk duration differs');
+for(let i=0;i<talk.length;i++){
+  const slide=deck.slides.items[i],p=talk[i];
+  slide.speakerNotes.text=`建议用时：${p.seconds} 秒。\n讲法：${p.script}\n\n指图与停顿：${p.point}\n\n3分钟压缩讲法：${p.short}\n\n技术说明与来源：\n${slide.speakerNotes.text}`;
+}
+for(const slide of deck.slides.items.slice(7))slide.speakerNotes.text='本页为隐藏备份，主讲在第7页结束。老师追问相关问题时再展示。\n\n'+slide.speakerNotes.text;
+let guide='题目4答辩讲解提纲（3–5分钟）\n\n建议按4分钟练习：前7页主讲，后4页为隐藏备份。正常放映跳过备份页。\n每页备注均包含完整讲法、指图位置和3分钟压缩讲法。\n\n';
+guide+='只抓三个重点：检查后提交、多解兼容确认、秒相位重装。\n用鼠标指图解释因果，不逐字读模块名、按键表或测试清单。\n\n';
+for(const [i,p] of talk.entries())guide+=`第${i+1}页 ${p.title}（${p.seconds}秒）\n${p.script}\n指图：${p.point}\n\n`;
+guide+='如果只给3分钟\n使用下面压缩讲法，仍讲前7页。时间为10、20、25、35、40、25、25秒，合计180秒。\n\n';
+for(const [i,p] of talk.entries())guide+=`第${i+1}页（${p.shortSeconds}秒）：${p.short}\n\n`;
+guide+='追问导航\n第8页：六状态及START优先级。\n第9页：按键、评分、分阶段显示。\n第10页：回归覆盖和原始锁定波形。\n第11页：随机性、几何补全、内部时序等适用范围。\n\n';
+guide+='操作建议\n在PowerPoint中使用演讲者视图查看备注。主讲在第7页收束；老师追问时右键选择“查看所有幻灯片”并选相应备份页，或直接输入页码后回车。换机后先试播，确认中文字体和隐藏页行为。\n\n';
+guide+='讲解时注意\n1. 非法移动不扣动作分，游戏按秒扣分仍可能发生。\n2. 集合必须加入本次候选后重新筛选，非空才允许锁定。\n3. 第一关12是几何铺法数，216是全部关卡带编号/朝向的验证答案数，68是ROM查询条目数。\n4. 波形是缩参数功能仿真，过程图是模型回放，都不称为新增实物测量。\n5. 内部50 MHz时序通过，外部I/O延迟未约束。\n6. 共享时基模块从152 LE降至54 LE，节约98 LE，不把它说成整机对照结果。\n';
+await fs.writeFile(path.join(workspaceDir,'mac_work/output/题目4答辩讲解提纲_3至5分钟.txt'),guide,'utf8');
+await fs.writeFile(path.join(TMP_DIR,'talk-plan.json'),JSON.stringify({mainSlides:7,backupSlides:4,seconds:240,shortSeconds:180,talk,partitions,compatible},null,2));
+
+for(const [index,slide] of deck.slides.items.entries()){
+  const stem=`slide-${String(index+1).padStart(2,'0')}`;
+  const preview=await deck.export({slide,format:'png',scale:1.25});
+  await fs.writeFile(path.join(RENDERS,`${stem}.png`),new Uint8Array(await preview.arrayBuffer()));
+  const layout=await slide.export({format:'layout'});
+  await fs.writeFile(path.join(TMP_DIR,`${stem}.layout.json`),await layout.text());
   console.log(`Rendered ${stem}`);
 }
-await fs.writeFile(path.join(TMP_DIR, 'presentation.proto.json'), JSON.stringify(deck.toProto()));
-const candidatePath = path.join(TMP_DIR, 'candidate.pptx');
-await (await PresentationFile.exportPptx(deck)).save(candidatePath);
-if (!process.argv.includes('--render-only')) {
-  const result = await finalizePresentation({
-    workspaceDir, candidatePath, finalPath: VALIDATED, pythonExecutable: RUNTIME_PYTHON,
-    integrityValidatorPath: path.join(SKILL_DIR, 'container_tools/inspect_presentation_package_integrity.py'),
-    layoutValidatorPath: path.join(SKILL_DIR, 'container_tools/inspect_presentation_layout_geometry.py'),
-    layoutArgs: ['--expected-slide-size-emu', '12192000,6858000', '--validate-bullet-geometry', '--validate-heading-fit',
-      '--require-native-table-slide', '2', '--require-native-table-slide', '9', '--require-native-table-slide', '10',
-      '--require-native-table-slide', '11', '--require-native-table-slide', '13', '--require-native-table-slide', '14'],
-    explicitTotalSlideCount: 14,
-    requiredNativeTableOwnerSlides: [2, 9, 10, 11, 13, 14],
-    requiredNativeChartOwnerSlides: [],
-    fontPolicy: { basis: 'design', families: [FONT, 'Arial'] },
-    verifyArtifactToolImport: true,
-    receiptPath: path.join(TMP_DIR, `final-${buildId}.validation.json`),
+await fs.writeFile(path.join(TMP_DIR,'presentation.proto.json'),JSON.stringify(deck.toProto()));
+const candidatePath=path.join(TMP_DIR,'candidate.pptx');
+await(await PresentationFile.exportPptx(deck)).save(candidatePath);
+if(!process.argv.includes('--render-only')){
+  const tableOwners=[7,9,10,11];
+  const result=await finalizePresentation({
+    workspaceDir,candidatePath,finalPath:VALIDATED,pythonExecutable:RUNTIME_PYTHON,
+    integrityValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_package_integrity.py'),
+    layoutValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_layout_geometry.py'),
+    layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--validate-heading-fit',...tableOwners.flatMap(n=>['--require-native-table-slide',String(n)])],
+    explicitTotalSlideCount:11,requiredNativeTableOwnerSlides:tableOwners,requiredNativeChartOwnerSlides:[],
+    fontPolicy:{basis:'design',families:[FONT,'Arial']},verifyArtifactToolImport:true,
+    receiptPath:path.join(TMP_DIR,`final-${buildId}.validation.json`),
   });
-  // The finalizer writes a fresh immutable revision, then copy the exact
-  // validated bytes to the requested canonical deliverable destination.
-  await fs.copyFile(result.finalPath, OUT);
-  const outputHash = createHash('sha256').update(await fs.readFile(OUT)).digest('hex');
-  if (outputHash !== result.finalSha256) throw new Error('Canonical copy hash mismatch');
-  await fs.writeFile(path.join(TMP_DIR, 'latest.validation.json'), JSON.stringify({
-    canonicalOutput: OUT, canonicalSha256: outputHash,
-    finalizerReceipt: result.receiptPath, validatedRevision: result.finalPath,
-    slideCount: 14, packageIntegrityPassed: true, layoutFindings: 0,
-  }, null, 2));
-  console.log(JSON.stringify({ finalPath: OUT, byteCount: result.byteCount, sha256: result.finalSha256, receiptPath: result.receiptPath }));
+  await fs.copyFile(result.finalPath,OUT);
+  const outputHash=createHash('sha256').update(await fs.readFile(OUT)).digest('hex');
+  if(outputHash!==result.finalSha256)throw new Error('Canonical copy hash mismatch');
+  await fs.writeFile(path.join(TMP_DIR,'latest.validation.json'),JSON.stringify({canonicalOutput:OUT,canonicalSha256:outputHash,
+    finalizerReceipt:result.receiptPath,validatedRevision:result.finalPath,slideCount:11,mainSlides:7,backupSlides:4,
+    packageIntegrityPassed:true,layoutFindings:0},null,2));
+  console.log(JSON.stringify({finalPath:OUT,byteCount:result.byteCount,sha256:result.finalSha256,receiptPath:result.receiptPath}));
 }
