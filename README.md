@@ -9,9 +9,9 @@
 2026-10-22已拉取Mac修订成果并在Windows本机继续优化，2026-10-23完成报告语言润色，2026-10-25按老师要求调整答辩为3–5分钟，2026-10-26丰富PPT视觉设计。当前报告为 **35页**，答辩PPT为 **7页主讲及4页隐藏备份**。最新源码和成品继续保存在 `mac_work/`，沿用原文件名。
 
 - [课程实验报告 PDF](mac_work/output/题目4课程实验报告_Mac修订.pdf)：参考 [academic-humanizer](https://github.com/AIScientists-Dev/academic-humanizer) 精简重复表述、拆分长句并核对结论依据；全部数字、公式、引用、表格和原始提示词保持一致。保留四组完整过程、48个关键帧及全部按键表，五组真实波形和十个放大窗。
-- [答辩 PPTX](mac_work/output/题目4答辩_Mac修订.pptx)：北邮蓝白版式与原校徽封面，技术流程图保持黑白，突出控制核心、两种合法铺法和原始波形事件。7页主讲按约4分钟准备，4页备份在正常放映中隐藏。逐页备注含完整讲法与3分钟压缩版，另附[讲解提纲](mac_work/output/题目4答辩讲解提纲_3至5分钟.txt)。
+- [答辩 PPTX](mac_work/output/题目4答辩_Mac修订.pptx)：北邮蓝白版式，第3–6页用最终VHDL原文讲解状态优先级、动作提交、多解门控与秒相位重装，保留文件名、原行号及省略说明，代码可编辑。7页主讲按约4分10秒准备，4页备份在正常放映中隐藏。逐页备注含完整讲法与3分钟压缩版，另附[讲解提纲](mac_work/output/题目4答辩讲解提纲_3至5分钟.txt)及[代码摘录来源](mac_work/data/defense_code_excerpts.json)。
 - [报告源码](mac_work/latex/final_lab_report.tex)、[跨平台报告构建](mac_work/tools/rebuild_report.py)、[Windows两项构建入口](mac_work/重新生成报告和PPT.ps1)及[Mac构建入口](mac_work/tools/rebuild_report.sh)。
-- [波形证据](mac_work/data/wave_annotation_evidence.json)、[裁切坐标](mac_work/data/wave_panel_layout.json)、[最新发布清单](mac_work/local_release_2026-10-26.json)及[接手说明](本机接手说明.txt)。
+- [波形证据](mac_work/data/wave_annotation_evidence.json)、[裁切坐标](mac_work/data/wave_panel_layout.json)、[最新发布清单](mac_work/local_release_2026-10-26_code.json)及[接手说明](本机接手说明.txt)。
 
 原始工程、POF、VCD 和 Quartus 截图保持不变。原始课程成品仍保留在 `output/`；历次本机报告备份位于 `mac_work/history/`。
 

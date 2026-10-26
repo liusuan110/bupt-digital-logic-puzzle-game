@@ -1,0 +1,202 @@
+{
+  "hardwareBuild": "2026-10-12T14:25:18+08:00",
+  "excerpts": [
+    {
+      "label": "PLAY事件优先级",
+      "file": "game_ctrl.vhd",
+      "sha256": "B8E63FEA74DB454F00BEE5245D9BE3E0FE75E64A436F4900EA02F90B12E83A7B",
+      "spans": [
+        [
+          127,
+          128
+        ],
+        [
+          142,
+          144
+        ],
+        [
+          151,
+          151
+        ]
+      ],
+      "rows": [
+        {
+          "line": 127,
+          "text": "                    when C_STATE_PLAY =>",
+          "display": "when C_STATE_PLAY =>"
+        },
+        {
+          "line": 128,
+          "text": "                        if level_complete_i = '1' then",
+          "display": "    if level_complete_i = '1' then"
+        },
+        {
+          "omitted": [
+            129,
+            141
+          ]
+        },
+        {
+          "line": 142,
+          "text": "                        elsif level_failed_i = '1' then",
+          "display": "    elsif level_failed_i = '1' then"
+        },
+        {
+          "line": 143,
+          "text": "                            state_reg <= C_STATE_LOSE;",
+          "display": "        state_reg <= C_STATE_LOSE;"
+        },
+        {
+          "line": 144,
+          "text": "                        elsif game_second_tick = '1' then",
+          "display": "    elsif game_second_tick = '1' then"
+        },
+        {
+          "omitted": [
+            145,
+            150
+          ]
+        },
+        {
+          "line": 151,
+          "text": "                        end if;",
+          "display": "    end if;"
+        }
+      ]
+    },
+    {
+      "label": "合法动作提交",
+      "file": "piece_core.vhd",
+      "sha256": "357729523D67298F7879E052A65049713D5D59087A3896E442A8B39A83727FAE",
+      "spans": [
+        [
+          393,
+          396
+        ],
+        [
+          400,
+          401
+        ]
+      ],
+      "rows": [
+        {
+          "line": 393,
+          "text": "                    elsif commit_allowed_reg = '1' then",
+          "display": "elsif commit_allowed_reg = '1' then"
+        },
+        {
+          "line": 394,
+          "text": "                        move_accepted_reg <= '1';",
+          "display": "    move_accepted_reg <= '1';"
+        },
+        {
+          "line": 395,
+          "text": "                        case commit_piece_reg is",
+          "display": "    case commit_piece_reg is"
+        },
+        {
+          "line": 396,
+          "text": "                            when 0 => p0_x <= commit_x_reg; p0_y <= commit_y_reg; p0_o <= commit_o_reg;",
+          "display": "        when 0 => p0_x <= commit_x_reg; p0_y <= commit_y_reg; p0_o <= commit_o_reg;"
+        },
+        {
+          "omitted": [
+            397,
+            399
+          ]
+        },
+        {
+          "line": 400,
+          "text": "                        end case;",
+          "display": "    end case;"
+        },
+        {
+          "line": 401,
+          "text": "                    end if;",
+          "display": "end if;"
+        }
+      ]
+    },
+    {
+      "label": "多解集合非空门控",
+      "file": "piece_core.vhd",
+      "sha256": "357729523D67298F7879E052A65049713D5D59087A3896E442A8B39A83727FAE",
+      "spans": [
+        [
+          439,
+          443
+        ]
+      ],
+      "rows": [
+        {
+          "line": 439,
+          "text": "                                    if next_solutions = \"000000000000\" then",
+          "display": "if next_solutions = \"000000000000\" then"
+        },
+        {
+          "line": 440,
+          "text": "                                        commit_allowed_reg <= '0';",
+          "display": "    commit_allowed_reg <= '0';"
+        },
+        {
+          "line": 441,
+          "text": "                                    else",
+          "display": "else"
+        },
+        {
+          "line": 442,
+          "text": "                                        commit_allowed_reg <= '1';",
+          "display": "    commit_allowed_reg <= '1';"
+        },
+        {
+          "line": 443,
+          "text": "                                    end if;",
+          "display": "end if;"
+        }
+      ]
+    },
+    {
+      "label": "游戏秒重装和递减",
+      "file": "game_ctrl.vhd",
+      "sha256": "B8E63FEA74DB454F00BEE5245D9BE3E0FE75E64A436F4900EA02F90B12E83A7B",
+      "spans": [
+        [
+          70,
+          75
+        ]
+      ],
+      "rows": [
+        {
+          "line": 70,
+          "text": "                second_phase <= G_CLK_HZ - 1;",
+          "display": "    second_phase <= G_CLK_HZ - 1;"
+        },
+        {
+          "line": 71,
+          "text": "            elsif second_phase = 0 then",
+          "display": "elsif second_phase = 0 then"
+        },
+        {
+          "line": 72,
+          "text": "                second_phase <= G_CLK_HZ - 1;",
+          "display": "    second_phase <= G_CLK_HZ - 1;"
+        },
+        {
+          "line": 73,
+          "text": "            else",
+          "display": "else"
+        },
+        {
+          "line": 74,
+          "text": "                second_phase <= second_phase - 1;",
+          "display": "    second_phase <= second_phase - 1;"
+        },
+        {
+          "line": 75,
+          "text": "            end if;",
+          "display": "end if;"
+        }
+      ]
+    }
+  ]
+}

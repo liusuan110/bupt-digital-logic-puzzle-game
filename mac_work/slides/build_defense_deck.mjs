@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const workspaceDir = path.resolve(here, '../..');
-const TMP_DIR = path.join(workspaceDir, 'tmp/rich_defense_2026-10-26');
+const TMP_DIR = path.join(workspaceDir, 'tmp/code_defense_2026-10-26');
 const runtimeRoot = path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies');
 const skillRoot = path.join(os.homedir(), '.codex/plugins/cache/openai-primary-runtime/presentations');
 const versions = await fs.readdir(skillRoot);
@@ -33,6 +33,9 @@ const installedFonts = new Set(GlobalFonts.families.map(f => f.family));
 const chosenFont = process.env.CODEX_PRESENTATION_FONT || ['Microsoft YaHei', 'Hiragino Sans GB', 'PingFang SC'].find(f => installedFonts.has(f));
 if (!chosenFont) throw new Error('No supported Chinese presentation font installed');
 const FONT = resolvePresentationFont({ fontFamily: chosenFont });
+const monoFamily=['Consolas','Menlo','Courier New'].find(f=>installedFonts.has(f));
+if(!monoFamily)throw new Error('No monospace code font');
+const CODEFONT=resolvePresentationFont({fontFamily:monoFamily});
 const W = 1280, H = 720;
 const OUT = path.join(workspaceDir, 'mac_work/output/题目4答辩_Mac修订.pptx');
 const buildId = new Date().toISOString().replace(/[^0-9]/g, '');
@@ -176,6 +179,61 @@ function eventBox(slide, panel, rawX, rowName, halfWidth = 8) {
 const facts = '来源：evidence/final_version_facts_2026-10-18.md；deliverables/latex/actual_design_scheme.tex。';
 
 
+
+// Read code directly from the frozen final RTL. No hand-written VHDL substitutes.
+const codeEvidence=[];
+const frozenBuild=JSON.parse(await fs.readFile(path.join(workspaceDir,'evidence/preview_display_fix_build_2026-10-12.json'),'utf8'));
+async function codeExcerpt(file,spans,label) {
+  const bytes=await fs.readFile(path.join(workspaceDir,file));
+  const hash=createHash('sha256').update(bytes).digest('hex').toUpperCase();
+  if(hash!==frozenBuild.sourceSha256[file])throw new Error(`RTL hash differs: ${file}`);
+  const lines=bytes.toString('utf8').split(/\r?\n/),rows=[];
+  let previous=0;
+  for(const [a,b] of spans){
+    if(previous&&a>previous+1)rows.push({omitted:[previous+1,a-1]});
+    for(let n=a;n<=b;n++)rows.push({line:n,text:lines[n-1]});
+    previous=b;
+  }
+  const indent=Math.min(...rows.filter(r=>r.text?.trim()).map(r=>r.text.match(/^ */)[0].length));
+  for(const row of rows)if(row.text!==undefined)row.display=row.text.slice(indent).trimEnd();
+  codeEvidence.push({label,file,sha256:hash,spans,rows});
+  return {file,rows,spans};
+}
+function codePanel(slide,excerpt,x,y,w,h,title,context,highlights=[],size=22,lineH=29) {
+  text(slide,title,x,y,w,33,24,{bold:true,color:NAVY});
+  const top=y+41, maxChars=Math.floor((w-86)/(size*0.56));
+  const display=[];
+  for(const row of excerpt.rows){
+    if(row.omitted){display.push({gap:`${row.omitted[0]}–${row.omitted[1]} 行省略`});continue;}
+    let rest=row.display,first=true;
+    if(rest.length>maxChars && rest.includes('; ')) {
+      const parts=rest.split(/(?<=;)\s+/);
+      const continuation=' '.repeat(Math.max(2,rest.indexOf('=>')+3));
+      for(const [i,part] of parts.entries())display.push({line:i===0?row.line:'',
+        text:i===0?part:continuation+part.trimStart(),highlight:highlights.includes(row.line)});
+      continue;
+    }
+    while(rest.length>maxChars){
+      let cut=rest.lastIndexOf(' ',maxChars);
+      if(cut<10)cut=maxChars;
+      display.push({line:first?row.line:'',text:rest.slice(0,cut),highlight:highlights.includes(row.line)});
+      rest='  '+rest.slice(cut).trimStart();first=false;
+    }
+    display.push({line:first?row.line:'',text:rest,highlight:highlights.includes(row.line)});
+  }
+  const contentH=display.length*lineH;
+  if(contentH+97>h)throw new Error(`Code panel too short: ${title} needs ${contentH+97}, has ${h}`);
+  slide.shapes.add({geometry:'rect',name:`源码背景 ${excerpt.file}`,position:{left:x,top,width:w,height:contentH+16},fill:PALE,line:{fill:RULE,width:0.8}});
+  for(const [i,row] of display.entries()){
+    const yy=top+8+i*lineH;
+    if(row.gap){text(slide,row.gap,x+54,yy,w-70,lineH,18,{color:G});continue;}
+    text(slide,String(row.line),x+9,yy+2,37,lineH,16,{font:CODEFONT,color:G,align:'right'});
+    text(slide,row.text,x+59,yy,w-71,lineH+1,size,{font:CODEFONT,color:row.highlight?NAVY:K,bold:row.highlight,name:`源码 ${excerpt.file}:${row.line}`});
+  }
+  text(slide,context,x,top+contentH+20,w,30,18,{color:G});
+  slide.speakerNotes.text+=`\n源码摘录：${excerpt.file}，行号${excerpt.spans.map(p=>p.join('–')).join('、')}。仅去公共缩进并按版面软换行，非连续处显示省略行号。`;
+}
+
 // Native data diagrams are derived from the final ROM and verified replay rows.
 function dataCell(slide, x, y, size, fill, label = '', ink = K, edge = '#999999') {
   const shape = slide.shapes.add({geometry: 'rect', name: `数据格 ${label}`,
@@ -267,85 +325,86 @@ if(JSON.stringify(compatible)!=='[1,2]')throw new Error('Compatible solution set
 // 3. Native editable system diagram.
 {
   const s = base('核心控制与数据通路', 3, '本页是核心通路，外围驱动、音效和公共使能扇出省略。完整总体框图见 figures/system_architecture_current.svg。顶层使用一个 50 MHz 主时钟，SW7 为复位与输出门控。tick_gen 产生扫描和自检使能，game_ctrl 独立维护重装游戏秒相位。game_ctrl 的 ce_game_1s 同时送倒计时和 score_ctrl。布局在进入预览时锁存，拼片在进入 PLAY 时加载。piece_core 的 level_complete 和 wrong_confirm 反馈给 game_ctrl。' + facts + ' 代码：puzzle_game_top.vhd、tick_gen.vhd、game_ctrl.vhd、layout_loader.vhd、piece_core.vhd、goal_solutions_pkg.vhd、score_ctrl.vhd、buzzer_ctrl.vhd。');
-  const keys = node(s, '按键\nkeypad_ctrl', 64, 210, 300, 86);
-  const game = node(s, '状态与计时\ngame_ctrl', 485, 210, 310, 86,25,'rect',{fill:K,ink:WHITE,bold:true});
-  const layout = node(s, '可解初态\nlayout_loader', 905, 210, 310, 86);
-  const rom = node(s, '目标解常量包\ngoal_solutions_pkg', 64, 445, 300, 100, 23);
-  const piece = node(s, '拼片／多解确认\npiece_core', 485, 445, 310, 100,26,'rect',{bold:true,lineWidth:3});
-  const score = node(s, '步数／评分\nscore_ctrl', 905, 445, 310, 100);
-  connect(s, keys, game);
-  polyArrow(s, [[214, 296], [214, 351], [430, 351], [430, 465], [485, 465]]);
-  connect(s, game, layout);
-  connect(s, rom, piece);
-  polyArrow(s, [[1060, 296], [1060, 360], [750, 360], [750, 445]]);
-  polyArrow(s, [[600, 296], [600, 445]]);
-  polyArrow(s, [[690, 445], [690, 296]]);
-  connect(s, piece, score);
-  text(s, '50 MHz 单主时钟，SW7 复位与门控', 66, 125, 1120, 35, 25, { color: G });
-  polyArrow(s, [[640, 210], [640, 182], [1235, 182], [1235, 590], [1060, 590], [1060, 545]]);
-  text(s, 'ce_game_1s', 888, 144, 320, 31, 22);
-  text(s, '动作／完成', 800, 452, 102, 31, 18);
-  text(s, '状态／关卡', 456, 366, 140, 33, 20);
-  text(s, '完成／错误', 697, 313, 160, 33, 20);
-  text(s, '布局／方向／图案', 914, 369, 300, 34, 22);
 
-  text(s, '同一游戏秒驱动倒计时与评分，合法事件驱动后续响应', 66, 621, 1135, 39, 27, { color: NAVY });
+  text(s,'单时钟连接模块，if / elsif 明确事件优先级',66,128,1148,47,32,{bold:true});
+  const keys=node(s,'按键事件',66,216,170,74,24);
+  const game=node(s,'状态与计时\ngame_ctrl',310,216,210,74,23,'rect',{fill:K,ink:WHITE,bold:true});
+  const rom=node(s,'完整解查询',66,385,170,82,23);
+  const piece=node(s,'拼片核心\npiece_core',310,385,210,82,24,'rect',{bold:true,lineWidth:3});
+  const score=node(s,'评分与音效',66,518,170,65,23);
+  connect(s,keys,game);connect(s,rom,piece);
+  polyArrow(s,[[151,290],[151,326],[268,326],[268,403],[310,403]]);
+  polyArrow(s,[[376,290],[376,385]]);
+  polyArrow(s,[[470,385],[470,290]]);
+  polyArrow(s,[[416,467],[416,550],[236,550]]);
+  text(s,'状态',321,331,71,30,18);
+  text(s,'完成／错误',413,331,124,30,18);
+  text(s,'状态与游戏秒另送评分／音效',66,611,468,48,24,{color:NAVY});
+  const code=await codeExcerpt('game_ctrl.vhd',[[127,128],[142,144],[151,151]],'PLAY事件优先级');
+  codePanel(s,code,571,204,641,361,'game_ctrl.vhd：PLAY 分支','外层 START 优先；此处省略换关和 BCD 更新分支',[128,142,144],22,29);
+  text(s,'完成优先，避免同拍超时覆盖有效过关',571,603,641,56,27,{bold:true,color:NAVY});
+  s.speakerNotes.text+='\n本页左图为缩略通路，省略扫描、布局和游戏秒扇出。评分与音效收到各自所需的合法动作、锁定与状态信息；游戏秒仍同步送评分。PLAY优先级先完成再错误再计时，外层START更高。';
+
 }
-
 // 4. Candidate state and checked commit, native black-and-white diagram.
 {
   const s=base('动作检查与提交',4,'piece_core对移动和旋转先形成候选坐标/方向，边界检查后串行比较局部像素与其余片。全部通过才提交并输出单周期move_accepted。越界或碰撞保持原状态，不计移动步数、不扣动作分，但游戏秒扣分仍可能发生。忙态忽略额外拼片键；复位、退出PLAY、重装关卡取消未提交检查。来源：piece_core.vhd、score_ctrl.vhd。');
-  text(s,'候选位置通过检查后，才写回拼片状态',66,130,1148,50,34,{bold:true});
-  const a=node(s,'形成候选\n坐标与方向',66,245,260,90,28);
-  const b=node(s,'边界合法\n且无碰撞？',467,220,330,140,27,'diamond');
-  const c=node(s,'提交更新\n产生接受事件',950,245,265,90,28,'rect',{fill:K,ink:WHITE,bold:true});
-  const d=node(s,'保持原状态',467,450,330,85,28);
-  connect(s,a,b);connect(s,b,c);connect(s,b,d,'bottom','top');
-  text(s,'通过',831,248,95,34,25);
-  text(s,'不通过',650,392,140,36,25);
-  text(s,'分周期执行\n复用比较逻辑',885,398,330,90,29,{color:NAVY});
-  text(s,'非法动作保持原状，不计步、不扣动作分',66,588,1148,48,32,{bold:true,color:NAVY});
+
+  text(s,'检查与提交分开，平移和旋转共用同一提交路径',66,128,1148,47,32,{bold:true});
+  const a=node(s,'形成候选\n坐标与方向',66,216,240,73,24);
+  const b=node(s,'边界合法\n无碰撞？',66,355,240,104,23,'diamond');
+  const c=node(s,'更新状态\n发出接受事件',348,369,185,79,23,'rect',{fill:K,ink:WHITE,bold:true});
+  const d=node(s,'保持原状态',66,532,240,63,24);
+  connect(s,a,b,'bottom','top');connect(s,b,c);connect(s,b,d,'bottom','top');
+  text(s,'通过',303,368,44,30,20);
+  text(s,'不通过',195,490,120,30,20);
+  const code=await codeExcerpt('piece_core.vhd',[[393,396],[400,401]],'合法动作提交');
+  codePanel(s,code,571,204,641,387,'piece_core.vhd：合法动作提交','外层 commit_pending=1；摘录拼片 0，其余同类分支省略',[393,394,396],22,28);
+  text(s,'一次提交对应一次计步事件',571,613,641,44,28,{bold:true,color:NAVY});
+  text(s,'非法动作不计步、不扣动作分',66,624,468,35,24,{color:NAVY});
+
 }
 // 5. Two real ROM partitions share the first locked piece.
 {
   const s=base('多解确认',5,'第一关目标是x=2..4、y=2..5，12种几何铺法。展示最终ROM索引1与2，二者阶梯片均为(2,2,1)，固定该片后兼容集合恰为{1,2}。A中L片(2,4,1)、直条(4,3,1)；B中L片(3,3,1)、直条(2,5,0)。进一步确认L片只保留对应一个完整解。示意为目标局部网格，数字是拼片号，黑色突出共同片1，非真实点阵颜色或新仿真波形。加入本次候选后筛选完整解，非空才锁定，为空则错误确认。保证几何可补全，不保证在线移动路线。来源：goal_solutions_pkg.vhd:46–80、piece_core.vhd:381–443、verify_goal_solutions.js。');
-  text(s,'同一目标允许多种完整铺法',66,128,1148,48,34,{bold:true});
-  text(s,'铺法 A',104,204,215,41,29,{bold:true,align:'center',color:NAVY});
-  text(s,'铺法 B',399,204,215,41,29,{bold:true,align:'center',color:NAVY});
-  partition(s,partitions[0],110,258,67);
-  partition(s,partitions[1],405,258,67);
-  text(s,'锁定相同的片 1，仍保留 A、B 两种答案',66,551,610,49,27,{bold:true});
-  rule(s,700,201,700,576);
-  text(s,'初始候选',756,205,430,36,24,{color:G});
-  text(s,'12',755,250,205,91,76,{bold:true,font:'Arial'});
-  text(s,'种完整铺法',917,286,282,43,29);
-  polyArrow(s,[[799,352],[799,405]]);
-  text(s,'加入片 1 的锁定条件',838,359,362,40,25);
-  text(s,'2',755,423,205,91,76,{bold:true,font:'Arial'});
-  text(s,'种仍兼容：A、B',858,461,344,43,29);
-  text(s,'每次确认：筛选后非空才锁定，为空则判错',66,611,1140,47,31,{bold:true,color:NAVY});
-  text(s,'目标局部示意，数字为拼片编号',66,666,1000,28,19,{color:G});
+
+  text(s,'加入本次拼片后，仍需存在兼容的完整目标解',66,128,1148,47,32,{bold:true});
+  text(s,'铺法 A',80,214,205,39,27,{bold:true,align:'center',color:NAVY});
+  text(s,'铺法 B',340,214,205,39,27,{bold:true,align:'center',color:NAVY});
+  partition(s,partitions[0],100,266,55);
+  partition(s,partitions[1],360,266,55);
+  text(s,'相同的片 1，允许两种不同补全',66,526,478,77,27,{bold:true});
+  text(s,'12 种初始铺法，锁定片 1 后仍有 2 种',571,204,641,50,28,{bold:true,color:NAVY});
+  const code=await codeExcerpt('piece_core.vhd',[[439,443]],'多解集合非空门控');
+  codePanel(s,code,571,283,641,245,'piece_core.vhd：候选集合判定','next_solutions 已包含本次匹配；扫描全部有效解后判断',[439,440,442],22,28);
+  text(s,'全零则拒绝，非零才进入锁定提交',571,559,641,76,28,{bold:true,color:NAVY});
+  text(s,'目标局部示意，数字为拼片编号',66,649,480,28,19,{color:G});
+  s.speakerNotes.text+='\n第439行运行在最后一个解已比较完成之后。next_solutions包含当拍最终结果；此处仅设置下一阶段的提交许可，实际锁定在提交周期发生。';
+
 }
 // 6. Genuine cropped waveform, exact preview timer.
 {
   const s = base('完整预览与共享游戏秒', 6, 'A：1990 ns START 后进入预览，B：11990 ns 进入 PLAY 并装载 30。两点相隔 500 个 50 MHz 输入时钟。DUT G_CLK_HZ=100，因此是 5 个缩参数逻辑秒，不是实物秒长的测量。硬件参数仍为 50000000。START 和关卡切换重装 second_phase。来源：game_ctrl.vhd、puzzle_game_top.vhd、figures/quartus_2026-10-18/preview.png、waveform_sources.json、deliverables/latex/quartus_wave_figures_final.tex。');
-  text(s, '重启和换关都从完整秒开始', 66, 122, 1136, 44, 31, { bold: true });
-  const p = await wavePanel(s, 'preview', [1085, 1726],
-    ['state_o', 'time_tens_o', 'time_ones_o', 'ce_game_1s_o', 'score_ones_o'], 66, 200, 1146);
-  eventBox(s, p, 1138.25, 'state_o'); eventBox(s, p, 1642.25, 'time_tens_o');
-  text(s,'A',p.x(1138.25)-12,171,32,29,24,{bold:true,color:NAVY});
-  text(s,'B',p.x(1642.25)-12,171,32,29,24,{bold:true,color:NAVY});
-  const spanY=p.bottom+13;
-  rule(s,p.x(1138.25),spanY,p.x(1642.25),spanY,K,1.5);
-  rule(s,p.x(1138.25),spanY-9,p.x(1138.25),spanY+4,K,1.5);
-  rule(s,p.x(1642.25),spanY-9,p.x(1642.25),spanY+4,K,1.5);
-  text(s,'500 时钟，完整 5 个逻辑秒',340,spanY+12,860,44,31,{bold:true,color:NAVY,align:'center'});
-  text(s,'A  1990 ns，进入预览',66,568,570,43,26,{bold:true});
-  text(s,'B  11990 ns，进入 PLAY',658,568,555,43,26,{bold:true});
-  text(s,'原截图选行裁取，BCD 读数。缩参数验证，硬件每秒为 50000000 时钟',66,633,1136,33,21,{color:G});
-  s.speakerNotes.text += '\n图中只选取状态、BCD倒计时、游戏秒与评分个位，并保持各原信号像素和时间轴的统一横向缩放。去掉Value-at游标快照列，避免将16.48 ns处的快照误当事件值。黑框分别定位预览入口与装载30的十位变化。来源：mac_work/data/wave_panel_layout.json、wave_annotation_evidence.json。';
-}
 
+  const p=await wavePanel(s,'preview',[1085,1726],['state_o','time_tens_o','time_ones_o','ce_game_1s_o','score_ones_o'],66,170,980,240);
+  eventBox(s,p,1138.25,'state_o');eventBox(s,p,1642.25,'time_tens_o');
+  text(s,'A',p.x(1138.25)-12,141,32,28,23,{bold:true,color:NAVY});
+  text(s,'B',p.x(1642.25)-12,141,32,28,23,{bold:true,color:NAVY});
+  const spanY=p.bottom+8;
+  rule(s,p.x(1138.25),spanY,p.x(1642.25),spanY,K,1.4);
+  rule(s,p.x(1138.25),spanY-7,p.x(1138.25),spanY+4,K,1.4);
+  rule(s,p.x(1642.25),spanY-7,p.x(1642.25),spanY+4,K,1.4);
+  text(s,'500 拍',1045,spanY-15,168,32,22,{bold:true,color:NAVY});
+  const code=await codeExcerpt('game_ctrl.vhd',[[70,75]],'游戏秒重装和递减');
+  codePanel(s,code,66,418,690,255,'game_ctrl.vhd：重装与逐拍递减','第70行承接 START、关卡结束等重装条件，完整条件见备注',[70,72,74],22,26);
+  text(s,'5 个完整逻辑秒',801,439,411,48,34,{bold:true,color:NAVY});
+  text(s,'A 1990 ns   B 11990 ns',801,501,411,38,24,{bold:true});
+  text(s,'仿真 G_CLK_HZ = 100',801,549,411,36,22,{color:G});
+  text(s,'硬件每秒 50,000,000 拍',801,593,411,36,22,{color:G});
+  text(s,'原始波形局部，缩参数功能仿真',801,637,411,28,18,{color:G});
+  s.speakerNotes.text+='\n摘录70–75行：70行的前置条件是START（自检除外）、PLAY完成或失败、以及不在PREVIEW/PLAY等情况；71行以后表示到零重装或继续递减。56–58行生成game_second_tick并输出ce_game_1s_o，顶层连接评分。完整65–75行写入备注：\n'+(await fs.readFile(path.join(workspaceDir,'game_ctrl.vhd'),'utf8')).split(/\r?\n/).slice(64,75).join('\n');
+
+}
 // 7. Finish here during the timed talk. Backup slides are hidden.
 {
   const s=base('实现结果与验证',7,'最终Full Compilation：2026-10-12 14:25:18，0 errors、2 warnings。Fitter占用1252/1270 LE，综合估算1276 LE。Fmax 51.95 MHz、period19.248ns、setup+0.752ns、hold+1.382ns，受约束内部路径失败0。外部I/O延迟未约束。共享时基模块由152 LE/73寄存器降为54 LE/29寄存器，节约98 LE/44寄存器。PV与独立V均成功，三关手工检查正常，已线下向老师演示。来源：evidence/final_build_2026-10-12/、evidence/preview_display_fix_build_2026-10-12.json、最终PV/V日志。');
@@ -422,34 +481,34 @@ const talk=[
   script:'游戏在八乘八双色点阵上运行，共三关，限时三十、四十和五十秒。每关先预览目标五秒，再选择、移动、旋转和确认拼片。看这组第一关回放：入场时全红，选中变绿，确认后变黄并锁定。前两关完成后自动换关。',
   short:'游戏共三关，每关先预览五秒。玩家选择、移动、旋转并确认拼片，点阵以红、绿、黄表示未选中、选中和锁定。',
   point:'从左到右指四帧，只解释颜色和操作顺序。图是规则回放，不称为实物录像。'},
- {title:'核心控制与数据通路',seconds:35,shortSeconds:25,
-  script:'所有模块共用五十兆赫主时钟，低速扫描信号只作使能。框图中，控制器管理状态与游戏时间，拼片核心处理动作和确认，再把合法事件送给评分和音效。游戏秒也送到评分模块，保证倒计时与按秒扣分在同一时钟沿更新。这样可以分别检查一次操作的判断过程和后续响应。',
+ {title:'核心控制与数据通路',seconds:30,shortSeconds:25,
+  script:'所有模块共用五十兆赫主时钟。左图概括控制、拼片和评分之间的关系。右侧是真实状态代码，if和elsif的顺序规定了完成、错误、秒计时的优先级，避免过关与超时同拍时误判失败。开始键在外层优先处理。',
   short:'全部模块共用五十兆赫时钟，扫描只作使能。控制器管理流程和时间，拼片核心处理操作，合法事件再驱动评分与音效。倒计时和按秒扣分共用游戏秒。',
-  point:'只指 game_ctrl、piece_core、score_ctrl 三处，不逐个念模块名。'},
+  point:'先指控制器与拼片核心，再指128、142、144行，解释if/elsif优先级，不逐行读代码。'},
  {title:'动作检查与提交',seconds:45,shortSeconds:35,
   script:'一次移动或旋转先形成候选坐标和方向，不立即改写当前状态。接着检查边界，并逐片比较像素是否碰撞。只有全部通过，才一次性提交更新，同时产生接受事件用于计步和扣动作分。否则局面保持不变。这些检查分周期执行，可以复用比较逻辑，适合当前逻辑单元紧张的器件。',
   short:'移动和旋转先形成候选，边界和碰撞检查全部通过后才提交，并产生一次接受事件。失败则保持原状，不计步、不扣动作分。分周期检查能够复用比较逻辑。',
-  point:'先沿上方通过分支，再指下方保持分支。不要把非法动作说成游戏失败。'},
+  point:'先指边界/碰撞检查，再指393、394行。commit_allowed许可后才提交；move_accepted把动作与评分、音效连接起来。'},
  {title:'多解确认',seconds:55,shortSeconds:40,
   script:'这是判定部分的重点。第一关共有十二种合法几何铺法，如果只比较固定答案，就会误拒绝其他正确结果。左边两种铺法中，黑色阶梯片位置相同，剩余两片的放法不同，所以锁定阶梯片后，两个答案都应保留。硬件每次确认都加入本次拼片条件，继续筛选兼容的完整解。筛选后集合非空才锁定，随后确认其他片时再缩小集合。它检查几何上能否补全，不执行在线移动路径规划。',
   short:'第一关有十二种合法几何铺法。图中相同阶梯片锁定后，两种剩余铺法都应保留。每次确认都加入当前候选，筛选完整解集合，非空才锁定，为空则判错。这里检查几何补全，不计算移动路径。',
-  point:'先指两图共同的片1，再指出片3横放与竖放的区别，最后指右侧筛选流程。'},
- {title:'完整预览与共享游戏秒',seconds:35,shortSeconds:25,
+  point:'先指两图共同的片1，再指出片3横竖放置的区别；最后指439–442行，全零拒绝，非零才允许后续锁定。'},
+ {title:'完整预览与共享游戏秒',seconds:55,shortSeconds:25,
   script:'计时的关键是起点。直接数自由运行秒脉冲，第一次间隔可能不足一秒。因此开始和自动换关时，都重装游戏秒相位。图中从 A 进入预览到 B 进入游戏，相隔五百个时钟，对应缩参数下的五个完整逻辑秒。硬件仍按五十兆赫计时，倒计时与按秒扣分共用这个使能。',
   short:'自由运行秒脉冲可能使首次间隔不足一秒，因此开始和换关时重装秒相位。图中 A 到 B 是五个完整逻辑秒，采用缩参数验证；实际硬件仍按五十兆赫计时。',
-  point:'只指A、B与中间五段，不逐行解码总线，不把逻辑秒说成实物实测秒长。'},
- {title:'实现结果与验证',seconds:30,shortSeconds:25,
+  point:'先指A/B与跨度，再指70行重装、74行逐拍递减。说明重装条件在前文，截图采用缩参数，非实物测时。'},
+ {title:'实现结果与验证',seconds:25,shortSeconds:25,
   script:'最终适配使用一千二百五十二个逻辑单元，还剩十八个，已约束内部路径满足五十兆赫要求。模块与专项回归通过，最终镜像完成写入及独立校验，三关实物检查正常，也已完成线下演示。设计重点就是检查后提交、多解兼容确认和秒相位重装。我的介绍结束，谢谢老师。',
   short:'最终占用一千二百五十二个逻辑单元，剩余十八个，内部五十兆赫约束通过。仿真、镜像写入和独立校验通过，三关实物检查正常。以上是本设计的三个重点，谢谢老师。',
   point:'先报占用，再概括验证，停在本页。备份页默认隐藏，追问再跳转。'}
 ];
-if(talk.reduce((s,p)=>s+p.seconds,0)!==240 || talk.reduce((s,p)=>s+p.shortSeconds,0)!==180)throw new Error('Talk duration differs');
+if(talk.reduce((s,p)=>s+p.seconds,0)!==250 || talk.reduce((s,p)=>s+p.shortSeconds,0)!==180)throw new Error('Talk duration differs');
 for(let i=0;i<talk.length;i++){
   const slide=deck.slides.items[i],p=talk[i];
   slide.speakerNotes.text=`建议用时：${p.seconds} 秒。\n讲法：${p.script}\n\n指图与停顿：${p.point}\n\n3分钟压缩讲法：${p.short}\n\n技术说明与来源：\n${slide.speakerNotes.text}`;
 }
 for(const slide of deck.slides.items.slice(7))slide.speakerNotes.text='本页为隐藏备份，主讲在第7页结束。老师追问相关问题时再展示。\n\n'+slide.speakerNotes.text;
-let guide='题目4答辩讲解提纲（3–5分钟）\n\n建议按4分钟练习：前7页主讲，后4页为隐藏备份。正常放映跳过备份页。\n每页备注均包含完整讲法、指图位置和3分钟压缩讲法。\n\n';
+let guide='题目4答辩讲解提纲（3–5分钟）\n\n建议按约4分10秒练习：前7页主讲，后4页为隐藏备份。正常放映跳过备份页。\n每页备注均包含完整讲法、指图位置和3分钟压缩讲法。第3–6页直接引用最终VHDL，带文件名和原行号；只解释高亮条件和提交语句。\n\n';
 guide+='只抓三个重点：检查后提交、多解兼容确认、秒相位重装。\n用鼠标指图解释因果，不逐字读模块名、按键表或测试清单。\n\n';
 for(const [i,p] of talk.entries())guide+=`第${i+1}页 ${p.title}（${p.seconds}秒）\n${p.script}\n指图：${p.point}\n\n`;
 guide+='如果只给3分钟\n使用下面压缩讲法，仍讲前7页。时间为10、20、25、35、40、25、25秒，合计180秒。\n\n';
@@ -458,7 +517,7 @@ guide+='追问导航\n第8页：六状态及START优先级。\n第9页：按键�
 guide+='操作建议\n在PowerPoint中使用演讲者视图查看备注。主讲在第7页收束；老师追问时右键选择“查看所有幻灯片”并选相应备份页，或直接输入页码后回车。换机后先试播，确认中文字体和隐藏页行为。\n\n';
 guide+='讲解时注意\n1. 非法移动不扣动作分，游戏按秒扣分仍可能发生。\n2. 集合必须加入本次候选后重新筛选，非空才允许锁定。\n3. 第一关12是几何铺法数，216是全部关卡带编号/朝向的验证答案数，68是ROM查询条目数。\n4. 波形是缩参数功能仿真，过程图是模型回放，都不称为新增实物测量。\n5. 内部50 MHz时序通过，外部I/O延迟未约束。\n6. 共享时基模块从152 LE降至54 LE，节约98 LE，不把它说成整机对照结果。\n';
 await fs.writeFile(path.join(workspaceDir,'mac_work/output/题目4答辩讲解提纲_3至5分钟.txt'),guide,'utf8');
-await fs.writeFile(path.join(TMP_DIR,'talk-plan.json'),JSON.stringify({mainSlides:7,backupSlides:4,seconds:240,shortSeconds:180,talk,partitions,compatible},null,2));
+await fs.writeFile(path.join(TMP_DIR,'talk-plan.json'),JSON.stringify({mainSlides:7,backupSlides:4,seconds:250,shortSeconds:180,talk,partitions,compatible},null,2));
 
 for(const [index,slide] of deck.slides.items.entries()){
   const stem=`slide-${String(index+1).padStart(2,'0')}`;
@@ -468,6 +527,7 @@ for(const [index,slide] of deck.slides.items.entries()){
   await fs.writeFile(path.join(TMP_DIR,`${stem}.layout.json`),await layout.text());
   console.log(`Rendered ${stem}`);
 }
+await fs.writeFile(path.join(workspaceDir,'mac_work/data/defense_code_excerpts.json'),JSON.stringify({hardwareBuild:'2026-10-12T14:25:18+08:00',excerpts:codeEvidence},null,2)+'\n','utf8');
 await fs.writeFile(path.join(TMP_DIR,'presentation.proto.json'),JSON.stringify(deck.toProto()));
 const candidatePath=path.join(TMP_DIR,'candidate.pptx');
 await(await PresentationFile.exportPptx(deck)).save(candidatePath);
@@ -479,7 +539,7 @@ if(!process.argv.includes('--render-only')){
     layoutValidatorPath:path.join(SKILL_DIR,'container_tools/inspect_presentation_layout_geometry.py'),
     layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--validate-heading-fit',...tableOwners.flatMap(n=>['--require-native-table-slide',String(n)])],
     explicitTotalSlideCount:11,requiredNativeTableOwnerSlides:tableOwners,requiredNativeChartOwnerSlides:[],
-    fontPolicy:{basis:'design',families:[FONT,'Arial']},verifyArtifactToolImport:true,
+    fontPolicy:{basis:'design',families:[FONT,'Arial',CODEFONT]},verifyArtifactToolImport:true,
     receiptPath:path.join(TMP_DIR,`final-${buildId}.validation.json`),
   });
   await fs.copyFile(result.finalPath,OUT);
