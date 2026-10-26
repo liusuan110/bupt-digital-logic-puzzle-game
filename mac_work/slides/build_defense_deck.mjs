@@ -1,5 +1,5 @@
 /**
- * 题目4答辩：可编辑、16:9、黑白学术风格。
+ * 题目4答辩：可编辑、16:9、北邮蓝白版式，黑白技术流程图。
  * Author with the bundled @oai/artifact-tool runtime only.
  * Hardware baseline and original evidence are read-only inputs.
  * Usage: bundled-node build_defense_deck.mjs [--render-only]
@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const workspaceDir = path.resolve(here, '../..');
-const TMP_DIR = path.join(workspaceDir, 'tmp/short_defense_2026-10-25');
+const TMP_DIR = path.join(workspaceDir, 'tmp/rich_defense_2026-10-26');
 const runtimeRoot = path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies');
 const skillRoot = path.join(os.homedir(), '.codex/plugins/cache/openai-primary-runtime/presentations');
 const versions = await fs.readdir(skillRoot);
@@ -46,6 +46,7 @@ await fs.mkdir(path.dirname(VALIDATED), { recursive: true });
 
 const deck = Presentation.create({ slideSize: { width: W, height: H } });
 const K = '#111111', G = '#555555', WHITE = '#FFFFFF';
+const NAVY = '#073B79', PALE = '#F2F6FB', RULE = '#CED9E7';
 
 function text(slide, content, x, y, w, h, size = 30, options = {}) {
   const s = slide.shapes.add({
@@ -66,17 +67,18 @@ function base(title, n, notes = '') {
   const slide = deck.slides.add();
   slide.background.fill = WHITE;
   slide.hidden = n > 7;
-  text(slide, title, 64, 44, 1130, 67, 43, { bold: true, name: 'slide-title' });
-  text(slide, n <= 7 ? `${n}/7` : `备${n-7}`, 1145, 663, 72, 37, 18, { align: 'right', color: G, font: 'Arial', name: 'page-number' });
+  slide.shapes.add({geometry:'rect',name:'页眉底色',position:{left:0,top:0,width:W,height:6},fill:NAVY,line:{fill:'none',width:0}});
+  text(slide, title, 64, 44, 1130, 67, 43, { bold: true, color:NAVY, name: 'slide-title' });
+  text(slide, n <= 7 ? `${n}/7` : `备${n-7}`, 1145, 663, 72, 37, 18, { align: 'right', color: NAVY, font: 'Arial', bold:true, name: 'page-number' });
   slide.speakerNotes.text = notes;
   return slide;
 }
-function node(slide, label, x, y, w, h = 86, size = 25, geometry = 'rect') {
+function node(slide, label, x, y, w, h = 86, size = 25, geometry = 'rect', options = {}) {
   const s = slide.shapes.add({ geometry, name: label.replaceAll('\n', ' '),
-    position: { left: x, top: y, width: w, height: h }, fill: WHITE,
-    line: { style: 'solid', fill: K, width: 1.8 } });
+    position: { left: x, top: y, width: w, height: h }, fill: options.fill || WHITE,
+    line: { style: 'solid', fill: K, width: options.lineWidth || 1.8 } });
   s.text = label;
-  s.text.style = { typeface: FONT, fontSize: size, color: K, bold: false,
+  s.text.style = { typeface: FONT, fontSize: size, color: options.ink || K, bold: options.bold || false,
     alignment: 'center', verticalAlignment: 'middle', autoFit: 'none',
     wrap: 'square', insets: 5, lineSpacing: 1.04 };
   return s;
@@ -102,7 +104,7 @@ function table(slide, values, x, y, w, h, widths, size = 27) {
   const t = slide.tables.add({ rows: values.length, columns: values[0].length,
     left: x, top: y, width: w, height: h, values, columnWidths: widths });
   t.styleOptions = { headerRow: true, bandedRows: false, firstColumn: false };
-  t.borders.assign({ fill: '#A0A0A0', width: 0.8, style: 'solid' });
+  t.borders.assign({ fill: RULE, width: 0.65, style: 'solid' });
   const all = t.cells.block({ row: 0, column: 0, rowCount: values.length, columnCount: values[0].length });
   all.assign({ fill: WHITE, margins: { left: 14, right: 12, top: 8, bottom: 8 },
     textStyle: { typeface: FONT, fontSize: size, color: K, verticalAlignment: 'middle' } });
@@ -110,14 +112,26 @@ function table(slide, values, x, y, w, h, widths, size = 27) {
     t.rows[r].height = h / values.length;
     for (let c = 0; c < values[0].length; c++) {
       const cell = t.getCell(r, c);
-      cell.text.style = { typeface: FONT, fontSize: size, color: K,
+      cell.text.style = { typeface: FONT, fontSize: size, color: r===0 ? WHITE : K,
         bold: r === 0, verticalAlignment: 'middle', alignment: c === 0 ? 'left' : 'center',
         autoFit: 'none', wrap: 'square' };
-      if (r === 0) cell.fill = '#EEEEEE';
+      cell.fill = r===0 ? NAVY : r%2===0 ? PALE : WHITE;
     }
   }
   return t;
 }
+
+function rule(slide,x1,y1,x2,y2,color=RULE,width=1) {
+  slide.shapes.add({geometry:'line',position:{left:Math.min(x1,x2),top:Math.min(y1,y2),
+    width:Math.abs(x2-x1),height:Math.abs(y2-y1)},line:{fill:color,width,style:'solid'}});
+}
+async function logo(slide,x,y,size) {
+  const bytes=await fs.readFile(path.join(workspaceDir,'mac_work/figures/bupt-logo.jpg'));
+  if(createHash('sha256').update(bytes).digest('hex').toUpperCase()!=='C9A04FC50D83B2E21C6F494A2DE29B7512E06FB64C4B3D2A78D79600B519DB34')throw new Error('Logo source changed');
+  slide.images.add({blob:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),
+    contentType:'image/jpeg',alt:'北京邮电大学原校徽',fit:'contain',position:{left:x,top:y,width:size,height:size}});
+}
+
 async function image(slide, filename, x, y, w, h, alt) {
   const buf = await fs.readFile(path.join(assets, filename));
   slide.images.add({ blob: buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength),
@@ -219,14 +233,21 @@ const firstPose=poseKey(allSolutions[1][0]);
 const compatible=allSolutions.map((s,i)=>poseKey(s[0])===firstPose?i:-1).filter(i=>i>=0);
 if(JSON.stringify(compatible)!=='[1,2]')throw new Error('Compatible solution set differs');
 
-// 1. Cover, ten seconds.
+// 1. Split cover with the original emblem and actual target data.
 {
-  const s=deck.slides.add();s.background.fill=WHITE;
-  text(s,'简易拼图游戏',74,188,1100,103,76,{bold:true,name:'cover-title'});
-  text(s,'题目 4   课程实验答辩',78,315,1100,58,35);
-  text(s,'数字电路与逻辑设计实验（下）',78,420,1080,48,28,{color:G});
-  text(s,'刘稣安   2024210879   2024211204',78,508,1080,44,26,{color:G});
-  s.speakerNotes.text='平台：MAX II EPM1270T144C5，50 MHz。硬件基线：2026-10-12 14:25:18。'+facts;
+  const s=deck.slides.add();s.background.fill=NAVY;
+  s.shapes.add({geometry:'rect',name:'封面文字底色',position:{left:0,top:0,width:744,height:H},fill:WHITE,line:{fill:'none',width:0}});
+  await logo(s,64,53,82);
+  text(s,'北京邮电大学',169,61,525,38,27,{bold:true,color:NAVY});
+  text(s,'数字电路与逻辑设计实验（下）',169,105,525,33,21,{color:G});
+  text(s,'简易拼图\n游戏',64,220,650,187,78,{bold:true,color:NAVY,name:'cover-title'});
+  text(s,'题目 4   课程实验答辩',68,440,635,52,34);
+  text(s,'刘稣安   2024210879',68,555,635,42,28);
+  text(s,'专业班级   2024211204',68,607,635,34,23,{color:G});
+  text(s,'8×8 双色点阵',805,131,428,43,32,{bold:true,color:WHITE,align:'center'});
+  board(s,replay.previewFrame,851,217,40);
+  text(s,'第一关目标预览',806,568,426,39,24,{color:WHITE,align:'center'});
+  s.speakerNotes.text='平台：MAX II EPM1270T144C5，50 MHz。硬件基线：2026-10-12 14:25:18。封面点阵依据第一关真实目标数据绘制，为目标示意。原校徽来源及MIT许可：mac_work/template_reference/BUPT-Report-Typst/。'+facts;
 }
 // 2. One visual overview, not a complete rules lecture.
 {
@@ -236,20 +257,21 @@ if(JSON.stringify(compatible)!=='[1,2]')throw new Error('Compatible solution set
   const labels=['预览目标','全红入场','绿色选中','黄色锁定'];
   for(let i=0;i<4;i++){
     board(s,frames[i],66+i*300,211);
-    text(s,labels[i],66+i*300,430,215,44,28,{bold:true,align:'center'});
+    text(s,String(i+1).padStart(2,'0'),66+i*300,429,215,31,20,{color:NAVY,align:'center',font:'Arial',bold:true});
+    text(s,labels[i],66+i*300,469,215,44,28,{bold:true,align:'center'});
     if(i<3)polyArrow(s,[[282+i*300,310],[347+i*300,310]]);
   }
-  text(s,'预览后选择拼片，移动或旋转，再确认锁定',66,525,1148,53,33);
-  text(s,'按最终 ROM 与合法按键离线回放，图示为第一关关键帧',66,610,1100,36,23,{color:G});
+  text(s,'预览后选择拼片，移动或旋转，再确认锁定',66,550,1148,53,33,{color:NAVY});
+  text(s,'按最终 ROM 与合法按键离线回放，图示为第一关关键帧',66,627,1100,32,22,{color:G});
 }
 // 3. Native editable system diagram.
 {
   const s = base('核心控制与数据通路', 3, '本页是核心通路，外围驱动、音效和公共使能扇出省略。完整总体框图见 figures/system_architecture_current.svg。顶层使用一个 50 MHz 主时钟，SW7 为复位与输出门控。tick_gen 产生扫描和自检使能，game_ctrl 独立维护重装游戏秒相位。game_ctrl 的 ce_game_1s 同时送倒计时和 score_ctrl。布局在进入预览时锁存，拼片在进入 PLAY 时加载。piece_core 的 level_complete 和 wrong_confirm 反馈给 game_ctrl。' + facts + ' 代码：puzzle_game_top.vhd、tick_gen.vhd、game_ctrl.vhd、layout_loader.vhd、piece_core.vhd、goal_solutions_pkg.vhd、score_ctrl.vhd、buzzer_ctrl.vhd。');
   const keys = node(s, '按键\nkeypad_ctrl', 64, 210, 300, 86);
-  const game = node(s, '状态与计时\ngame_ctrl', 485, 210, 310, 86);
+  const game = node(s, '状态与计时\ngame_ctrl', 485, 210, 310, 86,25,'rect',{fill:K,ink:WHITE,bold:true});
   const layout = node(s, '可解初态\nlayout_loader', 905, 210, 310, 86);
   const rom = node(s, '目标解常量包\ngoal_solutions_pkg', 64, 445, 300, 100, 23);
-  const piece = node(s, '拼片／多解确认\npiece_core', 485, 445, 310, 100);
+  const piece = node(s, '拼片／多解确认\npiece_core', 485, 445, 310, 100,26,'rect',{bold:true,lineWidth:3});
   const score = node(s, '步数／评分\nscore_ctrl', 905, 445, 310, 100);
   connect(s, keys, game);
   polyArrow(s, [[214, 296], [214, 351], [430, 351], [430, 465], [485, 465]]);
@@ -267,7 +289,7 @@ if(JSON.stringify(compatible)!=='[1,2]')throw new Error('Compatible solution set
   text(s, '完成／错误', 697, 313, 160, 33, 20);
   text(s, '布局／方向／图案', 914, 369, 300, 34, 22);
 
-  text(s, '外围：tick_gen、buzzer_ctrl、matrix_driver、seg_driver', 66, 621, 1135, 32, 23, { color: G });
+  text(s, '同一游戏秒驱动倒计时与评分，合法事件驱动后续响应', 66, 621, 1135, 39, 27, { color: NAVY });
 }
 
 // 4. Candidate state and checked commit, native black-and-white diagram.
@@ -276,29 +298,33 @@ if(JSON.stringify(compatible)!=='[1,2]')throw new Error('Compatible solution set
   text(s,'候选位置通过检查后，才写回拼片状态',66,130,1148,50,34,{bold:true});
   const a=node(s,'形成候选\n坐标与方向',66,245,260,90,28);
   const b=node(s,'边界合法\n且无碰撞？',467,220,330,140,27,'diamond');
-  const c=node(s,'提交更新\n产生接受事件',950,245,265,90,28);
+  const c=node(s,'提交更新\n产生接受事件',950,245,265,90,28,'rect',{fill:K,ink:WHITE,bold:true});
   const d=node(s,'保持原状态',467,450,330,85,28);
   connect(s,a,b);connect(s,b,c);connect(s,b,d,'bottom','top');
   text(s,'通过',831,248,95,34,25);
   text(s,'不通过',650,392,140,36,25);
-  text(s,'分周期执行，复用比较逻辑',838,388,375,91,29);
-  text(s,'非法动作保持原状，不计步、不扣动作分',66,588,1148,48,32,{bold:true});
+  text(s,'分周期执行\n复用比较逻辑',885,398,330,90,29,{color:NAVY});
+  text(s,'非法动作保持原状，不计步、不扣动作分',66,588,1148,48,32,{bold:true,color:NAVY});
 }
 // 5. Two real ROM partitions share the first locked piece.
 {
   const s=base('多解确认',5,'第一关目标是x=2..4、y=2..5，12种几何铺法。展示最终ROM索引1与2，二者阶梯片均为(2,2,1)，固定该片后兼容集合恰为{1,2}。A中L片(2,4,1)、直条(4,3,1)；B中L片(3,3,1)、直条(2,5,0)。进一步确认L片只保留对应一个完整解。示意为目标局部网格，数字是拼片号，黑色突出共同片1，非真实点阵颜色或新仿真波形。加入本次候选后筛选完整解，非空才锁定，为空则错误确认。保证几何可补全，不保证在线移动路线。来源：goal_solutions_pkg.vhd:46–80、piece_core.vhd:381–443、verify_goal_solutions.js。');
   text(s,'同一目标允许多种完整铺法',66,128,1148,48,34,{bold:true});
-  text(s,'铺法 A',97,208,190,40,28,{bold:true,align:'center'});
-  text(s,'铺法 B',384,208,190,40,28,{bold:true,align:'center'});
-  partition(s,partitions[0],108,263);
-  partition(s,partitions[1],395,263);
-  text(s,'锁定相同的片 1 后，A、B 都可补全',66,519,585,70,28,{bold:true});
-  const a=node(s,'初始保留 12 种完整解',715,215,495,72,28);
-  const b=node(s,'加入本次确认的拼片条件',715,349,495,72,28);
-  const c=node(s,'筛选后集合非空，才锁定',715,483,495,72,28);
-  connect(s,a,b,'bottom','top');connect(s,b,c,'bottom','top');
-  text(s,'目标局部示意，数字为拼片编号',66,622,590,32,22,{color:G});
-  text(s,'集合为空则判错',715,594,495,42,27);
+  text(s,'铺法 A',104,204,215,41,29,{bold:true,align:'center',color:NAVY});
+  text(s,'铺法 B',399,204,215,41,29,{bold:true,align:'center',color:NAVY});
+  partition(s,partitions[0],110,258,67);
+  partition(s,partitions[1],405,258,67);
+  text(s,'锁定相同的片 1，仍保留 A、B 两种答案',66,551,610,49,27,{bold:true});
+  rule(s,700,201,700,576);
+  text(s,'初始候选',756,205,430,36,24,{color:G});
+  text(s,'12',755,250,205,91,76,{bold:true,font:'Arial'});
+  text(s,'种完整铺法',917,286,282,43,29);
+  polyArrow(s,[[799,352],[799,405]]);
+  text(s,'加入片 1 的锁定条件',838,359,362,40,25);
+  text(s,'2',755,423,205,91,76,{bold:true,font:'Arial'});
+  text(s,'种仍兼容：A、B',858,461,344,43,29);
+  text(s,'每次确认：筛选后非空才锁定，为空则判错',66,611,1140,47,31,{bold:true,color:NAVY});
+  text(s,'目标局部示意，数字为拼片编号',66,666,1000,28,19,{color:G});
 }
 // 6. Genuine cropped waveform, exact preview timer.
 {
@@ -307,22 +333,29 @@ if(JSON.stringify(compatible)!=='[1,2]')throw new Error('Compatible solution set
   const p = await wavePanel(s, 'preview', [1085, 1726],
     ['state_o', 'time_tens_o', 'time_ones_o', 'ce_game_1s_o', 'score_ones_o'], 66, 200, 1146);
   eventBox(s, p, 1138.25, 'state_o'); eventBox(s, p, 1642.25, 'time_tens_o');
-  text(s, 'A  1990 ns，进入预览', 66, 526, 570, 43, 27, {bold: true});
-  text(s, 'B  11990 ns，进入 PLAY', 658, 526, 555, 43, 27, {bold: true});
-  text(s, '相隔 500 时钟，完整 5 个逻辑秒', 66, 582, 1136, 43, 29);
-  text(s, '原截图选行裁取，BCD 读数。缩参数验证，硬件每秒为 50000000 时钟', 66, 632, 1136, 33, 21, { color: G });
+  text(s,'A',p.x(1138.25)-12,171,32,29,24,{bold:true,color:NAVY});
+  text(s,'B',p.x(1642.25)-12,171,32,29,24,{bold:true,color:NAVY});
+  const spanY=p.bottom+13;
+  rule(s,p.x(1138.25),spanY,p.x(1642.25),spanY,K,1.5);
+  rule(s,p.x(1138.25),spanY-9,p.x(1138.25),spanY+4,K,1.5);
+  rule(s,p.x(1642.25),spanY-9,p.x(1642.25),spanY+4,K,1.5);
+  text(s,'500 时钟，完整 5 个逻辑秒',340,spanY+12,860,44,31,{bold:true,color:NAVY,align:'center'});
+  text(s,'A  1990 ns，进入预览',66,568,570,43,26,{bold:true});
+  text(s,'B  11990 ns，进入 PLAY',658,568,555,43,26,{bold:true});
+  text(s,'原截图选行裁取，BCD 读数。缩参数验证，硬件每秒为 50000000 时钟',66,633,1136,33,21,{color:G});
   s.speakerNotes.text += '\n图中只选取状态、BCD倒计时、游戏秒与评分个位，并保持各原信号像素和时间轴的统一横向缩放。去掉Value-at游标快照列，避免将16.48 ns处的快照误当事件值。黑框分别定位预览入口与装载30的十位变化。来源：mac_work/data/wave_panel_layout.json、wave_annotation_evidence.json。';
 }
 
 // 7. Finish here during the timed talk. Backup slides are hidden.
 {
   const s=base('实现结果与验证',7,'最终Full Compilation：2026-10-12 14:25:18，0 errors、2 warnings。Fitter占用1252/1270 LE，综合估算1276 LE。Fmax 51.95 MHz、period19.248ns、setup+0.752ns、hold+1.382ns，受约束内部路径失败0。外部I/O延迟未约束。共享时基模块由152 LE/73寄存器降为54 LE/29寄存器，节约98 LE/44寄存器。PV与独立V均成功，三关手工检查正常，已线下向老师演示。来源：evidence/final_build_2026-10-12/、evidence/preview_display_fix_build_2026-10-12.json、最终PV/V日志。');
-  text(s,'1252 / 1270 LE',66,143,620,75,51,{bold:true});
-  text(s,'51.95 MHz',737,143,470,75,51,{bold:true});
+  text(s,'1252 / 1270 LE',66,153,620,75,51,{bold:true,color:NAVY});
+  text(s,'51.95 MHz',737,153,470,75,51,{bold:true,color:NAVY});
+  rule(s,687,152,687,277);
   text(s,'最终适配，剩余 18 LE',68,232,590,38,26,{color:G});
   text(s,'内部 50 MHz 约束通过',739,232,470,38,26,{color:G});
   table(s,[['检查','结果'],['模块及专项回归','均通过'],['镜像写入与独立校验','均成功'],['三关实物检查','正常，已线下演示']],66,305,1146,250,[470,676],27);
-  text(s,'动作检查后提交，多解兼容确认，游戏秒相位重装',66,596,1130,48,30,{bold:true});
+  text(s,'检查后提交，多解兼容，完整计时',66,596,1130,48,33,{bold:true,color:NAVY});
   text(s,'外部 I/O 延迟未约束',66,651,850,28,20,{color:G});
 }
 // 4. Native state diagram. Diagram is intentionally concise.

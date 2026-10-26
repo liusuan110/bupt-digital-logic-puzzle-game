@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "revision": 10,
+  "date": "2026-10-26",
+  "timezone": "Asia/Shanghai",
+  "releasedAt": "2026-10-26T10:23:12+08:00",
+  "sourceCommit": "4fd8f26e253559b82fdf02bb3fdcf0867117115c",
+  "supersedesRelease": "mac_work/local_release_2026-10-25.json",
+  "previousReleaseRetrievableFromCommit": "4fd8f26e253559b82fdf02bb3fdcf0867117115c",
+  "report": {
+    "path": "mac_work/output/题目4课程实验报告_Mac修订.pdf",
+    "bytes": 4592749,
+    "sha256": "17ACE2A891583BC84B1A00B772A1501F0CEF352CC0E61737B4AD3623A0C5F980",
+    "pages": 35,
+    "embeddedUnicodeFontSubsets": 20
+  },
+  "presentation": {
+    "path": "mac_work/output/题目4答辩_Mac修订.pptx",
+    "bytes": 598744,
+    "sha256": "BA237BD6D90501979FDFD67C55A3F30C4F411ACEBDB96DCAA83308A868CF320C",
+    "slides": 11,
+    "mainSlides": 7,
+    "backupSlides": 4,
+    "nativeTables": 4,
+    "backupSlidesHidden": true
+  },
+  "hardwareBuild": "2026-10-12T14:25:18+08:00",
+  "pofSha256": "AC82935AFC1C3D957AE3EA0A15F98C064D2A016B12A7FC8BDFAA82DE73933B01",
+  "hardwareInputsUnchanged": true,
+  "hardwareRecompiled": false,
+  "newSimulationRun": false,
+  "newHardwareTestPerformed": false,
+  "externalSubmissionPerformed": false,
+  "checks": {
+    "all35PdfPagesRenderedAndReviewed": true,
+    "noLatexLayoutOrFontWarnings": true,
+    "fullAnnotatedTopLevelRetained": true,
+    "originalEightCourseItemsRetained": true,
+    "allFourReplayCasesAnd48KeyframesRetained": true,
+    "completeReplayKeyTablesRetained": true,
+    "fiveWaveOverviewsAndTenDetailPanelsRetained": true,
+    "vcdSourceHashesChecked": 15,
+    "wavePortsCompared": 59,
+    "eventValuesCompared": 288,
+    "legalReplaysRegeneratedByteForByteInIsolatedDirectory": true,
+    "sourceScreenshotPixelsNotRedrawn": true,
+    "reportDiagramsUnchanged": true,
+    "slideGeometryFindings": 0,
+    "blackAndWhiteEditableCoreDiagrams": true,
+    "windowsNonUtf8LocaleWaveGeneratorTestPassed": true,
+    "languageTechnicalMeaningIndependentlyReviewed": true,
+    "reportLanguageRewrittenAndAll35PagesReviewed": true,
+    "slidesReimportedAndAll11IndividuallyReviewed": true,
+    "fourNativeTablesEditable": true,
+    "fourBackupSlidesHiddenInSavedPptx": true,
+    "mainTalkAndShortVersionInSpeakerNotes": true,
+    "realRomPartitionsAndCompatibleSetVerified": true,
+    "reportAndHardwareUnchanged": true,
+    "allNineWavePngBlobsUnchanged": true,
+    "allNativeTableContentsUnchanged": true,
+    "talkAndGuideCodeUnchanged": true,
+    "visualDesignIndependentlyReviewed": true,
+    "originalEmblemHashChecked": true
+  },
+  "artifactSha256": {
+    "mac_work/output/题目4课程实验报告_Mac修订.pdf": "17ACE2A891583BC84B1A00B772A1501F0CEF352CC0E61737B4AD3623A0C5F980",
+    "mac_work/output/题目4答辩_Mac修订.pptx": "BA237BD6D90501979FDFD67C55A3F30C4F411ACEBDB96DCAA83308A868CF320C",
+    "mac_work/latex/final_lab_report.tex": "E71AB83938E53730CE858A159AD6CD8CEE5EC62F42550749B0FF27553D88A1C7",
+    "mac_work/latex/annotated_wave_figures.tex": "F127B8DAA1CD0D4715F6E380ADABDF101E5FEF6A2AC3A59C8F304F92FA5F4626",
+    "mac_work/latex/puzzle_process_figures.tex": "10824B388B3B035B7BEE5F68E24EB62AF48732A38129799EA68ECE4C0C44B139",
+    "mac_work/slides/build_defense_deck.mjs": "1835DCFBA1A380B39DF58E0D96AC762CE5D666412F40982FBA6E99C2B6DFB655",
+    "mac_work/data/wave_annotation_evidence.json": "F6CE56AE35C5670F2CE44E4F2CD325A5343E691EC7AF37676680345BB10F5B4D",
+    "mac_work/data/wave_panel_layout.json": "1A8923D09B522AF1CE258B2594FAD3BBF50DCDE8B036A57DCE6AC17ED314AD51",
+    "mac_work/重新生成报告和PPT.ps1": "9FFD99DE52F6A71E8DC1BDA5C33AC1BD1CFBC0F54C06027B2F0CE73CD07C0501",
+    "mac_work/tools/rebuild_report.py": "C95A1ACCD32C2AA90A070B05E3808AAC0CFE99E5328F0DE8FB4497CBC15B882B",
+    "mac_work/tools/generate_annotated_waves.py": "E34EAC5E450B807FDB796ECCB0153ABE489FA879B3D7704311A265CB49E07789",
+    "mac_work/tools/generate_process_figures.py": "2775A89729BA89D68042E13FB4AF7AEFBBFF946C84E99342E3E1DC83AE672E66",
+    "mac_work/tools/generate_legal_replays.cjs": "B3BE1D4FCB673F7066282353C63142A39FEFF3AA8E1E72697AFA06611C51624C",
+    "mac_work/template_reference/BUPT-Report-Typst/reference.json": "4013AF9BF67525BC016DE6E6D3FFFE9CB66429EDF99B04E5E9E01BCA12FF0A71",
+    "mac_work/latest_release.json": "8DCF740B2CF659AB6F31AEFE79F76ED30931B3D4B4E65FAE61D0842DA65EE080",
+    "mac_work/data/legal_replays/compact_keys.csv": "B5466C2997FECD50130CEAC71517997FBCCF5775042D0E2C1282681A993BC2C9",
+    "mac_work/data/legal_replays/level1.json": "AF8600619BE26F550E14D31733819EB29172210513C3A277E957608A28423616",
+    "mac_work/data/legal_replays/level2.json": "B2F7590F0A298320E24F673C9F088B3E680C6BE7EAE4F22E61F88FDC4061E1C7",
+    "mac_work/data/legal_replays/level3_cross.json": "8022C10D333206AD7F4A1FD59B9F024C9442D78685F6AFDE086E7BFBFD88D8C3",
+    "mac_work/data/legal_replays/level3_rectangle.json": "17C601282AEF271E74837F80837D6B0DCE490011FBA5612ACE9455B54107261D",
+    "mac_work/data/legal_replays/output_sha256.json": "6486E046BDA41E2C5220EF1AE44577BF99CB6D5F9B3DB7CCECC9F7EFF71C9251",
+    "mac_work/data/legal_replays/README.md": "9A5FA68A4043CA0A87AEA4E7F6DB96A3D987FC6A3D86C340CF19F2171F93DFA3",
+    "mac_work/data/legal_replays/repository_generator_verification.log": "EE1B1F9EDE73353FAD5BAEEF1A74360245069DFA3300B686228373BA0572EF7D",
+    "mac_work/data/legal_replays/summary.json": "D49EE5051A3DF15E1C4D36E372A629309E8221B1E0B198B5FA75B47303CA2037",
+    "mac_work/figures/bupt-logo.jpg": "C9A04FC50D83B2E21C6F494A2DE29B7512E06FB64C4B3D2A78D79600B519DB34",
+    "mac_work/figures/piece_operation_flowchart.png": "11D112D17ED5CBA747D2E69CC8DB3C9CA7648C1BD3AE4F4B37BBF2CDDE223E93",
+    "mac_work/figures/piece_operation_flowchart.svg": "F903B4BC5F362C5DF634DECE5D6F3B0097F1C7BDCEDFBCA4905DECFBBEF6376C",
+    "mac_work/figures/puzzle_game_program_flowchart.png": "520BB6C951752DD1FDEA60C9F8C448121CAA3E797E49790C4A43259B1880C547",
+    "mac_work/figures/puzzle_game_program_flowchart.svg": "9478DE17A37C2C83537AA81FDF953E23C1AC071BA43C16C7035A2DDDBFFF4280",
+    "mac_work/figures/state_machine_current.png": "B9C4C0F83E9B7C237D47FF18234684B7B778AA46DCC8850D5DD5A045BCA1B58E",
+    "mac_work/figures/state_machine_current.svg": "80BE8444595B808E78C172F792C4E69B09573EF6674F69C4D6337EE6733AB0B2",
+    "mac_work/figures/system_architecture_current.png": "FE64D57A5D2222522FB249FFBD669C9B24014AF94374BE36F76D57376F8B01EE",
+    "mac_work/figures/system_architecture_current.svg": "77D8E869D57969E3BFA4D1EF532347C542698052E4E5D2A1909179A13F40C769",
+    "mac_work/output/题目4答辩讲解提纲_3至5分钟.txt": "D2869A5890A8EE5BAB817028F3994EAC2781D27BB0E70BEAFE2DEBFB8A20C5B7",
+    "verify_goal_solutions.js": "44451B9C5BA7FA3F922EE44F3619146D1D6395BE12BE5F7722EA8924DA7FC6F9"
+  },
+  "checksInheritedFrom": "mac_work/local_release_2026-10-25.json",
+  "languageEditing": {
+    "reference": "https://github.com/AIScientists-Dev/academic-humanizer",
+    "skillVersion": "0.3.3",
+    "method": "Audit before rewrite; remove redundant phrasing, split long sentences, match claims to evidence.",
+    "preservationChecks": {
+      "numericTokensIdentical": true,
+      "equationsIdentical": true,
+      "citationsIdentical": true,
+      "structureIdentical": true,
+      "figuresAndListingsIdentical": true,
+      "promptsIdentical": true,
+      "tablesIdentical": true,
+      "bibliographyIdentical": true
+    },
+    "aiUseDisclosureRetained": true,
+    "reportCoverDateRetained": "2026-10-22",
+    "scope": "Report prose only. No new simulation, hardware build or physical measurement.",
+    "appliesToReportRevision": 8
+  },
+  "talkGuide": {
+    "path": "mac_work/output/题目4答辩讲解提纲_3至5分钟.txt",
+    "bytes": 6350,
+    "sha256": "D2869A5890A8EE5BAB817028F3994EAC2781D27BB0E70BEAFE2DEBFB8A20C5B7",
+    "plannedSeconds": 240,
+    "shortVersionSeconds": 180,
+    "mainSlideNotesComplete": true
+  },
+  "defenseRevision": {
+    "teacherRequestedMinutes": [
+      3,
+      5
+    ],
+    "mainSlideSeconds": [
+      10,
+      30,
+      35,
+      45,
+      55,
+      35,
+      30
+    ],
+    "shortSlideSeconds": [
+      10,
+      20,
+      25,
+      35,
+      40,
+      25,
+      25
+    ],
+    "focus": [
+      "checked action commit",
+      "compatible complete goal solutions",
+      "reloadable game-second phase"
+    ],
+    "goalExample": {
+      "level": 1,
+      "romSolutionIndices": [
+        1,
+        2
+      ],
+      "commonFirstPiecePose": [
+        2,
+        2,
+        1
+      ],
+      "compatibleAfterFirstPiece": [
+        1,
+        2
+      ],
+      "partitionRows": [
+        [
+          "111",
+          "113",
+          "123",
+          "223"
+        ],
+        [
+          "111",
+          "112",
+          "122",
+          "333"
+        ]
+      ]
+    },
+    "replayFrames": {
+      "source": "mac_work/data/legal_replays/level1.json",
+      "indices": [
+        -1,
+        0,
+        1,
+        63
+      ]
+    },
+    "notes": "Planned timing includes pointing and pauses. Rehearse at actual speaking pace."
+  },
+  "visualDesign": {
+    "revision": 10,
+    "scope": "Presentation layout, hierarchy and annotations only.",
+    "palette": [
+      "#073B79",
+      "#FFFFFF",
+      "#111111"
+    ],
+    "cover": "Original BUPT emblem and actual first-level target preview",
+    "technicalDiagrams": "Native editable black-and-white control and action diagrams",
+    "multiSolutionExample": "Larger verified partitions, 12 candidates reduced to 2 after the shared first piece",
+    "timerWave": "A/B letters and a span brace aligned with original events; screenshot pixels retained",
+    "unchanged": [
+      "7 main slides",
+      "4 hidden backups",
+      "240-second main plan",
+      "180-second short plan",
+      "all talk scripts",
+      "all native table contents",
+      "9 original waveform PNG blobs",
+      "report",
+      "hardware"
+    ]
+  }
+}
